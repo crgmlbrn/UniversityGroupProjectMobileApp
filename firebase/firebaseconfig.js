@@ -1,6 +1,7 @@
 // Import the functions you need from the SDKs you need
-import * as firebase from '@react-native-firebase/app';
-import * as fbauth from '@react-native-firebase/auth'
+import { initializeApp } from '@react-native-firebase/app';
+import auth from '@react-native-firebase/auth';
+
 
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -15,4 +16,9 @@ const firebaseConfig = {
   appId: "1:795967583526:web:742f60d2643701b2927de7"
 };
 
-// Initialize Firebase
+
+if (!firebase.apps.length) {
+  initializeApp(firebaseConfig);
+}
+
+export default auth;
