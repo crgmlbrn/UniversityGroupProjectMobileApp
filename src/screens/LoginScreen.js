@@ -1,34 +1,19 @@
-// LoginScreen.js
+// src/screens/LoginScreen.js
 
-import React, { useState } from 'react';
-import { View, TextInput, Button, Text } from 'react-native';
+import React from 'react';
+import { View, Text, Button } from 'react-native';
 import LoginScreenStyles from '../styles/LoginScreenStyles';
+import LoginForm from '../components/LoginForm';
 
 function LoginScreen({ navigation }) {
-    const [username, setUsername] = useState('');
-    const [password, setPassword] = useState('');
-
-    const handleLogin = () => {
+    const handleLogin = (username, password) => {
         // Handle login logic here
         console.log("Login with:", username, password);
     };
 
     return (
         <View style={LoginScreenStyles.container}>
-            <TextInput
-                style={LoginScreenStyles.input}
-                placeholder="Username"
-                value={username}
-                onChangeText={setUsername}
-            />
-            <TextInput
-                style={LoginScreenStyles.input}
-                placeholder="Password"
-                value={password}
-                secureTextEntry
-                onChangeText={setPassword}
-            />
-            <Button title="Log In" onPress={handleLogin} />
+            <LoginForm onLogin={handleLogin} />
             <Text style={LoginScreenStyles.signupText}>Don't have an account?</Text>
             <Button
                 title="Sign Up"
