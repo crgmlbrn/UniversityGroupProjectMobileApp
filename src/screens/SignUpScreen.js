@@ -1,42 +1,19 @@
-// SignUpScreen.js
+// src/screens/SignUpScreen.js
 
-import React, { useState } from 'react';
-import { View, TextInput, Button } from 'react-native';
+import React from 'react';
+import { View } from 'react-native';
 import SignUpScreenStyles from '../styles/SignUpScreenStyles';
+import SignUpForm from '../components/SignUpForm';
 
 function SignUpScreen() {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [email, setEmail] = useState('');
-
-  const handleSignUp = () => {
+  const handleSignUp = (username, email, password) => {
     // Handle sign up logic here
     console.log("Registering:", username, email, password);
   };
 
   return (
     <View style={SignUpScreenStyles.container}>
-      <TextInput
-        style={SignUpScreenStyles.input}
-        placeholder="Username"
-        value={username}
-        onChangeText={setUsername}
-      />
-      <TextInput
-        style={SignUpScreenStyles.input}
-        placeholder="Email"
-        value={email}
-        keyboardType="email-address"
-        onChangeText={setEmail}
-      />
-      <TextInput
-        style={SignUpScreenStyles.input}
-        placeholder="Password"
-        value={password}
-        secureTextEntry
-        onChangeText={setPassword}
-      />
-      <Button title="Sign Up" onPress={handleSignUp} />
+      <SignUpForm onSignUp={handleSignUp} />
     </View>
   );
 }
