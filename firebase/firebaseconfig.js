@@ -1,7 +1,7 @@
 // Import the functions you need from the SDKs you need
-import { initializeApp } from '@react-native-firebase/app';
-import auth from '@react-native-firebase/auth';
 
+import { initializeApp } from "firebase/app";
+import { getAuth  } from "firebase/auth";
 
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -15,6 +15,7 @@ const firebaseConfig = {
   messagingSenderId: "795967583526",
   appId: "1:795967583526:web:742f60d2643701b2927de7"
 };
+
 
 
 if (!firebase.apps.length) {
