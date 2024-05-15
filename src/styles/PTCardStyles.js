@@ -2,10 +2,17 @@ import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
     card: {
-      backgroundColor: '#E3F2FD',
+      backgroundColor: '#ADD8E6',
       borderRadius: 10,
-      borderWidth: 0,
+      borderWidth: 1.5,
+      borderColor: 'orange',
       padding: 15,
+      marginBottom: 15,
+      elevation: 5, // for Android
+      shadowColor: '#000', // for iOS
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.3,
+      shadowRadius: 4,
     },
     title: {
       fontSize: 18,
