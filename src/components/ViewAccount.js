@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Button, Switch, StyleSheet } from 'react-native';
-
+import styles from '../styles/ViewAccountStyles';
 
 
 // for testing
@@ -20,54 +20,51 @@ const ViewAccount = () => {
         setnewsLetterPref(value);
     };
 
-
+    // test userdata
     const userData = {
         name: "Johnny",
         email: "johnny@gmail.com",
         age: 50,
         height: 155,
-        weight: 60,
-        newsLetter: true
+        weight: 60
     }
+
+    userData.newsLetter = newsLetterPref;
+    //remove block after test
 
     return (
         <View style={styles.container}>
-        <Text>Email: {userData.email}</Text>
-        <Text>Name: {userData.name}</Text>
-        <Text>Age: {userData.age}</Text>
-        <Text>Height: {userData.height}</Text>
-        <Text>Weight: {userData.weight}</Text>
-
+      <Text style={styles.title}>My Account</Text>
+      <View style={styles.dataContainer}>
+        <Text style={styles.label}>Email: <Text style={styles.value}>{userData.email}</Text></Text>
+        <View style={styles.separator} />
+        <Text style={styles.label}>Name: <Text style={styles.value}>{userData.name}</Text></Text>
+        <View style={styles.separator} />
+        <Text style={styles.label}>Age: <Text style={styles.value}>{userData.age}</Text></Text>
+        <View style={styles.separator} />
+        <Text style={styles.label}>Height: <Text style={styles.value}>{userData.height}</Text></Text>
+        <View style={styles.separator} />
+        <Text style={styles.label}>Weight: <Text style={styles.value}>{userData.weight}</Text></Text>
+        <View style={styles.separator} />
         <View style={styles.switchContainer}>
-            <Text style={styles.label}>Turn on to receive newsletter via email</Text>
-            <Switch
+          <Text style={styles.label}>Tick to recieve Newsletter via email</Text>
+          <Switch
             value={userData.newsLetter}
             onValueChange={handlenewsLetterPrefChange}
-            />
+          />
         </View>
-
-
+        <View style={styles.separator} />
         <Button
-            title="Change Password"
-            onPress={() => {<Text>Navigate to change password screen, pending.</Text>}}
+          title="Change Password"
+          // update on press event handler after change password is generated
+          onPress={() => {}}
+          color="#d97455"
         />
-        </View>
+      </View>
+    </View>
     );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-  },
-  switchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 10,
-  },
-  label: {
-    margin: 8,
-  },
-});
+
 
 export default ViewAccount;
