@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Button, Switch, TouchableOpacity } from 'react-native';
 import styles from '../styles/UserDetailsStyles';
 
+
 const UserDetailsForm = ({ onSubmit }) => {
     const [name, setName] = useState('');
     const [age, setAge] = useState('');
@@ -10,33 +11,59 @@ const UserDetailsForm = ({ onSubmit }) => {
     const [newsletter, setNewsletter] = useState(true);
     const [errors, setErrors] = useState({});
   
-    const validate = () => {
-      const newErrors = {};
-      if (!name.trim()) {
-        newErrors.name = 'Name is required';
-      } else if (!/^[a-zA-Z\s]+$/.test(name)) {
-        newErrors.name = 'Name should only contain letters';
+    const validate = (field, value) => {
+      const newErrors = { ...errors };
+  
+      switch (field) {
+        case 'name':
+          if (!value.trim()) {
+            newErrors.name = 'Name is required';
+          } else if (!/^[a-zA-Z\s]+$/.test(value)) {
+            newErrors.name = 'Name should only contain letters';
+          } else {
+            delete newErrors.name;
+          }
+          break;
+        case 'age':
+          if (!value) {
+            newErrors.age = 'Age is required';
+          } else if (isNaN(value) || value <= 0) {
+            newErrors.age = 'Age should be a positive number';
+          } else {
+            delete newErrors.age;
+          }
+          break;
+        case 'height':
+          if (!value) {
+            newErrors.height = 'Height is required';
+          } else if (isNaN(value) || value <= 0) {
+            newErrors.height = 'Height should be a positive number';
+          } else {
+            delete newErrors.height;
+          }
+          break;
+        case 'weight':
+          if (!value) {
+            newErrors.weight = 'Weight is required';
+          } else if (isNaN(value) || value <= 0) {
+            newErrors.weight = 'Weight should be a positive number';
+          } else {
+            delete newErrors.weight;
+          }
+          break;
+        default:
+          break;
       }
-      if (!age) {
-        newErrors.age = 'Age is required';
-      } else if (isNaN(age) || age <= 0) {
-        newErrors.age = 'Age should be a positive number';
-      }
-      if (!height) {
-        newErrors.height = 'Height is required';
-      } else if (isNaN(height) || height <= 0) {
-        newErrors.height = 'Height should be a positive number';
-      }
-      if (!weight) {
-        newErrors.weight = 'Weight is required';
-      } else if (isNaN(weight) || weight <= 0) {
-        newErrors.weight = 'Weight should be a positive number';
-      }
-      return newErrors;
+  
+      setErrors(newErrors);
+    };
+  
+    const handleBlur = (field, value) => {
+      validate(field, value);
     };
   
     const handleSubmit = () => {
-      const newErrors = validate();
+      const newErrors = validateFields();
       if (Object.keys(newErrors).length === 0) {
         const userDetails = {
           name,
@@ -53,6 +80,17 @@ const UserDetailsForm = ({ onSubmit }) => {
       }
     };
   
+    const validateFields = () => {
+      const newErrors = {};
+  
+      validate('name', name);
+      validate('age', age);
+      validate('height', height);
+      validate('weight', weight);
+  
+      return newErrors;
+    };
+  
     return (
       <View style={styles.container}>
         <Text style={styles.title}>ENTER YOUR DETAILS</Text>
@@ -60,6 +98,7 @@ const UserDetailsForm = ({ onSubmit }) => {
           placeholder="Name"
           value={name}
           onChangeText={setName}
+          onBlur={() => handleBlur('name', name)}
           style={[styles.input, errors.name && styles.inputError]}
         />
         {errors.name && <Text style={styles.error}>{errors.name}</Text>}
@@ -67,6 +106,7 @@ const UserDetailsForm = ({ onSubmit }) => {
           placeholder="Age"
           value={age}
           onChangeText={setAge}
+          onBlur={() => handleBlur('age', age)}
           style={[styles.input, errors.age && styles.inputError]}
           keyboardType="numeric"
         />
@@ -75,6 +115,7 @@ const UserDetailsForm = ({ onSubmit }) => {
           placeholder="Height"
           value={height}
           onChangeText={setHeight}
+          onBlur={() => handleBlur('height', height)}
           style={[styles.input, errors.height && styles.inputError]}
           keyboardType="numeric"
         />
@@ -83,6 +124,7 @@ const UserDetailsForm = ({ onSubmit }) => {
           placeholder="Weight"
           value={weight}
           onChangeText={setWeight}
+          onBlur={() => handleBlur('weight', weight)}
           style={[styles.input, errors.weight && styles.inputError]}
           keyboardType="numeric"
         />
