@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-const UserCard = ({ user }) => {
+const UserCard = ({ user, onPress }) => {
     const [expanded, setExpanded] = useState(false);
 
     return (
@@ -18,7 +18,8 @@ const UserCard = ({ user }) => {
                     <Text style={styles.detail}>Name: {user.name}</Text>
                     <Text style={styles.detail}>Log of User Actions: {/* Placeholder for user log */}</Text>
                     <Text style={styles.detail}>Account Creation Time: {user.creationTime}</Text>
-                    <Text style={styles.delete}>Delete Account</Text>
+                    <Text style={styles.detail}>Applied for PT: {user.isPTApplication ? 'Yes' : 'No'}</Text>
+                    <Text style={styles.delete} onPress={onPress}>Delete Account</Text>
                 </View>
             )}
         </TouchableOpacity>
