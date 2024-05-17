@@ -10,13 +10,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     paddingVertical: 20,
   },
-  title: {
-      fontSize: 32,
-      color: '#4BC7CF',
-      fontWeight: 'bold',
-      marginBottom: 10,
-
-  },
   text: {
     fontSize: 16,
     color: 'black',

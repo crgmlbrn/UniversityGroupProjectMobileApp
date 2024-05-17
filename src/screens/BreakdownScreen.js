@@ -1,8 +1,8 @@
-import React from "react";
-import {Text, View} from 'react-native';
+import React, {useState} from "react";
+import {Text, View, ScrollView, TouchableOpacity} from 'react-native';
 import Table from '../components/Table';
 import PieChart from "../components/PieChart";
-import optstyles from "../styles/BreakdownStyles";
+import styles from "../styles/BreakdownStyles";
 
 const Breakdown = () => {
 
@@ -14,26 +14,26 @@ const Breakdown = () => {
     };
 
     return (
-        <ScrollView contentContainerStyle={optstyles.scrollContainer}>
-        <View style={optstyles.container}>
+        <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View style={styles.container}>
   
-        <View style={optstyles.optionsContainer}>
+        <View style={styles.optionsContainer}>
           <TouchableOpacity
-            style={[optstyles.optionButton, selectedOption === 'breakdown' && optstyles.selectedOption]}
+            style={[styles.optionButton, selectedOption === 'breakdown' && styles.selectedOption]}
             onPress={() => handleChange('breakdown')}>
-              <Text style={optstyles.optionText}>This Week</Text>
+              <Text style={styles.optionText}>This Week</Text>
             </TouchableOpacity>
             <TouchableOpacity
-            style={[optstyles.optionButton, selectedOption === 'goals' && optstyles.selectedOption]}
+            style={[styles.optionButton, selectedOption === 'goals' && styles.selectedOption]}
             onPress={() => handleChange('goals')}>
-              <Text style={optstyles.optionText}>This Month</Text>
+              <Text style={styles.optionText}>This Month</Text>
             </TouchableOpacity>
            
         </View>
         <Text style={styles.title}>breakdown</Text>
-        {renderPie(data)}
+        {PieChart(data)}
          
-        {renderTable(data)}
+        {Table(data)}
         
         </View>
       </ScrollView>

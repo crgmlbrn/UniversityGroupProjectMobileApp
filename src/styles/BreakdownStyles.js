@@ -1,9 +1,16 @@
 import { StyleSheet } from "react-native";
 
-const optstyles = StyleSheet.create({
+const styles = StyleSheet.create({
     scrollContainer:{
         flexGrow: 1,
       },
+      title: {
+        fontSize: 32,
+        color: '#4BC7CF',
+        fontWeight: 'bold',
+        marginBottom: 10,
+  
+    },
     container: {
       flex: 1,
       justifyContent: 'center',

@@ -1,42 +1,44 @@
 import React from "react";
 import {Text, View, StyleSheet} from "react-native";
-//import styles from "../styles/Tablestyle"
+import styles from "../styles/TableStyles"
 
-const Table = ({heavyLift, heavyLiftWeight, improveLift, improveLiftWeight, longestActivity, longestActivityDist, totalDistance}) => {
+const Table = (data) => {
     return (
       <View style={[styles.table, {width: 300, height: 150}]}>
         <View style={styles.rowHead}>
           <Text style={styles.cellHead}>Heaviest lift</Text>
         </View>
         <View style={styles.row}>
-          <Text style={styles.cell}>{heavyLift}</Text>
-          <Text style={styles.cell}>{heavyLiftWeight}</Text>
+          <Text style={styles.cell}>{data[0]}</Text>
+          <Text style={styles.cell}>{data[1]}</Text>
           
         </View>
         <View style={styles.rowHead}>
           <Text style={styles.cellHead}>Longest Activity</Text>
         </View>
         <View style={styles.row}>
-          <Text style={styles.cell}>{longestActivity}</Text>
-          <Text style={styles.cell}>{longestActivityDist}</Text>
+          <Text style={styles.cell}>{data[2]}</Text>
+          <Text style={styles.cell}>{data[3]}</Text>
           
         </View>
         <View style={styles.rowHead}>
           <Text style={styles.cellHead}>Most Improved Lift</Text>
         </View>
         <View style={styles.row}>
-          <Text style={styles.cell}>{improveLift}</Text>
-          <Text style={styles.cell}>{improveLiftWeight}</Text>
+          <Text style={styles.cell}>{data[4]}</Text>
+          <Text style={styles.cell}>{data[5]}</Text>
           
         </View>
         <View style={styles.rowHead}>
           <Text style={styles.cellHead}>Total Distance</Text>
         </View>
         <View style={styles.row}>
-          <Text style={styles.cell}>{totalDistance}</Text>
+          <Text style={styles.cell}>{data[6]}</Text>
           
           
         </View>
       </View>
     );
   };
+
+export default Table;
