@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
       borderColor: 'gray',
       borderWidth: 1,
       borderRadius: 5,
-      marginBottom: 20,
+      marginBottom: 10,
       paddingHorizontal: 10,
       backgroundColor: 'white',
     },
@@ -30,6 +30,10 @@ const styles = StyleSheet.create({
     label: {
       fontSize: 18,
       color: '#333',
+    },
+    error: {
+      color: 'red',
+      marginBottom: 10,
     },
   });
 
