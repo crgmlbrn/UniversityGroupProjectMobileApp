@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, TextInput, Button, StyleSheet } from 'react-native';
+import { View, TextInput, Button } from 'react-native';
+import styles from '../styles/CreateAdmindAccountStyles';
 
 const CreateAdminAccount = ({ navigation }) => {
     const [email, setEmail] = useState('');
@@ -29,20 +30,5 @@ const CreateAdminAccount = ({ navigation }) => {
         </View>
     );
 };
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        padding: 20,
-    },
-    input: {
-        height: 40,
-        borderColor: 'gray',
-        borderWidth: 1,
-        marginBottom: 20,
-        paddingLeft: 10,
-    },
-});
 
 export default CreateAdminAccount;
