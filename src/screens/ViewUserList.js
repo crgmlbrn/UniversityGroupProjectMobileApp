@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import UserCard from '../components/UserCard';
 import SearchBar from '../components/SearchBar';
+import ViewUserListStyles from '../styles/ViewUserListStyles';
 
 const users = [
     {
@@ -43,7 +44,7 @@ const ViewUserList = ({ navigation }) => {
     };
 
     return (
-        <View style={styles.container}>
+        <View style={ViewUserListStyles.container}>
             <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
             <ScrollView>
                 {filteredUsers.map((user, index) => (
@@ -58,10 +59,6 @@ const ViewUserList = ({ navigation }) => {
     );
 };
 
-const styles = StyleSheet.create({
-    container: {
-        padding: 20,
-    },
-});
+
 
 export default ViewUserList;
