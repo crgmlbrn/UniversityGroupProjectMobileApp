@@ -1,35 +1,25 @@
-import React from 'react';
-import {
-  SafeAreaView,
-  View, Text,
-  StyleSheet
-} from 'react-native';
+// App.js
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import AdminControls from './src/screens/AdminControls';
+import ViewUserList from './src/screens/ViewUserList';
+import UserDetails from './src/screens/UserDetails';
+import CreateAdminAccount from './src/screens/CreateAdminAccount';
 
+const Stack = createStackNavigator();
 
 const App = () => {
-  return <SafeAreaView style={styles.container}>
-    <Text style={styles.title}>GetFitMate!!!</Text>
-  </SafeAreaView>
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 24,
-    backgroundColor: '#eaeaea',
-  },
-  title: {
-    marginTop: 16,
-    paddingVertical: 8,
-    borderWidth: 4,
-    borderColor: '#20232a',
-    borderRadius: 6,
-    backgroundColor: '#61dafb',
-    color: '#20232a',
-    textAlign: 'center',
-    fontSize: 30,
-    fontWeight: 'bold',
-  },
-});
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="AdminControls">
+        <Stack.Screen name="AdminControls" component={AdminControls} />
+        <Stack.Screen name="ViewUserList" component={ViewUserList} />
+        <Stack.Screen name="UserDetails" component={UserDetails} />
+        <Stack.Screen name="CreateAdminAccount" component={CreateAdminAccount} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+};
 
 export default App;
