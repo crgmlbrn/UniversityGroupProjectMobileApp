@@ -10,6 +10,7 @@ const Breakdown = () => {
 
     const [selectedOption, setSelectedOption] = useState('breakdown');
     const handleChange = (option) => {
+  
     setSelectedOption(option);
     };
 
@@ -21,19 +22,22 @@ const Breakdown = () => {
           <TouchableOpacity
             style={[styles.optionButton, selectedOption === 'breakdown' && styles.selectedOption]}
             onPress={() => handleChange('breakdown')}>
-              <Text style={styles.optionText}>This Week</Text>
+              <Text style={styles.optionText}>Breakdown</Text>
             </TouchableOpacity>
             <TouchableOpacity
             style={[styles.optionButton, selectedOption === 'goals' && styles.selectedOption]}
             onPress={() => handleChange('goals')}>
-              <Text style={styles.optionText}>This Month</Text>
+              <Text style={styles.optionText}>Goals</Text>
             </TouchableOpacity>
            
         </View>
+
         <Text style={styles.title}>breakdown</Text>
         {PieChart(data)}
+        <View style={styles.spacing} /> 
          
         {Table(data)}
+        <View style={styles.spacing} /> 
         
         </View>
       </ScrollView>

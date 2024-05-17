@@ -38,6 +38,9 @@ const styles = StyleSheet.create({
     contentContainer: {
       alignItems: 'center',
     },
+    spacing: {
+      marginBottom: 120, 
+    },
   });
 
-export default optstyles;
+export default styles;

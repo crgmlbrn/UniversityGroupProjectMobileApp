@@ -48,9 +48,7 @@ const styles = StyleSheet.create({
       textAlign: 'center',
       color: '#E8EAE8'
     },
-    spacing: {
-      marginBottom: 120, 
-    },
+
 });
   
   export default styles;
