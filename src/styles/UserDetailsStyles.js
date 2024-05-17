@@ -49,7 +49,6 @@ const styles = StyleSheet.create({
     label: {
       fontSize: 18,
       color: '#534F4E',
-    //   fontWeight: 'bold'
     },
     error: {
       color: 'red',

@@ -25,7 +25,7 @@ const UserDetailsForm = ({ onSubmit }) => {
           }
           break;
         case 'age':
-          if (!value) {
+          if (!value.trim()) {
             newErrors.age = 'Age is required';
           } else if (isNaN(value) || value <= 0) {
             newErrors.age = 'Age should be a positive number';
@@ -34,7 +34,7 @@ const UserDetailsForm = ({ onSubmit }) => {
           }
           break;
         case 'height':
-          if (!value) {
+          if (!value.trim()) {
             newErrors.height = 'Height is required';
           } else if (isNaN(value) || value <= 0) {
             newErrors.height = 'Height should be a positive number';
@@ -43,7 +43,7 @@ const UserDetailsForm = ({ onSubmit }) => {
           }
           break;
         case 'weight':
-          if (!value) {
+          if (!value.trim()) {
             newErrors.weight = 'Weight is required';
           } else if (isNaN(value) || value <= 0) {
             newErrors.weight = 'Weight should be a positive number';
@@ -56,6 +56,7 @@ const UserDetailsForm = ({ onSubmit }) => {
       }
   
       setErrors(newErrors);
+      return newErrors;
     };
   
     const handleBlur = (field, value) => {
@@ -63,7 +64,13 @@ const UserDetailsForm = ({ onSubmit }) => {
     };
   
     const handleSubmit = () => {
-      const newErrors = validateFields();
+      const newErrors = {
+        ...validate('name', name),
+        ...validate('age', age),
+        ...validate('height', height),
+        ...validate('weight', weight),
+      };
+  
       if (Object.keys(newErrors).length === 0) {
         const userDetails = {
           name,
@@ -78,17 +85,6 @@ const UserDetailsForm = ({ onSubmit }) => {
         setErrors(newErrors);
         console.log('Validation errors:', newErrors);
       }
-    };
-  
-    const validateFields = () => {
-      const newErrors = {};
-  
-      validate('name', name);
-      validate('age', age);
-      validate('height', height);
-      validate('weight', weight);
-  
-      return newErrors;
     };
   
     return (
@@ -139,10 +135,11 @@ const UserDetailsForm = ({ onSubmit }) => {
             />
           </View>
           <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-            <Text style={styles.buttonText}>Register</Text>
+            <Text style={styles.buttonText}>Submit</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
     );
   };
+  
 export default UserDetailsForm;
