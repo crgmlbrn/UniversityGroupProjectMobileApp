@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {Text, View, ScrollView, TouchableOpacity} from 'react-native';
+import {Text, View, ScrollView, TouchableOpacity, Button} from 'react-native';
 import Table from '../components/Table';
 import PieChart from "../components/PieChart";
 import styles from "../styles/BreakdownStyles";
@@ -38,7 +38,9 @@ const Breakdown = () => {
          
         {Table(data)}
         <View style={styles.spacing} /> 
-        
+        <View style={styles.spacing} /> 
+        <Button title= 'View Past Workouts' onPress={() => console.log('Button was pressed!')} />
+        <View style={styles.spacing} /> 
         </View>
       </ScrollView>
 
