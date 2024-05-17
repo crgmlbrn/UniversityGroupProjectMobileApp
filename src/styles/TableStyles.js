@@ -2,9 +2,7 @@
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
-  scrollContainer:{
-    flexGrow: 1,
-  },
+
   container: {
     flex: 1,
     justifyContent: 'center',
