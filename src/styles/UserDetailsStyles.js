@@ -9,17 +9,23 @@ const styles = StyleSheet.create({
     title: {
       fontSize: 24,
       fontWeight: 'bold',
-      marginBottom: 20,
+      color: 'black',
       textAlign: 'center',
+      marginBottom: 20,
+      textTransform: 'uppercase',
     },
     input: {
       height: 40,
-      borderColor: 'gray',
+      borderColor: '#FFA500', 
       borderWidth: 1,
-      borderRadius: 5,
-      marginBottom: 10,
+      borderRadius: 10,
+      marginBottom: 20,
       paddingHorizontal: 10,
       backgroundColor: 'white',
+      fontFamily: 'Public Sans',
+    },
+    inputError: {
+      borderColor: 'red',
     },
     switchContainer: {
       flexDirection: 'row',
@@ -34,6 +40,18 @@ const styles = StyleSheet.create({
     error: {
       color: 'red',
       marginBottom: 10,
+    },
+    button: {
+      backgroundColor: '#FFA500',
+      borderRadius: 10,
+      paddingVertical: 10,
+      alignItems: 'center',
+    },
+    buttonText: {
+      color: 'white',
+      fontSize: 18,
+      fontWeight: 'bold',
+      fontFamily: 'Public Sans',
     },
   });
 
