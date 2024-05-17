@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import styles from '../styles/PTDetailsFormStyles'
 
+
 const TrainerDetailsForm = ({ onSubmit }) => {
   const [location, setLocation] = useState('');
   const [speciality, setSpeciality] = useState('');
@@ -42,6 +43,7 @@ const TrainerDetailsForm = ({ onSubmit }) => {
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
         <Text style={styles.title}>Enter Details</Text>
+        <View style={styles.separator} />
         <TextInput
           placeholder="Location (City)"
           value={location}

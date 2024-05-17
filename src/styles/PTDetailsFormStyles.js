@@ -5,7 +5,7 @@ const styles = StyleSheet.create({
       flexGrow: 1,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: '#87CEEB', // Blue background
+      backgroundColor: '#E3F2FD',
       paddingVertical: 20,
     },
     innerContainer: {
@@ -13,17 +13,23 @@ const styles = StyleSheet.create({
       alignItems: 'center',
     },
     title: {
-      fontSize: 24,
-      fontWeight: 'bold',
-      color: 'black',
-      textAlign: 'center',
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: '#534F4E',
+        textAlign: 'center',
+        marginBottom: 20,
+        textTransform: 'uppercase',
+    },
+    separator: {
+      width: '100%',
+      height: 1,
+      backgroundColor: '#534F4E',
       marginBottom: 20,
-      textTransform: 'uppercase',
     },
     input: {
       height: 40,
       width: '100%',
-      borderColor: '#FFA500', // Medium orange
+      borderColor: '#FFA500',
       borderWidth: 1,
       borderRadius: 10,
       marginBottom: 10,
@@ -33,7 +39,7 @@ const styles = StyleSheet.create({
     textArea: {
       height: 100,
       width: '100%',
-      borderColor: '#FFA500', // Medium orange
+      borderColor: '#FFA500',
       borderWidth: 1,
       borderRadius: 10,
       marginBottom: 10,
@@ -50,16 +56,18 @@ const styles = StyleSheet.create({
       alignSelf: 'flex-start',
     },
     button: {
-      backgroundColor: '#FFA500', // Medium orange
-      borderRadius: 10,
-      paddingVertical: 10,
-      paddingHorizontal: 20,
-      marginTop: 30,
-      alignSelf: 'center',
+        backgroundColor: '#FFA500',
+        borderRadius: 10,
+        paddingVertical: 10,
+        paddingHorizontal: 20,
+        marginTop: 30,
+        alignSelf: 'center',
     },
     buttonText: {
-      color: 'white',
-      fontSize: 18,
-      fontWeight: 'bold',
+        color: 'white',
+        fontSize: 18,
+        fontWeight: 'bold',
     },
   });
+
+  export default styles;
