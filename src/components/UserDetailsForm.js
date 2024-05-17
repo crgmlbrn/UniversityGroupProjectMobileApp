@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, Switch, TouchableOpacity } from 'react-native';
+import { View, Text, TextInput, Button, Switch, TouchableOpacity, ScrollView } from 'react-native';
 import styles from '../styles/UserDetailsStyles';
 
 
@@ -92,55 +92,57 @@ const UserDetailsForm = ({ onSubmit }) => {
     };
   
     return (
-      <View style={styles.container}>
-        <Text style={styles.title}>ENTER YOUR DETAILS</Text>
-        <TextInput
-          placeholder="Name"
-          value={name}
-          onChangeText={setName}
-          onBlur={() => handleBlur('name', name)}
-          style={[styles.input, errors.name && styles.inputError]}
-        />
-        {errors.name && <Text style={styles.error}>{errors.name}</Text>}
-        <TextInput
-          placeholder="Age"
-          value={age}
-          onChangeText={setAge}
-          onBlur={() => handleBlur('age', age)}
-          style={[styles.input, errors.age && styles.inputError]}
-          keyboardType="numeric"
-        />
-        {errors.age && <Text style={styles.error}>{errors.age}</Text>}
-        <TextInput
-          placeholder="Height"
-          value={height}
-          onChangeText={setHeight}
-          onBlur={() => handleBlur('height', height)}
-          style={[styles.input, errors.height && styles.inputError]}
-          keyboardType="numeric"
-        />
-        {errors.height && <Text style={styles.error}>{errors.height}</Text>}
-        <TextInput
-          placeholder="Weight"
-          value={weight}
-          onChangeText={setWeight}
-          onBlur={() => handleBlur('weight', weight)}
-          style={[styles.input, errors.weight && styles.inputError]}
-          keyboardType="numeric"
-        />
-        {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
-        <View style={styles.switchContainer}>
-          <Text style={styles.label}>Receive Newsletters</Text>
-          <Switch
-            value={newsletter}
-            onValueChange={setNewsletter}
+      <ScrollView contentContainerStyle={styles.container}>
+        <View style={styles.innerContainer}>
+          <Text style={styles.title}>ENTER YOUR DETAILS</Text>
+          <View style={styles.separator} />
+          <TextInput
+            placeholder="Name"
+            value={name}
+            onChangeText={setName}
+            onBlur={() => handleBlur('name', name)}
+            style={[styles.input, errors.name && styles.inputError]}
           />
+          {errors.name && <Text style={styles.error}>{errors.name}</Text>}
+          <TextInput
+            placeholder="Age"
+            value={age}
+            onChangeText={setAge}
+            onBlur={() => handleBlur('age', age)}
+            style={[styles.input, errors.age && styles.inputError]}
+            keyboardType="numeric"
+          />
+          {errors.age && <Text style={styles.error}>{errors.age}</Text>}
+          <TextInput
+            placeholder="Height"
+            value={height}
+            onChangeText={setHeight}
+            onBlur={() => handleBlur('height', height)}
+            style={[styles.input, errors.height && styles.inputError]}
+            keyboardType="numeric"
+          />
+          {errors.height && <Text style={styles.error}>{errors.height}</Text>}
+          <TextInput
+            placeholder="Weight"
+            value={weight}
+            onChangeText={setWeight}
+            onBlur={() => handleBlur('weight', weight)}
+            style={[styles.input, errors.weight && styles.inputError]}
+            keyboardType="numeric"
+          />
+          {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
+          <View style={styles.switchContainer}>
+            <Text style={styles.label}>Receive Newsletters</Text>
+            <Switch
+              value={newsletter}
+              onValueChange={setNewsletter}
+            />
+          </View>
+          <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+            <Text style={styles.buttonText}>Register</Text>
+          </TouchableOpacity>
         </View>
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-          <Text style={styles.buttonText}>Submit</Text>
-        </TouchableOpacity>
-      </View>
+      </ScrollView>
     );
   };
-
 export default UserDetailsForm;

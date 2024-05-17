@@ -2,27 +2,39 @@ import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
     container: {
-      flex: 1,
+      flexGrow: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
       backgroundColor: '#E3F2FD',
-      padding: 20,
+      paddingVertical: 20,
+    },
+    innerContainer: {
+      width: '80%',
+      alignItems: 'center',
     },
     title: {
       fontSize: 24,
       fontWeight: 'bold',
-      color: 'black',
+      color: '#534F4E',
       textAlign: 'center',
       marginBottom: 20,
       textTransform: 'uppercase',
     },
+    separator: {
+      width: '100%',
+      height: 1,
+      backgroundColor: '#534F4E',
+      marginBottom: 20,
+    },
     input: {
       height: 40,
-      borderColor: '#FFA500', 
+      width: '100%',
+      borderColor: '#FFA500',
       borderWidth: 1,
       borderRadius: 10,
-      marginBottom: 20,
+      marginBottom: 10,
       paddingHorizontal: 10,
       backgroundColor: 'white',
-      fontFamily: 'Public Sans',
     },
     inputError: {
       borderColor: 'red',
@@ -31,28 +43,32 @@ const styles = StyleSheet.create({
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      width: '100%',
       marginBottom: 20,
     },
     label: {
       fontSize: 18,
-      color: '#333',
+      color: '#534F4E',
+    //   fontWeight: 'bold'
     },
     error: {
       color: 'red',
       marginBottom: 10,
+      alignSelf: 'flex-start',
     },
     button: {
       backgroundColor: '#FFA500',
       borderRadius: 10,
       paddingVertical: 10,
-      alignItems: 'center',
+      paddingHorizontal: 20,
+      marginTop: 30,
+      alignSelf: 'center',
     },
     buttonText: {
       color: 'white',
       fontSize: 18,
       fontWeight: 'bold',
-      fontFamily: 'Public Sans',
     },
   });
-
+  
   export default styles;
