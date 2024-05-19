@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, Button } from 'react-native';
 import SignUpScreenStyles from '../styles/SignUpScreenStyles';
+import appAuth from '../services/RegisterLogin';
 
 function SignUpForm({ onSignUp }) {
     const [username, setUsername] = useState('');
@@ -10,17 +11,11 @@ function SignUpForm({ onSignUp }) {
     const [email, setEmail] = useState('');
 
     const handleSignUp = () => {
-        onSignUp(username, email, password);
+        appAuth.handleSignUp(email,password);
     };
 
     return (
         <View>
-            <TextInput
-                style={SignUpScreenStyles.input}
-                placeholder="Username"
-                value={username}
-                onChangeText={setUsername}
-            />
             <TextInput
                 style={SignUpScreenStyles.input}
                 placeholder="Email"
