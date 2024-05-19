@@ -3,17 +3,61 @@ import { View, Text, TextInput, TouchableOpacity, ScrollView } from 'react-nativ
 import styles from '../styles/SignUpFormStyles';
 import appAuth from '../services/RegisterLogin';
 
-const SignUpForm = ({ onSubmit }) => {
+const SignUpForm = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [errors, setErrors] = useState({});
+  
+    const validate = (field, value) => {
+      const newErrors = { ...errors };
+  
+      switch (field) {
+        case 'email':
+          if (!value.trim()) {
+            newErrors.email = 'Email is required';
+          } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
+            newErrors.email = 'Invalid email address';
+          } else {
+            delete newErrors.email;
+          }
+          break;
+        case 'password':
+          if (!value.trim()) {
+            newErrors.password = 'Password is required';
+          } else if (value.length < 6) {
+            newErrors.password = 'Password must be at least 6 characters';
+          } else {
+            delete newErrors.password;
+          }
+          break;
+        default:
+          break;
+      }
+  
+      setErrors(newErrors);
+      return newErrors;
+    };
+  
+    const handleBlur = (field, value) => {
+      validate(field, value);
+    };
   
     const handleSubmit = () => {
-      const userDetails = {
-        email,
-        password,
+      const newErrors = {
+        ...validate('email', email),
+        ...validate('password', password),
       };
-      console.log('Submitting user details:', userDetails);
-      onSubmit(userDetails);
+  
+      if (Object.keys(newErrors).length === 0) {
+        const userDetails = {
+          email,
+          password,
+        };
+        console.log('Submitting user details:', userDetails);
+      } else {
+        setErrors(newErrors);
+        console.log('Validation errors:', newErrors);
+      }
     };
   
     return (
@@ -25,17 +69,21 @@ const SignUpForm = ({ onSubmit }) => {
             placeholder="Email"
             value={email}
             onChangeText={setEmail}
-            style={styles.input}
+            onBlur={() => handleBlur('email', email)}
+            style={[styles.input, errors.email && styles.inputError]}
           />
+          {errors.email && <Text style={styles.error}>{errors.email}</Text>}
           <TextInput
             placeholder="Password"
             value={password}
             onChangeText={setPassword}
-            style={styles.input}
+            onBlur={() => handleBlur('password', password)}
+            style={[styles.input, errors.password && styles.inputError]}
             secureTextEntry
           />
+          {errors.password && <Text style={styles.error}>{errors.password}</Text>}
           <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-            <Text style={styles.buttonText}>Continue to adding details</Text>
+            <Text style={styles.buttonText}>Continue</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>

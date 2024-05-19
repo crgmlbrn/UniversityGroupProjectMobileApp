@@ -36,6 +36,14 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         backgroundColor: 'white',
     },
+    inputError: {
+        borderColor: 'red',
+    },
+    error: {
+        color: 'red',
+        marginBottom: 10,
+        alignSelf: 'flex-start',
+    },
     button: {
         backgroundColor: '#FFA500',
         borderRadius: 10,
