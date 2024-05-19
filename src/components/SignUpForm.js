@@ -7,7 +7,7 @@ import {
   ScrollView,
 } from 'react-native';
 import styles from '../styles/SignUpFormStyles';
-import appAuth from '../services/RegisterLogin';
+import { signUpWithEmailAndPassword } from '../services/FirebaseAuth';
 
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
