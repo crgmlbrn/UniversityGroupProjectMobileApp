@@ -5,9 +5,10 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
+  Alert,
 } from 'react-native';
 import styles from '../styles/SignUpFormStyles';
-import { signUpWithEmailAndPassword } from '../services/FirebaseAuth';
+import {signUpWithEmailAndPassword} from '../services/FirebaseAuth';
 
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
@@ -71,11 +72,14 @@ const SignUpForm = () => {
           email,
           password,
         );
-        console.log('User registered successfully:', userCredential);
-        Alert.alert('Success', 'User registered successfully');
+        if (userCredential) {
+          console.log('User registered successfully:', userCredential);
+          Alert.alert('Success', 'User registered successfully');
+        }
       } catch (error) {
-        console.error('Error during sign up:', error);
+        // TODO: alert message doesn't display to app when an error occurs
         Alert.alert('Error', error.message);
+        console.error('Error during sign up:', error);
       }
     } else {
       setErrors(newErrors);
