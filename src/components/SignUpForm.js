@@ -5,15 +5,17 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
-  Alert,
 } from 'react-native';
-import styles from '../styles/SignUpFormStyles';
 import {signUpWithEmailAndPassword} from '../services/FirebaseAuth';
+import CustomAlert from './CustomAlert';
+import styles from '../styles/SignUpFormStyles';
 
 const SignUpForm = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
 
   const validate = (field, value) => {
     const newErrors = {...errors};
@@ -72,20 +74,22 @@ const SignUpForm = () => {
           email,
           password,
         );
-        if (userCredential) {
+        if(userCredential){
           console.log('User registered successfully:', userCredential);
-          Alert.alert('Success', 'User registered successfully');
+          setAlertMessage('User registered successfully');
+          setAlertVisible(true);
         }
       } catch (error) {
-        // TODO: alert message doesn't display to app when an error occurs
-        Alert.alert('Error', error.message);
-        console.error('Error during sign up:', error);
+        console.log('Error during sign up:', error);
+        setAlertMessage(error.message);
+        setAlertVisible(true);
       }
     } else {
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);
     }
   };
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
@@ -111,6 +115,13 @@ const SignUpForm = () => {
         <TouchableOpacity style={styles.button} onPress={handleSubmit}>
           <Text style={styles.buttonText}>Continue</Text>
         </TouchableOpacity>
+         
+        <CustomAlert
+          visible={alertVisible}
+          message={alertMessage}
+          onClose={() => setAlertVisible(false)}
+        />
+        
       </View>
     </ScrollView>
   );
