@@ -68,4 +68,79 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-between',
         paddingVertical: 10
       },
+      container: {
+        flex: 1,
+        backgroundColor: rhinestoneGrey
+      },
+      Wrapper: {
+        paddingTop: 80,
+        paddingHorizontal: 20
+      },
+      sectionTitle: {
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        alignItems: 'center',
+        backgroundColor: rhinestoneGrey,
+        paddingVertical: 10
+      },
+      workoutTitle:{
+          backgroundColor: skyBlue,
+          paddingHorizontal: 15,
+          width: 200,
+          borderRadius: 10,
+          color: crackedPepper,
+          fontSize: 14,
+          fontWeight: 'bold'
+      },
+      workoutLocation:{
+        backgroundColor: skyBlue,
+        paddingHorizontal: 15,
+        width: 120,
+        borderRadius: 10,
+        color: crackedPepper,
+        fontSize: 14,
+        fontWeight: 'slightly-light'
+      },
+      addExerciseWrapper: {
+        position: 'absolute',
+        bottom: 70,
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        alignItems: 'center',
+        backgroundColor: rhinestoneGrey,
+        paddingVertical:10
+      },
+      addButton: {
+        width: 80,
+        height: 60,
+        backgroundColor: lycheeRed,
+        borderRadius: 30,
+        justifyContent: 'center',
+        alignItems: 'center'
+      },
+      type: {
+        color: rhinestoneGrey,
+        fontSize: 14,
+        fontWeight: 'bold'
+      },
+      SaveWrapper: {
+        position: 'absolute',
+        bottom: 0,
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        alignItems: 'center',
+        backgroundColor: rhinestoneGrey,
+        paddingVertical: 10
+    },
+    SaveButton: {
+        width: 150,
+        height: 60,
+        backgroundColor: lycheeRed,
+        borderRadius: 30,
+        justifyContent: 'center',
+        alignItems: 'center'
+    }
 });
