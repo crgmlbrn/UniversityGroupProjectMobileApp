@@ -1,7 +1,7 @@
-import {useState} from 'react';
-import { View, Text, TouchableOpacity, Modal } from 'react-native';
+import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import Modal from 'react-native-modal';
 import styles from '../styles/CustomAlertStyles';
-
 
 const CustomAlert = ({ visible, message, onClose }) => {
   return (
@@ -23,4 +23,4 @@ const CustomAlert = ({ visible, message, onClose }) => {
   );
 };
 
-export default styles;
+export default CustomAlert;
