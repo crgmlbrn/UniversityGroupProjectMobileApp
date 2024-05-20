@@ -1,29 +1,35 @@
 import React from "react";
-import { Text } from "react-native";
+import { Text, View } from "react-native";
 import PieChart from 'react-native-pie-chart';
 
-const renderPie = (data) => {
+const PieChartComp = ({data}) => {
+
+  if (!data || !Array.isArray(data)) {
+    console.error('Invalid data prop: expected an array.');
+    return null;
+  }
+
+  const series = data[8] || [];
+  const labels = data[7] || [];
+  const colors = ['#76D7EA', '#4BC7CF', '#29A4AE', '#25E0DE', '#29D7AA'];
     return (
-        <>
-    <PieChart 
-    widthAndHeight={250} series={data[8]} 
-    sliceColor={['#76D7EA', '#4BC7CF', '#29A4AE', '#25E0DE', '#29D7AA']}
-    sliceLabels={data[7]} 
-    coverRadius={0.15}
-    coverFill={'#FFF'}
-    />
+      <View>
+        <PieChart 
+          widthAndHeight={250} 
+          series={series} 
+          sliceColor={colors.slice(0, series.length)}
+          //sliceLabels={data[7]} 
+          coverRadius={0.15}
+          coverFill={'#FFF'}
+        />
 
-    <Text style={{ color: '#76D7EA' }}>{data[7][0] + '\n'}</Text>
-      <Text style={{ color: '#4BC7CF' }}>{data[7][1] + '\n'}</Text>
-      <Text style={{ color: '#29A4AE' }}>{data[7][2] + '\n'}</Text>
-      <Text style={{ color: '#25E0DE' }}>{data[7][3] + '\n'}</Text>
-      <Text style={{ color: '#29D7AA' }}>{data[7][4] + '\n'}</Text>
-      
-    
-
-      
-    </>
+        {labels.map((label, index) => (
+            <Text key={index} style={{ color: colors[index % colors.length] }}>
+                    {label}
+            </Text>
+         ))} 
+      </View>
     );
   };
 
-export default renderPie;
+export default PieChartComp;
