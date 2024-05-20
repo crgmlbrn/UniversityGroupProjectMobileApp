@@ -3,6 +3,7 @@ import { StyleSheet } from "react-native";
 const styles = StyleSheet.create({
     scrollContainer:{
         flexGrow: 1,
+        padding: 20,
       },
       title: {
         fontSize: 32,
@@ -39,7 +40,7 @@ const styles = StyleSheet.create({
       alignItems: 'center',
     },
     spacing: {
-      marginBottom: 120, 
+      marginBottom: 150, 
     },
   });
 

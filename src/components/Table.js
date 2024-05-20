@@ -2,7 +2,7 @@ import React from "react";
 import {Text, View, StyleSheet} from "react-native";
 import styles from "../styles/TableStyles"
 
-const Table = (data) => {
+const Table = ({data}) => {
     return (
       <View style={[styles.table, {width: 300, height: 150}]}>
         <View style={styles.rowHead}>
