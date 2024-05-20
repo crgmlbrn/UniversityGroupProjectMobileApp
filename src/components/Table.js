@@ -13,7 +13,8 @@ const Table = ({data}) => {
           <Text style={styles.cell}>{data[1]}</Text>
           
         </View>
-        <View style={styles.rowHead}>
+        
+        <View style={styles.row}>
           <Text style={styles.cellHead}>Longest Activity</Text>
         </View>
         <View style={styles.row}>
