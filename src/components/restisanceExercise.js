@@ -70,3 +70,5 @@ const ResistanceExercise = (props) => {
         </View>
     )
 }
+
+export default ResistanceExercise;
