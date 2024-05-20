@@ -3,7 +3,7 @@ import {Text, View, ScrollView, TouchableOpacity, Button} from 'react-native';
 import styles from "../styles/BreakdownStyles";
 import ActivityBreakdown from "../components/ActivityBreakdown";
 
-const Breakdown = () => {
+const Breakdown = ( {navigation}) => {
 
     
     const [selectedOption, setSelectedOption] = useState('breakdown');
@@ -34,7 +34,7 @@ const Breakdown = () => {
         {ActivityBreakdown()}
 
         <View style={styles.spacing} /> 
-        <Button title= 'View Past Workouts' onPress={() => console.log('Button was pressed!')} />
+        <Button title= 'View Past Workouts' onPress={() => navigation.navigate('PastWorkouts')} />
         <View style={styles.spacing} /> 
         </View>
       </ScrollView>
