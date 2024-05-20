@@ -62,5 +62,10 @@ export const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: 'bold',
         textAlign: 'center'
-    }
+    },
+    items: {
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        paddingVertical: 10
+      },
 });
