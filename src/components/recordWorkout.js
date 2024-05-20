@@ -1,5 +1,5 @@
 import React , {useState} from "react";
-import { View , TextInput, TouchableOpacity, ScrollView, Text} from "react-native";
+import { View , TextInput, TouchableOpacity, ScrollView, Text, Alert} from "react-native";
 import ExerciseList from "./exerciseList";
 import { styles } from "../styles/TrackingStyles";
 
@@ -46,47 +46,46 @@ const RecordWorkout = () => {
 
   return (
     <View style={styles.container}>
+        <View style={styles.Wrapper}>
+            
+            <View style={styles.sectionTitle}>
+            <TextInput style={styles.workoutTitle} onChangeText={handleNotEmpty} placeholder={'Enter Workout Title'} />
+            <TextInput style={styles.workoutLocation} placeholder={'Enter Location'} />
+            </View>
 
-      <View style={styles.Wrapper}>
-        
-        <View style={styles.sectionTitle}>
-          <TextInput style={styles.workoutTitle} onChangeText={handleNotEmpty} placeholder={'Enter Workout Title'} />
-          <TextInput style={styles.workoutLocation} placeholder={'Enter Location'} />
+            <ScrollView>
+            <ExerciseList exerciseItems={exerciseItems} setExerciseItems={setExerciseItems}/>
+            </ScrollView>
+
         </View>
 
-        <ScrollView>
-          <ExerciseList exerciseItems={exerciseItems} setExerciseItems={setExerciseItems}/>
-        </ScrollView>
-
-      </View>
-
-      <View style={styles.addExerciseWrapper}>
-        <TouchableOpacity onPress={() => handleAddCardio()}>
-          <View style={styles.addButton}>
-            <Text style={styles.type}>Cardio</Text>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity onPress={() => handleAddResistance()}>
-          <View style={styles.addButton}>
-            <Text style={styles.type}>Resistance</Text>
-          </View>
-        </TouchableOpacity>
-      </View>
-      <View style={styles.SaveWrapper}>
-          <TouchableOpacity onPress={() => handleSaveWorkout()}>
-            <View style={styles.SaveButton}>
-              <Text style={styles.type}>Save Workout</Text>
+        <View style={styles.addExerciseWrapper}>
+            <TouchableOpacity onPress={() => handleAddCardio()}>
+            <View style={styles.addButton}>
+                <Text style={styles.type}>Cardio</Text>
             </View>
-          </TouchableOpacity>
-  
-          <TouchableOpacity onPress={() => handleSaveTemplate()}>
-            <View style={styles.SaveButton}>
-              <Text style={styles.type}>Save as Template</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity onPress={() => handleAddResistance()}>
+            <View style={styles.addButton}>
+                <Text style={styles.type}>Resistance</Text>
             </View>
-          </TouchableOpacity>
-  
+            </TouchableOpacity>
         </View>
+        <View style={styles.SaveWrapper}>
+            <TouchableOpacity onPress={() => handleSaveWorkout()}>
+                <View style={styles.SaveButton}>
+                <Text style={styles.type}>Save Workout</Text>
+                </View>
+            </TouchableOpacity>
+    
+            <TouchableOpacity onPress={() => handleSaveTemplate()}>
+                <View style={styles.SaveButton}>
+                <Text style={styles.type}>Save as Template</Text>
+                </View>
+            </TouchableOpacity>
+    
+            </View>
 
     </View>
   )
