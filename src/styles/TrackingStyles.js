@@ -1,4 +1,4 @@
-import { rhinestoneGrey, crackedPepper, marineBlue, seaSerpent, skyBlue, lycheeRed } from 'src/assests/colors.js';
+import { rhinestoneGrey, crackedPepper, marineBlue, seaSerpent, skyBlue, lycheeRed } from '../assests/colors.js';
 
 export const styles = StyleSheet.create({
     //styling for exercise components

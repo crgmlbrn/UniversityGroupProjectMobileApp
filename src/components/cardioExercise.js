@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, Alert, TextInput } from "react-native";
-import styles from 'src/styles/TrackingStyles.js';
+import styles from '../styles/TrackingStyles.js';
 
 const CardioExercise = (props) => {
 
