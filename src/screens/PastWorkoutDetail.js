@@ -1,0 +1,18 @@
+import React from "react";
+import { View } from "react-native";
+import ViewPastWorkout from "../components/viewPastWorkout";
+
+const PastWorkoutDetail = () => {
+    const workout = {
+        workoutName: 'Chest, Shoulders Bis',
+        location: 'Pure Gym',
+        exercises: [{type: 'cardio', name: 'Treadmill', distance: 10, time: 10, heartRate: 10, calories: 10},
+        {type: 'resistance', name: 'Bench Press', weights: [24,24,22], reps:[8,8,10]}]
+      }
+
+    return ( <View>
+        <ViewPastWorkout workout={workout} />
+    </View>);
+}
+
+export default PastWorkoutDetail;
