@@ -69,15 +69,15 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-between',
         paddingVertical: 10
       },
-      container: {
-        flex: 1,
+    container: {
+        height: '100%',
         backgroundColor: rhinestoneGrey
       },
-      Wrapper: {
+    Wrapper: {
         paddingTop: 80,
         paddingHorizontal: 20
       },
-      sectionTitle: {
+    sectionTitle: {
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
@@ -85,7 +85,7 @@ export const styles = StyleSheet.create({
         backgroundColor: rhinestoneGrey,
         paddingVertical: 10
       },
-      workoutTitle:{
+    workoutTitle:{
           backgroundColor: skyBlue,
           paddingHorizontal: 15,
           width: 200,
@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
           fontSize: 14,
           fontWeight: 'bold'
       },
-      workoutLocation:{
+    workoutLocation:{
         backgroundColor: skyBlue,
         paddingHorizontal: 15,
         width: 120,
@@ -103,7 +103,7 @@ export const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: 'slightly-light'
       },
-      addExerciseWrapper: {
+    addExerciseWrapper: {
         position: 'absolute',
         bottom: 70,
         width: '100%',
@@ -112,21 +112,21 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         backgroundColor: rhinestoneGrey,
         paddingVertical:10
-      },
-      addButton: {
+    },
+    addButton: {
         width: 80,
         height: 60,
         backgroundColor: lycheeRed,
         borderRadius: 30,
         justifyContent: 'center',
         alignItems: 'center'
-      },
-      type: {
+    },
+    type: {
         color: rhinestoneGrey,
         fontSize: 14,
         fontWeight: 'bold'
-      },
-      SaveWrapper: {
+    },
+    SaveWrapper: {
         position: 'absolute',
         bottom: 0,
         width: '100%',
