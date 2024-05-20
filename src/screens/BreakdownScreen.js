@@ -16,19 +16,7 @@ const Breakdown = ( {navigation}) => {
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.container}>
         
-        <View style={styles.optionsContainer}>
-          <TouchableOpacity
-            style={[styles.optionButton, selectedOption === 'breakdown' && styles.selectedOption]}
-            onPress={() => handleChange('breakdown')}>
-              <Text style={styles.optionText}>Breakdown</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-            style={[styles.optionButton, selectedOption === 'goals' && styles.selectedOption]}
-            onPress={() => handleChange('goals')}>
-              <Text style={styles.optionText}>Goals</Text>
-            </TouchableOpacity>
-           
-        </View>
+
 
         <Text style={styles.title}>breakdown</Text>
         {ActivityBreakdown()}
