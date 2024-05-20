@@ -1,3 +1,4 @@
+import { StyleSheet } from "react-native";
 import { rhinestoneGrey, crackedPepper, marineBlue, seaSerpent, skyBlue, lycheeRed } from '../assests/colors.js';
 
 export const styles = StyleSheet.create({
