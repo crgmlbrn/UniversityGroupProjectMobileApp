@@ -35,15 +35,17 @@ export const styles = StyleSheet.create({
         textAlign: 'center',
     },
     body: {
+        flexDirection: 'column',
         backgroundColor: skyBlue,
         padding: 10
     },
     bodyRow: {
+        height: 40,
         flexDirection: 'row',
         justifyContent: 'space-evenly'
     },
     input: {
-        width: 100,
+        width: 90,
         color: crackedPepper,
         fontSize: 14,
         fontWeight: 'slightly-light',
@@ -56,7 +58,8 @@ export const styles = StyleSheet.create({
         width: 20,
         height: 20,
         borderRadius: 10,
-        backgroundColor: lycheeRed
+        backgroundColor: lycheeRed,
+        zIndex: 1000
     },
     buttonLabel:{
         color: rhinestoneGrey,

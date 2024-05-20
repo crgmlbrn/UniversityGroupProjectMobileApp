@@ -20,7 +20,7 @@ const ResistanceExercise = (props) => {
     const handleAddSet = () => {
         let index = weightItems.length
         index += 1
-        if (index<=4){
+        if (index<=3){
         let string = 'Weight ' + index
         setWeightItems([...weightItems, string])
         string = 'Reps ' + index
