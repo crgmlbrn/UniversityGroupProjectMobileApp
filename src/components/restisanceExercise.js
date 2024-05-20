@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { View, Text, StyleSheet, TextInput, Alert, TouchableOpacity } from "react-native";
-import styles from '../styles/TrackingStyles.js';
+import React from "react";
+import { View, Text, TextInput, Alert, TouchableOpacity } from "react-native";
+import { styles } from '../styles/TrackingStyles.js';
 
 
 
