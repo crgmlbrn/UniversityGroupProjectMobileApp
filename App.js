@@ -4,11 +4,13 @@ import {
   View, Text,
   StyleSheet
 } from 'react-native';
+import ShowTemplateCards from './src/components/ViewTemplateCards';
 
 
 const App = () => {
   return <SafeAreaView style={styles.container}>
     <Text style={styles.title}>GetFitMate!!!</Text>
+    <ShowTemplateCards/>
   </SafeAreaView>
 }
 

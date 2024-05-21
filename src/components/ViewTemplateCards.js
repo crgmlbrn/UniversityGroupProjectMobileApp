@@ -1,17 +1,17 @@
 import React from "react";
 import { ScrollView, View } from "react-native";
-import workouts from "../assests/workouts.json"
-import Card from "./Card";
+import templates from "../assests/templates.json"
+import Card from "./TemplateCard";
 
 const ShowTemplateCards = () => {
     
     return (
         <View>
         <ScrollView>
-        {workouts.map((workout, index) => (
+        {templates.map((template, index) => (
             <Card
                 key={index}
-                workout={workout}
+                template={template}
                 //navigation={navigation}
                 />
 
