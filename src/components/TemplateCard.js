@@ -14,8 +14,8 @@ const Card = ({template}) => {
         <TouchableOpacity style={styles.card} onPress={() => DisplayWorkout()}>
             <View>
                 <Text style={styles.name}>{template["name"]}</Text>
-                <Text style={styles.location}>{template["location"]}</Text>
-                <Text style={styles.location}>{template['date']['day']}/{template['date']['month']}/{template['date']['year']}
+                <Text style={styles.description}>{template["description"]}</Text>
+                <Text style={styles.creator}>created by: {template["creator"]}
                 </Text>
 
             </View>

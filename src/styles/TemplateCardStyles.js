@@ -25,6 +25,18 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.8,
         shadowRadius: 2,
         elevation: 1,
+    },
+    name: {
+        color: '#000',
+        fontSize: 20,
+        fontWeight: 'bold',
+    },
+    description: {
+        fontSize: 16,
+    },
+    creator: {
+        fontSize: 14,
+        color: '#111'
     }
     
 });

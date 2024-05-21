@@ -1,74 +1,82 @@
-
 [
     {
         "name": "Chest and Shoulders",
-        "date": { "day": 5, "month": 4, "year": 2024 },
+        "PT/shared": true,
+        "creator": "Craig",
         "description": "This chest and shoulders workout builds strength and definition with a mix of bench presses, shoulder presses, and fly movements. It's balanced for effective upper body development and suitable for all fitness levels.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Bench Press", "Incline Dumbbell Press", "Dumbbell Shoulder Press", "Chest Flyes", "Lateral Raises"]
+        "followers": 121,
+        "used": 23
     },
     {
         "name": "Leg Day Blast",
-        "date": { "day": 7, "month": 4, "year": 2024 },
-        "description": "A comprehensive leg workout targeting quads, hamstrings, glutes, and calves for strength and endurance.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Squats", "Leg Press", "Lunges", "Hamstring Curls", "Calf Raises"]
+        "PT/shared": true,
+        "creator": "Harvey",
+        "description": "A high-intensity leg workout focused on building strength and endurance. Includes squats, lunges, and leg presses, suitable for all fitness levels.",
+        "followers": 91,
+        "used": 31
     },
     {
-        "name": "Back and Biceps",
-        "date": { "day": 9, "month": 4, "year": 2024 },
-        "description": "Strengthen and define your back and biceps with this focused routine, featuring rows, pull-ups, and curls.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Deadlifts", "Bent Over Rows", "Lat Pulldowns", "Bicep Curls", "Hammer Curls"]
+        "name": "Full Body Burn",
+        "PT/shared": true,
+        "creator": "Ashley",
+        "description": "An intense full-body workout designed to torch calories and build muscle. Incorporates HIIT, weight training, and core exercises for a comprehensive session.",
+        "followers": 150,
+        "used": 40
     },
     {
-        "name": "Core Workout",
-        "date": { "day": 11, "month": 4, "year": 2024 },
-        "description": "A targeted core workout to build strength and stability in your abs and lower back.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Planks", "Russian Twists", "Leg Raises", "Bicycle Crunches", "Mountain Climbers"]
+        "name": "Back and Biceps Builder",
+        "PT/shared": false,
+        "creator": "Jordan",
+        "description": "Target your back and biceps with this focused routine. Includes deadlifts, rows, and curls for maximum muscle engagement.",
+        "followers": 110,
+        "used": 29
     },
     {
-        "name": "Full Body HIIT",
-        "date": { "day": 13, "month": 4, "year": 2024 },
-        "description": "A high-intensity interval training session to boost cardiovascular fitness and burn calories.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Burpees", "Jump Squats", "Push-Ups", "High Knees", "Kettlebell Swings"]
+        "name": "Core Strength Circuit",
+        "PT/shared": true,
+        "creator": "Megan",
+        "description": "Enhance your core strength with a series of challenging exercises. Features planks, crunches, and leg raises for a solid midsection workout.",
+        "followers": 134,
+        "used": 50
     },
     {
-        "name": "Upper Body Strength",
-        "date": { "day": 15, "month": 4, "year": 2024 },
-        "description": "An upper body workout focusing on building strength in the chest, back, and arms.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Pull-Ups", "Bench Press", "Dumbbell Rows", "Overhead Press", "Tricep Dips"]
+        "name": "HIIT Cardio Blast",
+        "PT/shared": true,
+        "creator": "Tom",
+        "description": "High-intensity interval training designed to burn fat and improve cardiovascular fitness. Combines short bursts of intense activity with recovery periods.",
+        "followers": 200,
+        "used": 70
     },
     {
-        "name": "Lower Body Power",
-        "date": { "day": 17, "month": 4, "year": 2024 },
-        "description": "A workout designed to increase power and strength in the lower body, focusing on explosive movements.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Box Jumps", "Bulgarian Split Squats", "Deadlifts", "Leg Extensions", "Calf Raises"]
+        "name": "Glute and Hamstring Focus",
+        "PT/shared": false,
+        "creator": "Laura",
+        "description": "Build and tone your glutes and hamstrings with this targeted workout. Includes hip thrusts, Romanian deadlifts, and leg curls.",
+        "followers": 95,
+        "used": 33
     },
     {
-        "name": "Yoga Flexibility",
-        "date": { "day": 19, "month": 4, "year": 2024 },
-        "description": "A yoga session aimed at improving flexibility, balance, and relaxation.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Downward Dog", "Warrior II", "Triangle Pose", "Seated Forward Bend", "Child's Pose"]
+        "name": "Upper Body Power",
+        "PT/shared": true,
+        "creator": "Mike",
+        "description": "Increase upper body strength with a combination of compound and isolation exercises. Features bench presses, rows, and tricep extensions.",
+        "followers": 145,
+        "used": 60
     },
     {
-        "name": "Cardio Burn",
-        "date": { "day": 21, "month": 4, "year": 2024 },
-        "description": "A high-intensity cardio workout designed to burn calories and improve cardiovascular fitness.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Jumping Jacks", "Mountain Climbers", "Burpees", "High Knees", "Sprint Intervals"]
+        "name": "Functional Fitness",
+        "PT/shared": true,
+        "creator": "Samantha",
+        "description": "Improve overall fitness with functional movements that mimic everyday activities. Incorporates kettlebell swings, box jumps, and medicine ball throws.",
+        "followers": 180,
+        "used": 47
     },
     {
-        "name": "Mobility and Stretching",
-        "date": { "day": 23, "month": 4, "year": 2024 },
-        "description": "A session focused on improving overall mobility and flexibility through dynamic and static stretching.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Hip Circles", "Hamstring Stretch", "Quad Stretch", "Shoulder Stretch", "Cat-Cow Stretch"]
+        "name": "Yoga Flexibility Flow",
+        "PT/shared": false,
+        "creator": "Emily",
+        "description": "Enhance your flexibility and relaxation with this yoga flow session. Includes a series of stretches and poses aimed at improving range of motion and reducing stress.",
+        "followers": 170,
+        "used": 55
     }
-
 ]
