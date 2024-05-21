@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {Text, View, ScrollView, Button} from 'react-native';
-import styles from "../styles/BreakdownStyles";
-import TextBox from "../components/Table";
+import styles from "../components/CangePasswordComponent"
+import TextBox from "../components/CangePasswordComponent";
 
 
 const ChangePassword = () => {
@@ -16,7 +16,6 @@ const ChangePassword = () => {
         <TextBox />
         <Button title= 'Change Password' onPress={() => console.log('Button was pressed!')} />
         </View>
-       
         </ScrollView>
 
 
