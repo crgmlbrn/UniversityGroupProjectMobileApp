@@ -7,10 +7,10 @@ import {
   ScrollView,
 } from 'react-native';
 import {signUpWithEmailAndPassword} from '../services/FirebaseAuth';
-import CustomAlert from './CustomAlert';
+import CustomAlert from '../components/CustomAlert';
 import styles from '../styles/SignUpFormStyles';
 
-const SignUpForm = () => {
+const SignUpForm = ({navigation}) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
@@ -74,7 +74,7 @@ const SignUpForm = () => {
           email,
           password,
         );
-        if(userCredential){
+        if (userCredential) {
           console.log('User registered successfully:', userCredential);
           setAlertMessage('User registered successfully');
           setAlertVisible(true);
@@ -115,13 +115,17 @@ const SignUpForm = () => {
         <TouchableOpacity style={styles.button} onPress={handleSubmit}>
           <Text style={styles.buttonText}>Continue</Text>
         </TouchableOpacity>
-         
+
         <CustomAlert
           visible={alertVisible}
           message={alertMessage}
-          onClose={() => setAlertVisible(false)}
+          onClose={() => {
+            setAlertVisible(false);
+            if (alertMessage === 'User registered successfully') {
+              navigation.navigate('UserDetailsForm');
+            }
+          }}
         />
-        
       </View>
     </ScrollView>
   );

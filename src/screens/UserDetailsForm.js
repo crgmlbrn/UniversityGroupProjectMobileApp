@@ -3,7 +3,7 @@ import { View, Text, TextInput, Button, Switch, TouchableOpacity, ScrollView } f
 import styles from '../styles/UserDetailsStyles';
 
 
-const UserDetailsForm = ({ onSubmit }) => {
+const UserDetailsForm = ({ navigation }) => {
     const [name, setName] = useState('');
     const [age, setAge] = useState('');
     const [height, setHeight] = useState('');
