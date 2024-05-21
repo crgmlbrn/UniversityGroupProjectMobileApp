@@ -9,8 +9,14 @@ const TextBox = () => {
   const [errorMessage, setErrorMessage] = useState('');
 
   const validatePasswords = () => {
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
+
     if (!oldPassword || !newPassword || !confirmNewPassword) {
       setErrorMessage('All fields are required');
+      return false;
+    }
+    if (!passwordRegex.test(newPassword)) {
+      setErrorMessage('New password must be at least 6 characters long, include an uppercase letter, a lowercase letter, a number, and a special character');
       return false;
     }
     if (newPassword !== confirmNewPassword) {
