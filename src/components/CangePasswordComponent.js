@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SafeAreaView, StyleSheet, TextInput, View, Text } from 'react-native';
+import { SafeAreaView, StyleSheet, TextInput, View, Text, Button } from 'react-native';
 import styles from "../styles/ChangePasswordStyles";
 
 const TextBox = () => {
@@ -8,23 +8,23 @@ const TextBox = () => {
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleNewPasswordChange = (password) => {
-    setNewPassword(password);
-    // Reset the error message when user starts typing again
-    if (errorMessage) setErrorMessage('');
-  };
-
-  const handleConfirmNewPasswordChange = (password) => {
-    setConfirmNewPassword(password);
-    // Reset the error message when user starts typing again
-    if (errorMessage) setErrorMessage('');
-  };
-
   const validatePasswords = () => {
+    if (!oldPassword || !newPassword || !confirmNewPassword) {
+      setErrorMessage('All fields are required');
+      return false;
+    }
     if (newPassword !== confirmNewPassword) {
       setErrorMessage('New passwords do not match');
-    } else {
-      setErrorMessage('');
+      return false;
+    }
+    setErrorMessage('');
+    return true;
+  };
+
+  const handleChangePassword = () => {
+    if (validatePasswords()) {
+      // Proceed with changing the password
+      console.log('Passwords are valid, proceed with the change');
     }
   };
 
@@ -44,7 +44,7 @@ const TextBox = () => {
           style={styles.input}
           placeholder="New Password"
           value={newPassword}
-          onChangeText={handleNewPasswordChange}
+          onChangeText={setNewPassword}
           secureTextEntry
         />
       </View>
@@ -53,12 +53,13 @@ const TextBox = () => {
           style={styles.input}
           placeholder="Confirm New Password"
           value={confirmNewPassword}
-          onChangeText={handleConfirmNewPasswordChange}
+          onChangeText={setConfirmNewPassword}
           onBlur={validatePasswords} // Validate when the user leaves the input field
           secureTextEntry
         />
       </View>
       {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
+      <Button title="Change Password" onPress={handleChangePassword} />
     </SafeAreaView>
   );
 };
