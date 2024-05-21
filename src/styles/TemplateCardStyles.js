@@ -37,7 +37,16 @@ const styles = StyleSheet.create({
     creator: {
         fontSize: 14,
         color: '#111'
-    }
+    },
+    follows: {
+        fontSize: 12,
+        color: '#111',
+    },
+    spacing: {
+        marginBottom: 150, 
+      },
+    
+    
     
 });
 export default styles;

@@ -15,8 +15,14 @@ const Card = ({template}) => {
             <View>
                 <Text style={styles.name}>{template["name"]}</Text>
                 <Text style={styles.description}>{template["description"]}</Text>
-                <Text style={styles.creator}>created by: {template["creator"]}
-                </Text>
+                <Text style={styles.creator}>created by: {template["creator"]}</Text>
+                {template["PT/shared"] &&  ( <>
+                    <Text style={styles.follows}>followers: {template["followers"]}</Text>
+                    <Text style={styles.follows}>completed {template["used"]} times in the last week</Text>
+                    </>
+                )}
+                
+                
 
             </View>
         </TouchableOpacity>
