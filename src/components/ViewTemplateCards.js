@@ -1,7 +1,8 @@
 import React from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, View, Text } from "react-native";
 import templates from "../assests/templates.json"
 import Card from "./TemplateCard";
+import styles from "../styles/TemplateCardStyles";
 
 const ShowTemplateCards = () => {
     
@@ -16,6 +17,7 @@ const ShowTemplateCards = () => {
                 />
 
         ))}
+        <Text style={styles.spacing} />
         </ScrollView>
         </View>
     )

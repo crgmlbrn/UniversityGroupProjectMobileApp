@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
         color: '#111',
     },
     spacing: {
-        marginBottom: 150, 
+        marginBottom: 100, 
       },
     
     
