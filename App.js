@@ -1,26 +1,22 @@
 import * as React from 'react';
-import {Text, View} from 'react-native'
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-import BreakdownScreen from './src/screens/BreakdownScreen';
-import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
+import SignUpForm from './src/screens/SignUpForm';
+import UserDetailsForm from './src/screens/UserDetailsForm';
+import LoginScreen from './src/screens/LoginScreen';
 
 const Stack = createNativeStackNavigator();
 
-const App = () => {
+function App() {
   return (
-    
-      <NavigationContainer >
-        <Stack.Navigator initialRouteName='Breakdown'>
-          <Stack.Screen name='Breakdown' component={BreakdownScreen}/>
-          <Stack.Screen name='PastWorkouts' component={PastWorkoutScreen}/>
-        </Stack.Navigator>
-
-      </NavigationContainer>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Login" screenOptions={{headerShown: false}}>
+        <Stack.Screen name="Login" component={LoginScreen} />
+        <Stack.Screen name="SignUp" component={SignUpForm} />
+        <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
+      </Stack.Navigator>
+    </NavigationContainer>
   );
-};
-
-
+}
 
 export default App;

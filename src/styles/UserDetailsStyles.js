@@ -1,21 +1,73 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet } from "react-native";
 
-export default StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
-        flex: 1,
-        padding: 20,
+      flexGrow: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: '#E3F2FD',
+      paddingVertical: 20,
     },
-    header: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        marginBottom: 20,
+    innerContainer: {
+      width: '80%',
+      alignItems: 'center',
     },
-    checkboxContainer: {
-        flexDirection: 'row',
-        marginBottom: 20,
-        alignItems: 'center',
+    title: {
+      fontSize: 24,
+      fontWeight: 'bold',
+      color: '#534F4E',
+      textAlign: 'center',
+      marginBottom: 20,
+      textTransform: 'uppercase',
+    },
+    separator: {
+      width: '100%',
+      height: 1,
+      backgroundColor: '#534F4E',
+      marginBottom: 20,
+    },
+    input: {
+      height: 40,
+      width: '100%',
+      borderColor: '#FFA500',
+      borderWidth: 1,
+      borderRadius: 10,
+      marginBottom: 10,
+      paddingHorizontal: 10,
+      backgroundColor: 'white',
+    },
+    inputError: {
+      borderColor: 'red',
+    },
+    switchContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      width: '100%',
+      marginBottom: 20,
     },
     label: {
-        margin: 8,
+      fontSize: 18,
+      color: '#534F4E',
     },
-});
+    error: {
+      color: 'red',
+      marginBottom: 10,
+      alignSelf: 'flex-start',
+    },
+    button: {
+      backgroundColor: '#FFA500',
+      borderRadius: 10,
+      paddingVertical: 10,
+      paddingHorizontal: 20,
+      marginTop: 30,
+      alignSelf: 'center',
+    },
+    buttonText: {
+      color: 'white',
+      fontSize: 18,
+      fontWeight: 'bold',
+    },
+  });
+  
+  export default styles;
