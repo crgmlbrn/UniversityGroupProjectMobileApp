@@ -1,3 +1,7 @@
+//Harvey Orskov 22031281
+//displays information about a template in a card, the card can be clicked to 
+//run DisplayWorkout which will display all information and functions to do with that template
+//if a template has 'PT/shared' selected then a follow count and completed count is shown also
 import React from "react";
 import { View, Text, TouchableOpacity } from 'react-native';
 import styles from "../styles/TemplateCardStyles";

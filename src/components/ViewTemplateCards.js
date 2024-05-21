@@ -1,3 +1,5 @@
+//Harvey Orskov 22031281
+//renders all the workout template cards
 import React from "react";
 import { ScrollView, View, Text } from "react-native";
 import templates from "../assests/templates.json"

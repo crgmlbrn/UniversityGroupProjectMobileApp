@@ -1,3 +1,5 @@
+//Harvey Orskov 22031281
+// styles for templateCard and ViewTemplateCards
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
