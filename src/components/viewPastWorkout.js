@@ -1,20 +1,27 @@
 import React from "react";
 import { View, Text, ScrollView } from "react-native";
 import { styles } from "../styles/PastWorkoutStyles";
+import PastWorkoutExercises from "./PastWorkoutExercises";
 
-const ViewPastWorkout = ({workout}) => {
-    return(
+const ViewPastWorkout = ({ workout }) => {
+    return (
         <View style={styles.container}>
-            <View style={styles.sectionTitle}>
-                <Text style={styles.workoutName}>{workout.workoutName}</Text>
-                <Text style={styles.workoutLocation}>{workout.location}</Text>
+            <View style={styles.wrapper}>
+                <View style={styles.sectionTitle}>
+                    <Text style={styles.workoutName}>{workout.workoutName}</Text>
+                    <Text style={styles.workoutDetails}>{workout.date}</Text>
+                </View>
+                <View style={styles.description}>
+                    <Text style={styles.workoutDescription}>{workout.description}</Text>
+                    <Text style={styles.workoutDetails}>{workout.location}</Text>
+                </View>
+
+                <ScrollView>
+                    <PastWorkoutExercises exercises={workout.exercises} />
+                </ScrollView>
             </View>
-
-            <ScrollView>
-
-            </ScrollView>
         </View>
     );
-}
+};
 
 export default ViewPastWorkout;
