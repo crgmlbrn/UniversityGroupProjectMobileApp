@@ -24,15 +24,6 @@ const UserDetailsForm = ({ navigation }) => {
             delete newErrors.name;
           }
           break;
-        case 'age':
-          if (!value.trim()) {
-            newErrors.age = 'Age is required';
-          } else if (isNaN(value) || value <= 0) {
-            newErrors.age = 'Age should be a positive number';
-          } else {
-            delete newErrors.age;
-          }
-          break;
         case 'height':
           if (!value.trim()) {
             newErrors.height = 'Height is required';
@@ -66,7 +57,6 @@ const UserDetailsForm = ({ navigation }) => {
     const handleSubmit = () => {
       const newErrors = {
         ...validate('name', name),
-        ...validate('age', age),
         ...validate('height', height),
         ...validate('weight', weight),
       };
@@ -74,7 +64,6 @@ const UserDetailsForm = ({ navigation }) => {
       if (Object.keys(newErrors).length === 0) {
         const userDetails = {
           name,
-          age,
           height,
           weight,
           newsletter,
@@ -100,15 +89,6 @@ const UserDetailsForm = ({ navigation }) => {
             style={[styles.input, errors.name && styles.inputError]}
           />
           {errors.name && <Text style={styles.error}>{errors.name}</Text>}
-          <TextInput
-            placeholder="Age"
-            value={age}
-            onChangeText={setAge}
-            onBlur={() => handleBlur('age', age)}
-            style={[styles.input, errors.age && styles.inputError]}
-            keyboardType="numeric"
-          />
-          {errors.age && <Text style={styles.error}>{errors.age}</Text>}
           <TextInput
             placeholder="Height"
             value={height}
