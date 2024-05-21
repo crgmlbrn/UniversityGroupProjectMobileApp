@@ -2,12 +2,13 @@ import React from "react";
 import { ScrollView, View } from "react-native";
 import workouts from "../assests/workouts.json"
 import Card from "./Card";
+import styles from "../styles/PastWorkoutsStyles";
 
 const ShowCards = () => {
     
     return (
         <View>
-        <ScrollView>
+        <ScrollView style={styles.scrollContainer}>
         {workouts.map((workout, index) => (
             <Card
                 key={index}

@@ -14,8 +14,8 @@ const Card = ({workout}) => {
         <TouchableOpacity style={styles.card} onPress={() => DisplayWorkout()}>
             <View>
                 <Text style={styles.name}>{workout["name"]}</Text>
-                <Text style={styles.location}>{workout["location"]}</Text>
-                <Text style={styles.location}>{workout['date']['day']}/{workout['date']['month']}/{workout['date']['year']}
+                <Text style={styles.description}>{workout["location"]}</Text>
+                <Text style={styles.description}>{workout['date']['day']}/{workout['date']['month']}/{workout['date']['year']}
                 </Text>
 
             </View>
