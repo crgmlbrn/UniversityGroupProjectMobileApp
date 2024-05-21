@@ -88,11 +88,24 @@ export const styles = StyleSheet.create({
         backgroundColor: rhinestoneGrey,
         paddingVertical: 10
       },
+    textInput: {
+        width: 320,
+        paddingHorizontal: 15,
+        borderColor: crackedPepper,
+        borderWidth: 1,
+        borderRadius: 5,
+        textAlignVertical: 'top',
+        color: crackedPepper,
+        fontSize: 14,
+        fontWeight: 'bold'
+    },
     workoutTitle:{
           backgroundColor: skyBlue,
           paddingHorizontal: 15,
           width: 200,
-          borderRadius: 10,
+          borderColor: crackedPepper,
+          borderWidth: 1,
+          borderRadius: 5,
           color: crackedPepper,
           fontSize: 14,
           fontWeight: 'bold'
@@ -101,7 +114,9 @@ export const styles = StyleSheet.create({
         backgroundColor: skyBlue,
         paddingHorizontal: 15,
         width: 120,
-        borderRadius: 10,
+        borderColor: crackedPepper,
+        borderWidth: 1,
+        borderRadius: 5,
         color: crackedPepper,
         fontSize: 14,
         fontWeight: 'slightly-light'

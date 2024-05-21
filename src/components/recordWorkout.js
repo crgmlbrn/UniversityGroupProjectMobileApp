@@ -52,6 +52,7 @@ const RecordWorkout = () => {
             <TextInput style={styles.workoutTitle} onChangeText={handleNotEmpty} placeholder={'Enter Workout Title'} />
             <TextInput style={styles.workoutLocation} placeholder={'Enter Location'} />
             </View>
+            <ScalableTextInput placeholder={'Enter Workout Description'}/>
 
             <ScrollView>
             <ExerciseList exerciseItems={exerciseItems} setExerciseItems={setExerciseItems}/>
