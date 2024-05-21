@@ -1,35 +1,22 @@
-import React from 'react';
-import {
-  SafeAreaView,
-  View, Text,
-  StyleSheet
-} from 'react-native';
+// App.js
 
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import SignUpForm from './src/screens/SignUpForm';
+import UserDetailsForm from './src/screens/UserDetailsForm';
 
-const App = () => {
-  return <SafeAreaView style={styles.container}>
-    <Text style={styles.title}>GetFitMate!!!</Text>
-  </SafeAreaView>
+const Stack = createNativeStackNavigator();
+
+function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="SignUp" screenOptions={{headerShown: false}}>
+        <Stack.Screen name="SignUp" component={SignUpForm} />
+        <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 24,
-    backgroundColor: '#eaeaea',
-  },
-  title: {
-    marginTop: 16,
-    paddingVertical: 8,
-    borderWidth: 4,
-    borderColor: '#20232a',
-    borderRadius: 6,
-    backgroundColor: '#61dafb',
-    color: '#20232a',
-    textAlign: 'center',
-    fontSize: 30,
-    fontWeight: 'bold',
-  },
-});
 
 export default App;
