@@ -1,0 +1,33 @@
+import React, {useState} from "react";
+import {Text, View, ScrollView, TouchableOpacity, Button} from 'react-native';
+import styles from "../styles/BreakdownStyles";
+import ActivityBreakdown from "../components/ActivityBreakdown";
+
+const Breakdown = ( {navigation}) => {
+
+    
+    const [selectedOption, setSelectedOption] = useState('breakdown');
+    const handleChange = (option) => {
+  
+    setSelectedOption(option);
+    };
+
+    return (
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View style={styles.container}>
+        
+
+
+        <Text style={styles.title}>breakdown</Text>
+        {ActivityBreakdown()}
+
+        <View style={styles.spacing} /> 
+        <Button title= 'View Past Workouts' onPress={() => navigation.navigate('PastWorkouts')} />
+        <View style={styles.spacing} /> 
+        </View>
+      </ScrollView>
+
+    )
+};
+
+export default Breakdown;
