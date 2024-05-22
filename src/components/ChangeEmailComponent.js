@@ -10,10 +10,15 @@ const ChangeEmailComponent = () => {
   const [errorMessage, setErrorMessage] = useState('');
 
   const validateFields = () => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
 
     if (!email || !weight || !height || !password) {
       setErrorMessage('All fields are required');
+      return false;
+    }
+    if (!emailRegex.test(email)) {
+      setErrorMessage('Invalid email format');
       return false;
     }
     if (!passwordRegex.test(password)) {
