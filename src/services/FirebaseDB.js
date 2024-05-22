@@ -33,3 +33,13 @@ export const updateNewsletterPreference = async (userId, preference) => {
     throw error;
   }
 };
+
+export const addGoal = async (userId, goal) => {
+  try {
+    await firestore().collection('users').doc(userId).collection('goals').add(goal);
+    console.log('Goal added successfully');
+  } catch (error) {
+    console.error('Error adding goal:', error);
+    throw error;
+  }
+};
