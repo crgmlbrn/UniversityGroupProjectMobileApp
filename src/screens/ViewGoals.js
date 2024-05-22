@@ -1,53 +1,58 @@
-
-import React from 'react';
-import { Button, View, Text } from 'react-native';
+import {useState, useEffect, React} from 'react';
+import {Button, View, Text} from 'react-native';
 import GoalStyles from '../styles/GoalStyles';
 import GoalList from '../components/GoalList';
+import {fetchGoals} from '../services/FirebaseDB';
+import auth from '@react-native-firebase/auth';
 
+const ViewGoals = ({navigation}) => {
+  const [goals, setGoals] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-const ViewGoals= ({ navigation }) => {
-  const goals = [
-    {
-        title: 'Swim 30km',
-        targetType:'cumulativeTarget',
-        targetExerciseType: 'cardio',
-        targetExercise: 'Swimming',
-        targetMetric: 'distance',
-        deadline: '19/12/2026',
-        targetValue: 30,
-        progress:0.8
-    },
-    {
-        title: 'Complete a 12km run',
-        targetType:'singleTarget',
-        targetExerciseType: 'cardio',
-        targetExercise: 'Running',
-        targetMetric: 'distance',
-        deadline: '17/5/2024',
-        targetValue: 12,
-        progress: 9.8
-    },
-    {
-        title: 'Complete an 85kg deadlift',
-        targetType:'singleTarget',
-        targetExerciseType: 'rt',
-        targetExercise: 'Deadlift',
-        targetMetric: 'weight',
-        deadline: '23/9/2024',
-        targetValue: 85,
-        progress: 75
-    }
+  useEffect(() => {
+    const getGoals = async () => {
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          const userGoals = await fetchGoals(currentUser.uid);
+          setGoals(userGoals);
+          console.log(userGoals);
+        } else {
+          throw new Error('No user is currently logged in');
+        }
+      } catch (error) {
+        console.error('Error fetching goals:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  ]
- 
+    getGoals();
+  }, []);
+
+  if (loading) {
+    return (
+      <View>
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
+
   return (
-    //list
     <View style={GoalStyles.container}>
-        <Text title='Goals' style={GoalStyles.screenHeader}/>
-        <Button title='Add new goal' onPress={()=> navigation.navigate('AddGoal')} style={GoalStyles.button}/>
-        <GoalList goals={goals} navigation={navigation}/>
+      <Text title="Goals" style={GoalStyles.screenHeader} />
+      <Button
+        title="Add new goal"
+        onPress={() => navigation.navigate('AddGoal')}
+        style={GoalStyles.button}
+      />
+      {goals.length > 0 ? (
+        <GoalList goals={goals} navigation={navigation} />
+      ) : (
+        <Text>No goals found</Text>
+      )}
     </View>
   );
-}
+};
 
 export default ViewGoals;
