@@ -1,9 +1,9 @@
 //Created by Hal 180722370
 //Serves as form for users to input the goals. Depending on the type of the goal, different inputs may be necessary, so subcomponents were introduced. All inputs are validated.
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, Alert, TouchableOpacity } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 import {Picker} from '@react-native-picker/picker';
-import {isMatch, isBefore, parse } from 'date-fns';
+import {isMatch, isBefore, parse, format } from 'date-fns';
 import CardioGoalForm from './CardioGoalForm';
 import RTGoalForm from './RTGoalForm';
 import TotalGoalForm from './TotalGoalForm';
@@ -94,6 +94,7 @@ const GoalForm = () => {
       };
   
       if (Object.keys(newErrors).length === 0) {
+        setStartDate(format(new Date(), 'dd/MM/yyyy'));
         const userDetails = {
           title,
           startDate,
@@ -149,8 +150,7 @@ const GoalForm = () => {
           <Picker.Item label="Total number of workouts" value="*" />
         </Picker>
         {errors.targetExerciseType && <Text style={GoalStyles.error}>{errors.targetExerciseType}</Text>}
-        
-        //passing 
+      
         {targetExerciseType === 'cardio' && <CardioGoalForm
           targetExercise={targetExercise}
           setTargetExercise={setTargetExercise}
@@ -164,8 +164,8 @@ const GoalForm = () => {
         {targetExerciseType === 'rt' && <RTGoalForm 
           targetExercise={targetExercise}
           setTargetExercise={setTargetExercise}
-          targetValue={targetValue}
           setTargetMetric={setTargetMetric}
+          targetValue={targetValue}
           setTargetValue={setTargetValue}
           errors={errors}
           setErrors={setErrors}
@@ -173,7 +173,6 @@ const GoalForm = () => {
         {targetExerciseType === '*' && <TotalGoalForm 
           targetExercise={targetExercise}
           setTargetExercise={setTargetExercise}
-          targetMetric={targetMetric}
           setTargetMetric={setTargetMetric}
           targetValue={targetValue}
           setTargetValue={setTargetValue}

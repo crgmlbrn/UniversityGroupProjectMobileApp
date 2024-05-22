@@ -66,7 +66,6 @@ const handleBlur = (field, value) => {
           keyboardType="numeric"
         />
         {errors.targetValue && <Text style={GoalStyles.error}>{errors.targetValue}</Text>}
-        {setTargetMetric('weight')}
       </View>
     );
   };
