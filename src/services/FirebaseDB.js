@@ -9,3 +9,27 @@ export const saveDetailsToDB = async (userId, userDetails) => {
     throw error;
   }
 };
+
+export const fetchUserDetails = async (userId) => {
+  try {
+    const userDoc = await firestore().collection('users').doc(userId).get();
+    if (userDoc.exists) {
+      return userDoc.data();
+    } else {
+      throw new Error('User not found');
+    }
+  } catch (error) {
+    console.error('Error fetching user details:', error);
+    throw error;
+  }
+};
+
+export const updateNewsletterPreference = async (userId, preference) => {
+  try {
+    await firestore().collection('users').doc(userId).update({ newsletter: preference });
+    console.log('Newsletter preference updated successfully');
+  } catch (error) {
+    console.error('Error updating newsletter preference:', error);
+    throw error;
+  }
+};
