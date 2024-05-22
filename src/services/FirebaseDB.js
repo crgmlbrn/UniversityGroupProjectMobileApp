@@ -43,3 +43,15 @@ export const addGoal = async (userId, goal) => {
     throw error;
   }
 };
+
+
+export const fetchGoals = async (userId) => {
+  try {
+    const goalsSnapshot = await firestore().collection('users').doc(userId).collection('goals').get();
+    const goals = goalsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    return goals;
+  } catch (error) {
+    console.error('Error fetching goals:', error);
+    throw error;
+  }
+};
