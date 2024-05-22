@@ -44,6 +44,8 @@ function App() {
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
         
         <Stack.Screen name="MainTab" component={MainTab} />
+        <Stack.Screen name='PastWorkoutScreen' component={PastWorkoutScreen} />
+        <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />
         
       </Stack.Navigator>
     </NavigationContainer>
