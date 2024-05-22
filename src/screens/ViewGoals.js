@@ -46,6 +46,7 @@ const ViewGoals= ({ navigation }) => {
         <Text title='Goals' style={GoalStyles.screenHeader}/>
         <Button title='Add new goal' onPress={()=> navigation.navigate('AddGoal')} style={GoalStyles.button}/>
         <GoalList goals={goals} navigation={navigation}/>
+        <Button title= 'Back to Activity Breakdown' onPress={() => navigation.navigate('Breakdown')} />
     </View>
   );
 }

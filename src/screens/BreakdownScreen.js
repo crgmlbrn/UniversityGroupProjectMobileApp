@@ -14,12 +14,14 @@ const Breakdown = ( ) => {
     };
 
     return (
+      
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.container}>
         
 
 
         <Text style={styles.title}>breakdown</Text>
+        <Button title= 'Goals' onPress={() => navigation.navigate('ViewGoals')} />
         {ActivityBreakdown()}
 
         <View style={styles.spacing} /> 
