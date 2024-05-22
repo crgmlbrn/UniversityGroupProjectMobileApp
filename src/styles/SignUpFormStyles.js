@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
         marginBottom: 10,
         paddingHorizontal: 10,
         backgroundColor: 'white',
+        color: 'black',
     },
     inputError: {
         borderColor: 'red',
