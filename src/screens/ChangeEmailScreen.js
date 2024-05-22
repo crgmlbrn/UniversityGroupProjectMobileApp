@@ -10,8 +10,6 @@ const ChangeEmail = () => {
     return (
         <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.container}>
-
-        <Text style={styles.title}>Change User Details</Text>
         <ChangeEmailComponent />
         </View>
         </ScrollView>

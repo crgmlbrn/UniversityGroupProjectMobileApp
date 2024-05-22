@@ -12,7 +12,7 @@ const ChangeEmailComponent = () => {
   const validateFields = () => {
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
 
-    if (!email || !weight || !height || !password || !confirmPassword) {
+    if (!email || !weight || !height || !password) {
       setErrorMessage('All fields are required');
       return false;
     }
