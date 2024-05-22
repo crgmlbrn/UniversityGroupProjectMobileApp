@@ -6,13 +6,14 @@ import {
   updateNewsletterPreference,
 } from '../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
+import { logoutUser } from '../services/FirebaseAuth';
 import CustomAlert from '../components/CustomAlert';
 
-const ViewAccount = () => {
+const ViewAccount = ({navigation}) => {
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
-  const [newsletterValue, setNewsletterValue] = useState(undefined);
+  
 
   const getUserDetails = async () => {
     try {
@@ -20,7 +21,7 @@ const ViewAccount = () => {
       if (currentUser) {
         const userDetails = await fetchUserDetails(currentUser.uid);
         setUserData(userDetails);
-        setNewsletterValue(userData.newsletter);
+
       } else {
         setAlertMessage('No user is logged in currently!');
         setAlertVisible(true);
@@ -47,6 +48,19 @@ const ViewAccount = () => {
       }
     } catch (error) {
       console.log('Error updating newsletter preference:', error);
+    }
+  };
+
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      navigation.navigate('Login');
+      console.log(auth.currentUser)
+    } catch (error) {
+      console.error('Error logging out:', error);
+      setAlertMessage('Failed to log out');
+      setAlertVisible(true);
     }
   };
 
@@ -88,7 +102,7 @@ const ViewAccount = () => {
         onPress={() => {}}
         style={styles.changePassButton}
       />
-      <Button title="Logout" style={styles.logoutButton} onPress={() => {}}/>
+      <Button title="Logout" style={styles.logoutButton} onPress={handleLogout}/>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}

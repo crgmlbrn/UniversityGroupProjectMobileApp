@@ -33,4 +33,14 @@ export const signInWithEmailAndPassword = async (email, password) => {
   }
 };
 
+export const logoutUser = async () => {
+  try {
+    await auth().signOut();
+    console.log('User logged out successfully');
+  } catch (error) {
+    console.error('Error logging out:', error);
+    throw error;
+  }
+};
+
 
