@@ -2,8 +2,8 @@ import React from "react";
 import { View } from "react-native";
 import ViewPastWorkout from "../components/viewPastWorkout";
 
-const PastWorkoutDetail = () => {
-    const workout = {
+const PastWorkoutDetail = ({workout}) => {
+    const workout2 = {
         workoutName: 'Chest, Shoulders, Bis',
         date: '2024-05-21',
         description: 'An intense workout focusing on chest, shoulders, and biceps.',
