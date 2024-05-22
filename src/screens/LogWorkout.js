@@ -1,3 +1,5 @@
+// Made by Craig
+// Purpose: To create a LogWorkout button for the user to record their excercises
 import React from "react";
 import { View } from "react-native";
 import RecordWorkout from "../components/recordWorkout";
