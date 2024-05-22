@@ -1,5 +1,5 @@
 import React , {useState} from "react";
-import { View , TextInput, TouchableOpacity, ScrollView, Text, Alert} from "react-native";
+import { View , TextInput, TouchableOpacity, ScrollView, Text, Alert, ScalableTextInput} from "react-native";
 import ExerciseList from "./exerciseList";
 import { styles } from "../styles/TrackingStyles";
 

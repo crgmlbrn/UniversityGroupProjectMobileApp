@@ -86,6 +86,7 @@ const UserDetailsForm = ({navigation}) => {
           await saveDetailsToDB(currentUser.uid, userDetails);
           setAlertMessage('User details saved successfully');
           setAlertVisible(true);
+
         } else {
           throw new Error('No user is currently logged in');
         }
@@ -141,7 +142,13 @@ const UserDetailsForm = ({navigation}) => {
         <CustomAlert
           visible={alertVisible}
           message={alertMessage}
-          onClose={() => setAlertVisible(false)}
+          onClose={() => {
+            setAlertVisible(false)
+            if (alertMessage === 'User details saved successfully') {
+              navigation.navigate('ActivityBreakdown');
+            }
+          }}
+          
         />
       </View>
     </ScrollView>
