@@ -1,3 +1,5 @@
+// Code made by Maulish
+// Purpose: To save, Fetch and Log user details
 import firestore from '@react-native-firebase/firestore';
 
 export const saveDetailsToDB = async (userId, userDetails) => {
