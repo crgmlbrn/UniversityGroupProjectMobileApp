@@ -120,7 +120,7 @@ const LoginScreen = ({ navigation }) => {
                     onClose={() => {
                         setAlertVisible(false);
                         if (alertMessage === 'User signed in successfully') {
-                            navigation.navigate("ViewAccount");
+                            navigation.navigate("ActivityBreakdown");
                         }
                     }}
                 />
