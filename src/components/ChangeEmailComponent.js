@@ -37,48 +37,50 @@ const ChangeEmailComponent = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.box}>
-        <TextInput
-          style={styles.input}
-          placeholder="Email"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-        />
-        <Text style={styles.displayText}>{email}</Text>
+      <View style={styles.innerContainer}>
+        <View style={styles.box}>
+          <TextInput
+            style={styles.input}
+            placeholder="Email"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+          />
+          <Text style={styles.displayText}>{email}</Text>
+        </View>
+        <View style={styles.box}>
+          <TextInput
+            style={styles.input}
+            placeholder="Weight"
+            value={weight}
+            onChangeText={setWeight}
+            keyboardType="numeric"
+          />
+          <Text style={styles.displayText}>{weight}</Text>
+        </View>
+        <View style={styles.box}>
+          <TextInput
+            style={styles.input}
+            placeholder="Height"
+            value={height}
+            onChangeText={setHeight}
+            keyboardType="numeric"
+          />
+          <Text style={styles.displayText}>{height}</Text>
+        </View>
+        <View style={styles.box}>
+          <TextInput
+            style={styles.input}
+            placeholder="Password"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+          />
+          <Text style={styles.displayText}>{password}</Text>
+        </View>
+        {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
+        <Button title="Submit" onPress={handleSubmit} />
       </View>
-      <View style={styles.box}>
-        <TextInput
-          style={styles.input}
-          placeholder="Weight"
-          value={weight}
-          onChangeText={setWeight}
-          keyboardType="numeric"
-        />
-        <Text style={styles.displayText}>{weight}</Text>
-      </View>
-      <View style={styles.box}>
-        <TextInput
-          style={styles.input}
-          placeholder="Height"
-          value={height}
-          onChangeText={setHeight}
-          keyboardType="numeric"
-        />
-        <Text style={styles.displayText}>{height}</Text>
-      </View>
-      <View style={styles.box}>
-        <TextInput
-          style={styles.input}
-          placeholder="Password"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-        />
-        <Text style={styles.displayText}>{password}</Text>
-      </View>
-      {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
-      <Button title="Submit" onPress={handleSubmit} />
     </SafeAreaView>
   );
 };
