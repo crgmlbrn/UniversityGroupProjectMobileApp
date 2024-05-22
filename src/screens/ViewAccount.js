@@ -88,6 +88,9 @@ const ViewAccount = () => {
         onPress={() => {}}
         color="#d97455"
       />
+      <TouchableOpacity style={[styles.button, styles.logoutButton]} onPress={handleLogout}>
+        <Text style={styles.buttonText}>Logout</Text>
+      </TouchableOpacity>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}

@@ -46,6 +46,10 @@ const styles = StyleSheet.create({
       alignItems: 'center',
       fontSize: 18,
     },
+    logoutButton: {
+      backgroundColor: '#FF6347',
+      marginTop: 10,
+    },
   });
 
   export default styles;
