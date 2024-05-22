@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import {View, Text, Button, Switch, ScrollView} from 'react-native';
+import {View, Text, Button, Switch, ScrollView, TouchableOpacity} from 'react-native';
 import styles from '../styles/ViewAccountStyles';
 import {
   fetchUserDetails,
@@ -86,11 +86,9 @@ const ViewAccount = () => {
         title="Change Password"
         // update on press event handler after change password is generated
         onPress={() => {}}
-        color="#d97455"
+        style={styles.changePassButton}
       />
-      <TouchableOpacity style={[styles.button, styles.logoutButton]} onPress={handleLogout}>
-        <Text style={styles.buttonText}>Logout</Text>
-      </TouchableOpacity>
+      <Button title="Logout" style={styles.logoutButton} onPress={() => {}}/>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}

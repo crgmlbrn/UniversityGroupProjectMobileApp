@@ -47,9 +47,12 @@ const styles = StyleSheet.create({
       fontSize: 18,
     },
     logoutButton: {
-      backgroundColor: '#FF6347',
+      color: '#FF6347',
       marginTop: 10,
     },
+    changePassButton:{
+      color: 'FFA500'
+    }
   });
 
   export default styles;
