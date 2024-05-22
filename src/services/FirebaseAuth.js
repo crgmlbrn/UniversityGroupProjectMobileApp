@@ -1,3 +1,5 @@
+// Code made by Maulish
+// Purpose: To create an authentication system with Firebase
 import auth from '@react-native-firebase/auth';
 
 export const signUpWithEmailAndPassword = async (email, password) => {
@@ -32,5 +34,3 @@ export const signInWithEmailAndPassword = async (email, password) => {
     console.error(error);
   }
 };
-
-
