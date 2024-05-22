@@ -1,16 +1,16 @@
-// CardioGoalForm.js
+// Created by Hal 180722370
+//Subcomponent to handle user input specifically for a 'number of visits' related goal.
 import React, {useEffect} from 'react';
-import { View, Text, TextInput, TouchableOpacity, Alert, StyleSheet } from 'react-native';
+import { View, Text, TextInput} from 'react-native';
 import GoalStyles from '../styles/GoalStyles'; 
-const TotalGoalForm = ({targetExercise,
+const TotalGoalForm = ({
   setTargetExercise,
-  targetMetric,
   setTargetMetric,
   targetValue,
   setTargetValue,
   errors,
   setErrors}) => {
-  
+  //useEffect here is used to set states back to null or set states to a value where there is no user input.
     useEffect(() =>{setTargetMetric('num'); setTargetExercise('*'); setTargetValue('')}, []);
 
 const validate = (field, value) => {

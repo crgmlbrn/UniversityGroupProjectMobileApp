@@ -1,3 +1,5 @@
+//Created by Hal 180722370
+//Serves as form for users to input the goals. Depending on the type of the goal, different inputs may be necessary, so subcomponents were introduced. All inputs are validated.
 import React, { useState } from 'react';
 import { View, Text, TextInput, Button, Alert, TouchableOpacity } from 'react-native';
 import {Picker} from '@react-native-picker/picker';
@@ -148,7 +150,7 @@ const GoalForm = () => {
         </Picker>
         {errors.targetExerciseType && <Text style={GoalStyles.error}>{errors.targetExerciseType}</Text>}
         
-        
+        //passing 
         {targetExerciseType === 'cardio' && <CardioGoalForm
           targetExercise={targetExercise}
           setTargetExercise={setTargetExercise}
