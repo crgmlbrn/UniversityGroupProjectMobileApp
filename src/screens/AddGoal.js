@@ -1,4 +1,11 @@
+import { View } from "react-native";
+import GoalForm from "../components/GoalForm";
+
 const AddGoal = () =>{
-    return;
+    return(
+        <View>
+            <GoalForm/>
+        </View>
+    );
 }
 export default AddGoal;

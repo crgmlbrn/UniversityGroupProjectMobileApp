@@ -1,162 +1,192 @@
-//title
-//startDate
-//endDate
-//targetType                'singleTarget' 'cumulativeTarget'
-//targetExerciseType        'cardio' 'rt' '*'
-//targetExercise            user defined '*'
-//targetMetric
-//targetValue
-//progress
+//Created by Hal 180722370
+//Serves as form for users to input the goals. Depending on the type of the goal, different inputs may be necessary, so subcomponents were introduced. All inputs are validated.
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, Switch, TouchableOpacity, ScrollView } from 'react-native';
-import styles from '../styles/GoalStyles';
+import { View, Text, TextInput, TouchableOpacity } from 'react-native';
+import {Picker} from '@react-native-picker/picker';
+import {isMatch, isBefore, parse, format } from 'date-fns';
+import CardioGoalForm from './CardioGoalForm';
+import RTGoalForm from './RTGoalForm';
+import TotalGoalForm from './TotalGoalForm';
+import GoalStyles from '../styles/GoalStyles'; 
 
+const GoalForm = () => {
+  const [title, setTitle] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  const [targetExerciseType, setTargetExerciseType] = useState('');
+  const [targetExercise, setTargetExercise] = useState('');
+  const [targetMetric, setTargetMetric] = useState('');
+  const [targetValue, setTargetValue] = useState('');
+  const [errors, setErrors] = useState({});
 
-const AddGoalForm = ({ onSubmit }) => {
-    const [title, setTitle] = useState(''); //validate required
-    const [startDate, setStartDate] = useState(''); //retreived, not shown to user
-    const [endDate, setEndDate] = useState('');  //3 fields, each required, value
-    const [targetType, setTargetType] = useState(''); //button
-    const [targetExerciseType, setTargetExerciseType] = useState(''); //button
-    const [targetExercise, setTargetExercise] = useState(''); //validate required
-    const [targetMetric, setTargetMetric] = useState(''); //button
-    const [targetValue, setTargetValue] = useState(''); //field
-    const [progress, setProgress] = useState(''); //lol
-    const [errors, setErrors] = useState({});
-  
-    const validate = (field, value) => {
-      const newErrors = { ...errors };
-  
-      switch (field) {
-        case 'name':
+  const validate = (field, value) => {
+    const newErrors = { ...errors };
+
+    switch (field) {
+      case 'title':
+        if (!value.trim()) {
+          newErrors.title = 'Title is required';
+        } else {
+          delete newErrors.title;
+        }
+        break;
+      case 'endDate':
+        if (!value.trim()) {
+          newErrors.endDate = 'Deadline is required ';
+        } else if (!isMatch(value, 'dd/MM/yyyy')) {
+            newErrors.endDate = 'Date needs to be in DD/MM/YYYY format';
+        } else if (isBefore(parse(value, 'dd/MM/yyyy', new Date()), new Date())) {
+          newErrors.endDate = 'Date needs to be after the current date';
+        } else {
+          delete newErrors.endDate;
+        }
+        break;
+      case 'targetExerciseType':
+        if (!value.trim()) {
+          newErrors.targetExerciseType = 'Exercise type is required';
+        } else {
+          delete newErrors.targetExerciseType;
+        }
+        case 'targetExercise':
+        if (!value.trim()) {
+          newErrors.targetExercise = 'Exercise is required';
+        } else {
+          delete newErrors.targetExercise;
+        }
+      break;
+      case 'targetMetric':
           if (!value.trim()) {
-            newErrors.name = 'Name is required';
-          } else if (!/^[a-zA-Z\s]+$/.test(value)) {
-            newErrors.name = 'Name should only contain letters';
+            newErrors.targetMetric = 'Metric is required';
           } else {
-            delete newErrors.name;
+            delete newErrors.targetMetric;
           }
-          break;
-        case 'age':
+      break;
+      case 'targetValue':
           if (!value.trim()) {
-            newErrors.age = 'Age is required';
-          } else if (isNaN(value) || value <= 0) {
-            newErrors.age = 'Age should be a positive number';
+            newErrors.targetValue = 'Value is required';
+          } else if (isNaN(value) || value <= 0){
+            newErrors.targetValue = 'Value must be a number greater than 0';
           } else {
-            delete newErrors.age;
+            delete newErrors.targetValue;
           }
-          break;
-        case 'height':
-          if (!value.trim()) {
-            newErrors.height = 'Height is required';
-          } else if (isNaN(value) || value <= 0) {
-            newErrors.height = 'Height should be a positive number';
-          } else {
-            delete newErrors.height;
-          }
-          break;
-        case 'weight':
-          if (!value.trim()) {
-            newErrors.weight = 'Weight is required';
-          } else if (isNaN(value) || value <= 0) {
-            newErrors.weight = 'Weight should be a positive number';
-          } else {
-            delete newErrors.weight;
-          }
-          break;
-        default:
-          break;
-      }
+        break;
+      default:
+        break;
+    }
+
+    setErrors(newErrors);
+    return newErrors;
+  };
+
+  const handleBlur = (field, value) => {
+    validate(field, value);
+  };
   
-      setErrors(newErrors);
-      return newErrors;
-    };
-  
-    const handleBlur = (field, value) => {
-      validate(field, value);
-    };
-  
-    const handleSubmit = () => {
+
+  const handleSubmit = () => {
       const newErrors = {
-        ...validate('name', name),
-        ...validate('age', age),
-        ...validate('height', height),
-        ...validate('weight', weight),
+         ...validate('title', title),
+         ...validate('endDate', endDate),
+         ...validate('targetExerciseType', targetExerciseType),
+         ...validate('targetExercise', targetExercise),
+         ...validate('targetMetric', targetMetric),
+         ...validate('targetValue', targetValue)
       };
   
       if (Object.keys(newErrors).length === 0) {
+        setStartDate(format(new Date(), 'dd/MM/yyyy'));
         const userDetails = {
           title,
           startDate,
-          endDate,
-          targetType,                
-          targetExerciseType,        
-          targetExercise,            
+          endDate,              
+          targetExerciseType,
+          targetExercise,
           targetMetric,
-          targetValue,
-          progress
+          targetValue
         };
         console.log('Submitting user details:', userDetails);
-        onSubmit(userDetails);
+        //onSubmit(userDetails);
       } else {
         setErrors(newErrors);
         console.log('Validation errors:', newErrors);
       }
     };
-  
-    return (
-      <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.innerContainer}>
-          <Text style={styles.title}>ENTER YOUR DETAILS</Text>
-          <View style={styles.separator} />
-          <TextInput
-            placeholder="Name"
-            value={name}
-            onChangeText={setName}
-            onBlur={() => handleBlur('name', name)}
-            style={[styles.input, errors.name && styles.inputError]}
-          />
-          {errors.name && <Text style={styles.error}>{errors.name}</Text>}
-          <TextInput
-            placeholder="Age"
-            value={age}
-            onChangeText={setAge}
-            onBlur={() => handleBlur('age', age)}
-            style={[styles.input, errors.age && styles.inputError]}
-            keyboardType="numeric"
-          />
-          {errors.age && <Text style={styles.error}>{errors.age}</Text>}
-          <TextInput
-            placeholder="Height"
-            value={height}
-            onChangeText={setHeight}
-            onBlur={() => handleBlur('height', height)}
-            style={[styles.input, errors.height && styles.inputError]}
-            keyboardType="numeric"
-          />
-          {errors.height && <Text style={styles.error}>{errors.height}</Text>}
-          <TextInput
-            placeholder="Weight"
-            value={weight}
-            onChangeText={setWeight}
-            onBlur={() => handleBlur('weight', weight)}
-            style={[styles.input, errors.weight && styles.inputError]}
-            keyboardType="numeric"
-          />
-          {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
-          <View style={styles.switchContainer}>
-            <Text style={styles.label}>Receive Newsletters</Text>
-            <Switch
-              value={newsletter}
-              onValueChange={setNewsletter}
-            />
-          </View>
-          <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-            <Text style={styles.buttonText}>Submit</Text>
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
-    );
-  };
-  
-export default AddGoalForm;
+
+  return (
+    <View style={GoalStyles.container}>
+      <View style={GoalStyles.innerContainer}>
+        <Text style={GoalStyles.cardTitle}>Input Form</Text>
+
+        <Text style={GoalStyles.label}>Title:</Text>
+        <TextInput
+          style={GoalStyles.input}
+          value={title}
+          onChangeText={setTitle}
+          onBlur={() => handleBlur('title', title)}
+          placeholder="Enter title"
+        />
+        {errors.title && <Text style={GoalStyles.error}>{errors.title}</Text>}
+
+        <Text style={GoalStyles.label}>Deadline:</Text>
+        <TextInput
+          style={GoalStyles.input}
+          value={endDate}
+          onChangeText={setEndDate}
+          onBlur={() => handleBlur('endDate', endDate)}
+          placeholder="DD/MM/YYYY"
+        />
+        {errors.endDate && <Text style={GoalStyles.error}>{errors.endDate}</Text>}
+
+        <Text style={GoalStyles.label}>Target Exercise Type:</Text>
+        <Picker
+          selectedValue={targetExerciseType}
+          style={GoalStyles.input}
+          onValueChange={(itemValue) => setTargetExerciseType(itemValue)}
+          onBlur={() => handleBlur('targetExerciseType', targetExerciseType)}
+        >
+          <Picker.Item label="Select exercise type" value='' />
+          <Picker.Item label="Cardio" value="cardio" />
+          <Picker.Item label="Resistance Training (RT)" value="rt" />
+          <Picker.Item label="Total number of workouts" value="*" />
+        </Picker>
+        {errors.targetExerciseType && <Text style={GoalStyles.error}>{errors.targetExerciseType}</Text>}
+      
+        {targetExerciseType === 'cardio' && <CardioGoalForm
+          targetExercise={targetExercise}
+          setTargetExercise={setTargetExercise}
+          targetMetric={targetMetric}
+          setTargetMetric={setTargetMetric}
+          targetValue={targetValue}
+          setTargetValue={setTargetValue}
+          errors={errors}
+          setErrors={setErrors}
+        />}
+        {targetExerciseType === 'rt' && <RTGoalForm 
+          targetExercise={targetExercise}
+          setTargetExercise={setTargetExercise}
+          setTargetMetric={setTargetMetric}
+          targetValue={targetValue}
+          setTargetValue={setTargetValue}
+          errors={errors}
+          setErrors={setErrors}
+        />}
+        {targetExerciseType === '*' && <TotalGoalForm 
+          targetExercise={targetExercise}
+          setTargetExercise={setTargetExercise}
+          setTargetMetric={setTargetMetric}
+          targetValue={targetValue}
+          setTargetValue={setTargetValue}
+          errors={errors}
+          setErrors={setErrors}
+        />}
+
+
+        <TouchableOpacity style={GoalStyles.button} onPress={handleSubmit}>
+          <Text style={GoalStyles.buttonText}>Submit</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
+
+export default GoalForm;
