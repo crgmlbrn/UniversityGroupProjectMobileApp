@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SafeAreaView, StyleSheet, TextInput, View, Text, Button } from 'react-native';
+import { SafeAreaView, TextInput, View, Text, Button } from 'react-native';
 import styles from "../styles/ChangeEmailStyles";
 
 const ChangeEmailComponent = () => {
@@ -40,6 +40,7 @@ const ChangeEmailComponent = () => {
           onChangeText={setEmail}
           keyboardType="email-address"
         />
+        <Text style={styles.displayText}>{email}</Text>
       </View>
       <View style={styles.box}>
         <TextInput
@@ -49,6 +50,7 @@ const ChangeEmailComponent = () => {
           onChangeText={setWeight}
           keyboardType="numeric"
         />
+        <Text style={styles.displayText}>{weight}</Text>
       </View>
       <View style={styles.box}>
         <TextInput
@@ -58,6 +60,7 @@ const ChangeEmailComponent = () => {
           onChangeText={setHeight}
           keyboardType="numeric"
         />
+        <Text style={styles.displayText}>{height}</Text>
       </View>
       <View style={styles.box}>
         <TextInput
@@ -67,6 +70,7 @@ const ChangeEmailComponent = () => {
           onChangeText={setPassword}
           secureTextEntry
         />
+        <Text style={styles.displayText}>{password}</Text>
       </View>
       {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
       <Button title="Submit" onPress={handleSubmit} />
