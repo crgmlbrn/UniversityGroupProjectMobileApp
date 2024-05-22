@@ -1,3 +1,6 @@
+// Made by Oliver
+// Purpose:  is part of a larger application and provides an interface 
+// for viewing an activity breakdown, with the ability to navigate to a screen showing past workouts
 import React, {useState} from "react";
 import {Text, View, ScrollView, TouchableOpacity, Button} from 'react-native';
 import styles from "../styles/BreakdownStyles";
