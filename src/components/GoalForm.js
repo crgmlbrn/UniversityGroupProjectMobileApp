@@ -12,6 +12,9 @@ const GoalForm = () => {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [targetExerciseType, setTargetExerciseType] = useState('');
+  const [targetExercise, setTargetExercise] = useState('');
+  const [targetMetric, setTargetMetric] = useState('');
+  const [targetValue, setTargetValue] = useState('');
   const [errors, setErrors] = useState({});
 
   const validate = (field, value) => {
@@ -38,10 +41,32 @@ const GoalForm = () => {
         break;
       case 'targetExerciseType':
         if (!value.trim()) {
-          newErrors.targetExerciseType = 'Target exercise is required';
+          newErrors.targetExerciseType = 'Exercise type is required';
         } else {
           delete newErrors.targetExerciseType;
         }
+        case 'targetExercise':
+        if (!value.trim()) {
+          newErrors.targetExercise = 'Exercise is required';
+        } else {
+          delete newErrors.targetExercise;
+        }
+      break;
+      case 'targetMetric':
+          if (!value.trim()) {
+            newErrors.targetMetric = 'Metric is required';
+          } else {
+            delete newErrors.targetMetric;
+          }
+      break;
+      case 'targetValue':
+          if (!value.trim()) {
+            newErrors.targetValue = 'Value is required';
+          } else if (isNaN(value) || value <= 0){
+            newErrors.targetValue = 'Value must be a number greater than 0';
+          } else {
+            delete newErrors.targetValue;
+          }
         break;
       default:
         break;
@@ -61,7 +86,9 @@ const GoalForm = () => {
          ...validate('title', title),
          ...validate('endDate', endDate),
          ...validate('targetExerciseType', targetExerciseType),
-        // ...validate('weight', weight),
+         ...validate('targetExercise', targetExercise),
+         ...validate('targetMetric', targetMetric),
+         ...validate('targetValue', targetValue)
       };
   
       if (Object.keys(newErrors).length === 0) {
@@ -69,10 +96,13 @@ const GoalForm = () => {
           title,
           startDate,
           endDate,              
-          targetExerciseType
+          targetExerciseType,
+          targetExercise,
+          targetMetric,
+          targetValue
         };
         console.log('Submitting user details:', userDetails);
-        onSubmit(userDetails);
+        //onSubmit(userDetails);
       } else {
         setErrors(newErrors);
         console.log('Validation errors:', newErrors);
@@ -117,10 +147,37 @@ const GoalForm = () => {
           <Picker.Item label="Total number of workouts" value="*" />
         </Picker>
         {errors.targetExerciseType && <Text style={GoalStyles.error}>{errors.targetExerciseType}</Text>}
-
-        {targetExerciseType === 'cardio' && <CardioGoalForm />}
-        {targetExerciseType === 'rt' && <RTGoalForm />}
-        {targetExerciseType === '*' && <TotalGoalForm />}
+        
+        
+        {targetExerciseType === 'cardio' && <CardioGoalForm
+          targetExercise={targetExercise}
+          setTargetExercise={setTargetExercise}
+          targetMetric={targetMetric}
+          setTargetMetric={setTargetMetric}
+          targetValue={targetValue}
+          setTargetValue={setTargetValue}
+          errors={errors}
+          setErrors={setErrors}
+        />}
+        {targetExerciseType === 'rt' && <RTGoalForm 
+          targetExercise={targetExercise}
+          setTargetExercise={setTargetExercise}
+          targetValue={targetValue}
+          setTargetMetric={setTargetMetric}
+          setTargetValue={setTargetValue}
+          errors={errors}
+          setErrors={setErrors}
+        />}
+        {targetExerciseType === '*' && <TotalGoalForm 
+          targetExercise={targetExercise}
+          setTargetExercise={setTargetExercise}
+          targetMetric={targetMetric}
+          setTargetMetric={setTargetMetric}
+          targetValue={targetValue}
+          setTargetValue={setTargetValue}
+          errors={errors}
+          setErrors={setErrors}
+        />}
 
 
         <TouchableOpacity style={GoalStyles.button} onPress={handleSubmit}>

@@ -1,13 +1,50 @@
 // CardioGoalForm.js
-import React, {useState} from 'react';
+import React, {useEffect} from 'react';
 import { View, Text, TextInput, TouchableOpacity, Alert, StyleSheet } from 'react-native';
 import {Picker} from '@react-native-picker/picker';
 import GoalStyles from '../styles/GoalStyles'; 
-const RTGoalForm = () => {
-    const [targetExercise, setTargetExercise] = useState('');
-    const [targetMetric, setTargetMetric] = useState('');
-    const [targetValue, setTargetValue] = useState('');
-  
+const RTGoalForm = (
+  {targetExercise,
+  setTargetExercise,
+  setTargetMetric,
+  targetValue,
+  setTargetValue,
+  errors,
+  setErrors}) => {
+
+  useEffect(() =>{setTargetMetric('weight'); setTargetExercise(''); setTargetValue('')}, []);
+
+const validate = (field, value) => {
+  const newErrors = { ...errors };
+
+  switch (field) {
+    case 'targetExercise':
+        if (!value || !value.trim()) {
+          newErrors.targetExercise = 'Exercise is required';
+        } else {
+          delete newErrors.targetExercise;
+        }
+      break;
+    case 'targetValue':
+        if (!value || !value.trim()) {
+          newErrors.targetValue = 'Weight is required';
+        } else if (isNaN(value) || value <= 0){
+          newErrors.targetValue = 'Weight must be a number greater than 0';
+        } else {
+          delete newErrors.targetValue;
+        }
+      break;
+    default:
+      break;
+  }
+  setErrors(newErrors);
+  return newErrors;
+};
+
+const handleBlur = (field, value) => {
+  validate(field, value);
+};
+
     return (
       <View style={GoalStyles.card}>
         <Text style={GoalStyles.label}>Exercise:</Text>
@@ -15,16 +52,21 @@ const RTGoalForm = () => {
           style={GoalStyles.input}
           value={targetExercise}
           onChangeText={setTargetExercise}
+          onBlur={() => handleBlur('targetExercise', targetExercise)}
           placeholder="Enter target exercise"
         />
-        <Text style={GoalStyles.label}>'Weight:</Text>
+        {errors.targetExercise && <Text style={GoalStyles.error}>{errors.targetExercise}</Text>}
+        <Text style={GoalStyles.label}>Weight:</Text>
         <TextInput
           style={GoalStyles.input}
           value={targetValue}
           onChangeText={setTargetValue}
-          placeholder="Enter target value"
+          onBlur={() => handleBlur('targetValue', targetValue)}
+          placeholder="Enter target weight"
           keyboardType="numeric"
         />
+        {errors.targetValue && <Text style={GoalStyles.error}>{errors.targetValue}</Text>}
+        {setTargetMetric('weight')}
       </View>
     );
   };
