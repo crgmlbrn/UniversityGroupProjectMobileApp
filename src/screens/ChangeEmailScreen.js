@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {Text, View, ScrollView, Button} from 'react-native';
-import styles from "../styles/BreakdownStyles";
-import ChangeEmail from "../components/ChangeEmail";
+import styles from "../styles/ChangeEmailStyles"
+import ChangeEmailComponent from "../components/ChangeEmailComponent";
 
 
 const ChangeEmail = () => {
@@ -11,16 +11,11 @@ const ChangeEmail = () => {
         <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.container}>
 
-
-        <Text style={styles.title}>Change Email</Text>
-        <ChangeEmail />
+        <Text style={styles.title}>Change User Details</Text>
+        <ChangeEmailComponent />
         </View>
-       
         </ScrollView>
-
-
     )
 };
 
-
-export default ChangePassword;
+export default ChangeEmail;

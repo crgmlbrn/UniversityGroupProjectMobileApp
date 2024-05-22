@@ -1,0 +1,77 @@
+import React, { useState } from 'react';
+import { SafeAreaView, StyleSheet, TextInput, View, Text, Button } from 'react-native';
+import styles from "../styles/ChangeEmailStyles";
+
+const ChangeEmailComponent = () => {
+  const [email, setEmail] = useState('');
+  const [weight, setWeight] = useState('');
+  const [height, setHeight] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const validateFields = () => {
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
+
+    if (!email || !weight || !height || !password || !confirmPassword) {
+      setErrorMessage('All fields are required');
+      return false;
+    }
+    if (!passwordRegex.test(password)) {
+      setErrorMessage('Password must be at least 6 characters long, include an uppercase letter, a lowercase letter, a number, and a special character');
+      return false;
+    }
+    setErrorMessage('');
+    return true;
+  };
+
+  const handleSubmit = () => {
+    if (validateFields()) {
+      console.log('All fields are valid, proceed with the operation');
+    }
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.box}>
+        <TextInput
+          style={styles.input}
+          placeholder="Email"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+        />
+      </View>
+      <View style={styles.box}>
+        <TextInput
+          style={styles.input}
+          placeholder="Weight"
+          value={weight}
+          onChangeText={setWeight}
+          keyboardType="numeric"
+        />
+      </View>
+      <View style={styles.box}>
+        <TextInput
+          style={styles.input}
+          placeholder="Height"
+          value={height}
+          onChangeText={setHeight}
+          keyboardType="numeric"
+        />
+      </View>
+      <View style={styles.box}>
+        <TextInput
+          style={styles.input}
+          placeholder="Password"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
+      </View>
+      {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
+      <Button title="Submit" onPress={handleSubmit} />
+    </SafeAreaView>
+  );
+};
+
+export default ChangeEmailComponent;
