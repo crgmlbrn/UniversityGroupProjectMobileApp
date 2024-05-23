@@ -1,3 +1,5 @@
+// Made by Didrik
+// Purpose: To create a screen for the Change Password function.
 import React, {useState} from "react";
 import {Text, View, ScrollView, Button} from 'react-native';
 import styles from "../styles/ChangePasswordStyles";

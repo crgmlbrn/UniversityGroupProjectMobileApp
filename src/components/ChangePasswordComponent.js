@@ -1,3 +1,5 @@
+// Made by Didrik
+// Purpose: To create a component to be used in the Change Password function in the app. 
 import React, { useState } from 'react';
 import { SafeAreaView, StyleSheet, TextInput, View, Text, Button } from 'react-native';
 import styles from "../styles/ChangePasswordStyles";

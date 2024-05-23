@@ -1,3 +1,5 @@
+// Made by Didrik
+// Purpose: To create a stylesheet for the Change Password function to be used in the app. 
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
