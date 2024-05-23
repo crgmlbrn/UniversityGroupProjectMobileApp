@@ -1,1 +1,1 @@
-// list of cards with workout template detail, on click go to craigs components
+import React from "react";

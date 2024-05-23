@@ -20,6 +20,7 @@ import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
 
 
+
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
@@ -36,7 +37,7 @@ function MainTab() {
 }
 
 function App() {
-  const admin = true;
+  const admin = false;
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'MainTab'} screenOptions={{headerShown: false}}>
