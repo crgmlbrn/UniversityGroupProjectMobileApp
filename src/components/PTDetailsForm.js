@@ -1,13 +1,24 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import styles from '../styles/PTDetailsFormStyles'
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native';
+import styles from '../styles/PTDetailsFormStyles';
+import CustomAlert from './CustomAlert';
+import auth from '@react-native-firebase/auth';
+import { savePersonalTrainerDetails } from '../services/FirebaseDB';
 
-
-const TrainerDetailsForm = ({ onSubmit }) => {
+const TrainerDetailsForm = ({navigation}) => {
   const [location, setLocation] = useState('');
   const [speciality, setSpeciality] = useState('');
   const [description, setDescription] = useState('');
   const [errors, setErrors] = useState({});
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertVisible, setAlertVisible] = useState(false);
 
   const validate = () => {
     const newErrors = {};
@@ -23,16 +34,34 @@ const TrainerDetailsForm = ({ onSubmit }) => {
     return newErrors;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const newErrors = validate();
     if (Object.keys(newErrors).length === 0) {
-      const trainerDetails = {
-        location,
-        speciality,
-        description,
-      };
-      console.log('Submitting trainer details:', trainerDetails);
-      //onSubmit(trainerDetails);
+      try {
+        const trainerDetails = {
+          location,
+          speciality,
+          description,
+        };
+
+        const currentUser = auth().currentUser;
+
+        if (currentUser) {
+          await savePersonalTrainerDetails(currentUser.uid, trainerDetails);
+          setAlertMessage(
+            'Your details have been submitted for review. If approved, all your templates will be immediately published.',
+          );
+          setAlertVisible(true);
+        } else {
+          setAlertMessage(
+            'There was a problem saving detail, please try again.',
+          );
+          setAlertVisible(true);
+          throw new Error('No user is currently logged in');
+        }
+      } catch (error) {
+        console.error('Error saving personal trainer details:', error);
+      }
     } else {
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);
@@ -59,7 +88,9 @@ const TrainerDetailsForm = ({ onSubmit }) => {
           placeholderTextColor="#808080"
           style={[styles.input, errors.speciality && styles.inputError]}
         />
-        {errors.speciality && <Text style={styles.error}>{errors.speciality}</Text>}
+        {errors.speciality && (
+          <Text style={styles.error}>{errors.speciality}</Text>
+        )}
         <TextInput
           placeholder="Description"
           value={description}
@@ -69,14 +100,30 @@ const TrainerDetailsForm = ({ onSubmit }) => {
           multiline
           numberOfLines={4}
         />
-        {errors.description && <Text style={styles.error}>{errors.description}</Text>}
+        {errors.description && (
+          <Text style={styles.error}>{errors.description}</Text>
+        )}
         <TouchableOpacity style={styles.button} onPress={handleSubmit}>
           <Text style={styles.buttonText}>Submit</Text>
         </TouchableOpacity>
+        <CustomAlert
+          visible={alertVisible}
+          message={alertMessage}
+          onClose={() => {
+            setAlertVisible(false);
+            if (
+              alertMessage ===
+              'Your details have been submitted for review. If approved, all your templates will be immediately published.'
+            ) {
+              navigation.navigate('Breakdown');
+            } else {
+              navigation.navigate('ViewAccount');
+            }
+          }}
+        />
       </View>
     </ScrollView>
   );
 };
-
 
 export default TrainerDetailsForm;
