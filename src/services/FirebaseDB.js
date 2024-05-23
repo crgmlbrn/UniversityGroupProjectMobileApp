@@ -44,7 +44,6 @@ export const addGoal = async (userId, goal) => {
   }
 };
 
-
 export const fetchGoals = async (userId) => {
   try {
     const goalsSnapshot = await firestore().collection('users').doc(userId).collection('goals').get();
@@ -52,6 +51,16 @@ export const fetchGoals = async (userId) => {
     return goals;
   } catch (error) {
     console.error('Error fetching goals:', error);
+    throw error;
+  }
+};
+
+export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
+  try {
+    await firestore().collection('users').doc(userId).set(trainerDetails, { merge: true });
+    console.log('Personal trainer details saved successfully');
+  } catch (error) {
+    console.error('Error saving personal trainer details:', error);
     throw error;
   }
 };
