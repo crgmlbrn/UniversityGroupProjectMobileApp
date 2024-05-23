@@ -1,4 +1,5 @@
 import * as React from 'react';
+import {Image} from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -27,7 +28,34 @@ const Tab = createBottomTabNavigator();
 
 function MainTab() {
   return (
-  <Tab.Navigator initialRouteName='Breakdown' screenOptions={{headerShown: false}}>
+  <Tab.Navigator initialRouteName='Breakdown'
+    screenOptions={({ route, }) => ({
+      tabBarActiveTintColor: 'orange',
+      tabBarInactiveTintColor: 'gray',
+      tabBarIcon: ({ focused, color, size}) => {
+        let iconName;
+
+        if (route.name === 'LogWorkout') {
+          iconName = focused ? require('./src/assests/dumbbell-fitness.png') : require('./src/assests/dumbbell-fitness.png');
+        } else if (route.name === 'Breakdown') {
+          iconName = focused ? require('./src/assests/chart-simple.png') : require('./src/assests/chart-simple.png');
+        } else if (route.name === 'FindTemplates') {
+          iconName = focused ? require('./src/assests/search.png') : require('./src/assests/search.png');
+        } else if (route.name === 'ViewAccount') {
+          iconName = focused ? require('./src/assests/user-pen.png') : require('./src/assests/user-pen.png');
+        }
+
+        return <Image source={iconName} style={{ width: 24, height: 24 }} />;
+
+      }
+    })}
+  
+  tabBarOptions={{
+    activeTintColor: 'orange',
+    inactiveTintColor: 'gray',
+  }}
+      
+  >
      <Tab.Screen name="Breakdown" component={Breakdown} />
 
       <Tab.Screen name="LogWorkout" component={LogWorkout} />
