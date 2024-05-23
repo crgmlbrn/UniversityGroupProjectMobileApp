@@ -107,7 +107,7 @@ const ViewAccount = ({navigation}) => {
         onPress={() => {}}
         
       />
-      <Button style={styles.button}
+      <Button
         title="Change Password"
         // update on press event handler after change password is generated
         onPress={() => {}}
