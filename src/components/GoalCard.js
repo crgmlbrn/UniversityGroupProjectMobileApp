@@ -1,12 +1,8 @@
-// target / goal title 'burn 300 calories'
-// deadline '8 days left'
-// progress bar
-// written detail? '0/300'
-
+// Created by Hal 180722370
+//Component that shows key details of a goal object to the user, can be tapped on to navigate to another page that shows a detailed breakdown of the chosen goal
 import React from 'react';
 import { Text, TouchableWithoutFeedback } from 'react-native';
 import { Card, Divider } from 'react-native-elements';
-// import Bar from 'react-native-progress'
 import ProgressBar from 'react-native-progress-bar-horizontal';
 import styles from '../styles/GoalStyles';
 
