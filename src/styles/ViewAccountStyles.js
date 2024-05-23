@@ -1,11 +1,12 @@
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
-    container: {
-      flex: 1,
+     container: {
+      flexGrow: 1,
       backgroundColor: '#86beff',
       padding: 20,
-    },
+      
+    }, 
     title: {
       fontSize: 24,
       fontWeight: 'bold',

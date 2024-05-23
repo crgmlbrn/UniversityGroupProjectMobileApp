@@ -87,9 +87,9 @@ const ViewAccount = () => {
       
        
         
-          <View style={styles.container}>
+           <View style={[styles.container, ]}> 
             {showPTForm ? (
-                <TrainerDetailsForm />
+                <TrainerDetailsForm style={{paddingRight: 5, paddingHorizontal: 5}}/>
             ) : (
                 <Button
                     style={styles.button}
@@ -97,7 +97,7 @@ const ViewAccount = () => {
                     onPress={() => setPTForm(true)}
                 />
             )}
-          </View>
+          </View> 
         
         
       
