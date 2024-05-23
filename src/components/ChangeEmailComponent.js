@@ -1,3 +1,5 @@
+// Made by Didrik
+// Purpose: To create a Component to be used in the Change Email Function of the app. 
 import React, { useState } from 'react';
 import { SafeAreaView, TextInput, View, Text, Button } from 'react-native';
 import styles from "../styles/ChangeEmailStyles";
