@@ -1,11 +1,12 @@
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
-    container: {
-      flex: 1,
+     container: {
+      flexGrow: 1,
       backgroundColor: '#86beff',
       padding: 20,
-    },
+      
+    }, 
     title: {
       fontSize: 24,
       fontWeight: 'bold',
@@ -46,12 +47,9 @@ const styles = StyleSheet.create({
       alignItems: 'center',
       fontSize: 18,
     },
-    logoutButton: {
-      color: '#FF6347',
-      marginTop: 10,
-    },
-    changePassButton:{
-      color: 'FFA500'
+    button: {
+      color: "#d97455",
+      paddingVertical: 5,
     }
   });
 

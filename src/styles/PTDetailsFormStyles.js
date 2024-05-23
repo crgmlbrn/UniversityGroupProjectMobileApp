@@ -5,8 +5,9 @@ const styles = StyleSheet.create({
       flexGrow: 1,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: '#E3F2FD',
+      backgroundColor: '#86beff',
       paddingVertical: 20,
+      
     },
     innerContainer: {
       width: '80%',
@@ -35,6 +36,9 @@ const styles = StyleSheet.create({
       marginBottom: 10,
       paddingHorizontal: 10,
       backgroundColor: 'white',
+      color: 'black'
+
+      
     },
     textArea: {
       height: 100,
@@ -46,6 +50,7 @@ const styles = StyleSheet.create({
       paddingHorizontal: 10,
       backgroundColor: 'white',
       textAlignVertical: 'top',
+      color: 'black'
     },
     inputError: {
       borderColor: 'red',

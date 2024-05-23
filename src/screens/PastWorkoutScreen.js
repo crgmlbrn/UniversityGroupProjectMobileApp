@@ -3,14 +3,16 @@
 import React from "react";
 import { Text, View, ScrollView } from "react-native";
 import styles from "../styles/PastWorkoutsStyles";
-import ShowCards from "../components/ShowCards";
+import ShowCards from "../components/PastWorkoutCards";
 
-const PastWorkoutScreen =() => {
+
+const PastWorkoutScreen =({ navigation}) => {
+    
     return (
     <View>
         <ScrollView>
             <Text style={styles.title}>Past Workouts</Text>
-            <ShowCards />
+            <ShowCards navigation={navigation}/>
         </ScrollView>
     </View>
     );

@@ -1,10 +1,10 @@
 import React from "react";
 import { ScrollView, View } from "react-native";
 import workouts from "../assests/workouts.json"
-import Card from "./Card";
+import Card from "./PastWorkoutCard";
 import styles from "../styles/PastWorkoutsStyles";
 
-const ShowCards = () => {
+const ShowCards = ({ navigation }) => {
     
     return (
         <View>
@@ -13,7 +13,7 @@ const ShowCards = () => {
             <Card
                 key={index}
                 workout={workout}
-                //navigation={navigation}
+                navigation={navigation}
                 />
 
         ))}
