@@ -13,7 +13,8 @@ const ViewGoals= ({ navigation }) => {
         targetExerciseType: 'cardio',
         targetExercise: 'Swimming',
         targetMetric: 'distance',
-        deadline: '19/12/2026',
+        startDate: '12/12/2026',
+        endDate: '19/12/2026',
         targetValue: 30,
         progress:0.8
     },

@@ -13,10 +13,10 @@ import styles from '../styles/GoalStyles';
 const Goal = ({ goal, navigation }) => {
   return (
     <TouchableWithoutFeedback onPress={() => 
-    navigation.navigate('GoalDetails', {goal: goal})}> 
+    navigation.navigate('ViewGoalDetails', {goal: goal})}>
       <Card containerStyle={styles.card}>
         <Text style={styles.cardTitle}>{goal.title}</Text>
-        <Text style={styles.cardSubtitle}>Deadline: {goal.deadline}</Text>
+        <Text style={styles.cardSubtitle}>Deadline: {goal.endDate}</Text>
         <Divider style={styles.divider} />
         <ProgressBar style={styles.pbar} progress={goal.progress/goal.targetValue}/>
         <Text style={styles.detail}>{goal.progress}/{goal.targetValue}</Text>
