@@ -18,6 +18,7 @@ import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
 import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
 import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
+import TemplateScreen from './src/screens/ViewTemplateScreen'
 
 
 
@@ -30,6 +31,8 @@ function MainTab() {
      <Tab.Screen name="Breakdown" component={Breakdown} />
 
       <Tab.Screen name="LogWorkout" component={LogWorkout} />
+
+      <Tab.Screen name="FindTemplates" component={TemplateScreen}/>
       
       <Tab.Screen name="ViewAccount" component={ViewAccount} />
   </Tab.Navigator>
@@ -54,6 +57,7 @@ function App() {
             <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />
             <Stack.Screen name="ViewGoals" component={ViewGoals} />
             <Stack.Screen name='AddGoal' component={AddGoal} />
+            
           </>
         )}
         
