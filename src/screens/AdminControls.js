@@ -1,3 +1,5 @@
+// Made by Oliver 
+// Purpose: To create a navigation panel for all the other screens
 import React from 'react';
 import { View, Button, StyleSheet } from 'react-native';
 

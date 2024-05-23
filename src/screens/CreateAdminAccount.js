@@ -1,3 +1,6 @@
+// Made by Ollie
+// Purpose: To create an admin account that gives privileged access to the app
+
 import React, { useState } from 'react';
 import { View, TextInput, Button } from 'react-native';
 import styles from '../styles/CreateAdminAccountStyles';

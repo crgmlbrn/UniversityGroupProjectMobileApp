@@ -1,3 +1,5 @@
+// Made by Ollie
+// Purpose: Create a LoginScreen with the idea of it being used as the main Landing Page
 import React, { useState } from 'react';
 import {
     View,
