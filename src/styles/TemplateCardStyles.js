@@ -3,6 +3,9 @@
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({
+
+  
+  
     scrollContainer: {
         flexGrow: 1,
         padding: 20,
@@ -49,7 +52,7 @@ const styles = StyleSheet.create({
         color: '#111',
     },
     spacing: {
-        marginBottom: 100, 
+        marginBottom: 200, 
       },
     
     
