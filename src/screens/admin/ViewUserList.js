@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
-import UserCard from '../components/admin/UserCard';
-import SearchBar from '../components/SearchBar';
-import ViewUserListStyles from '../styles/ViewUserListStyles';
+import UserCard from '../../components/admin/UserCard';
+import SearchBar from '../../components/admin/SearchBar';
+import ViewUserListStyles from '../../styles/ViewUserListStyles';
 
 const users = [
     {

@@ -17,7 +17,7 @@ import LogWorkout from './src/screens/LogWorkout';
 import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
 import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
 import UserDetails from './src/screens/admin/UserDetails';
-import ViewUserList from './src/screens/ViewUserList';
+import ViewUserList from './src/screens/admin/ViewUserList';
 
 
 const Stack = createNativeStackNavigator();
@@ -36,20 +36,35 @@ function MainTab() {
 }
 
 function App() {
+  const admin = true;
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="MainTab" screenOptions={{headerShown: false}}>
+      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'MainTab'} screenOptions={{headerShown: false}}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="SignUp" component={SignUpForm} />
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
         
         {/*display if user isnt admin*/}
-        <Stack.Screen name="MainTab" component={MainTab} />
-        <Stack.Screen name='PastWorkoutScreen' component={PastWorkoutScreen} />
-        <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />
-        <Stack.Screen name="ViewGoals" component={ViewGoals} />
-        <Stack.Screen name='AddGoal' component={AddGoal} />
+        {!admin && ( 
+          <>
+          
+            <Stack.Screen name="MainTab" component={MainTab} />
+            <Stack.Screen name='PastWorkoutScreen' component={PastWorkoutScreen} />
+            <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />
+            <Stack.Screen name="ViewGoals" component={ViewGoals} />
+            <Stack.Screen name='AddGoal' component={AddGoal} />
+          </>
+        )}
         
+        {/*displays for admin*/}
+        {admin && (
+          <>
+            <Stack.Screen name='AdminControls' component={AdminControls}/>
+            <Stack.Screen name='CreateAdminAccount' component={CreateAdminAccount}/>
+            <Stack.Screen name='UserDetails' component={UserDetails}/>
+            <Stack.Screen name='ViewUserList' component={ViewUserList}/>
+            </>
+        )}
       </Stack.Navigator>
     </NavigationContainer>
   );

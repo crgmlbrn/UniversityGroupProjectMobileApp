@@ -19,6 +19,7 @@ const SearchBar = ({ onSearch, onFilter }) => {
                 placeholder="Search users..."
                 value={query}
                 onChangeText={setQuery}
+                placeholderTextColor= 'black'
             />
             <Button title="Search" onPress={handleSearch} />
             <Button title="Filter PT Applications" onPress={handleFilter} />
@@ -39,6 +40,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         marginRight: 10,
         paddingLeft: 10,
+        color: 'black',
     },
 });
 

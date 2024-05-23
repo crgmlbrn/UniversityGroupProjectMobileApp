@@ -41,9 +41,11 @@ const styles = StyleSheet.create({
     email: {
         fontSize: 16,
         fontWeight: 'bold',
+        color: 'black',
     },
     name: {
         fontSize: 14,
+        color: 'black',
     },
     creationTime: {
         fontSize: 12,
@@ -56,10 +58,12 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: 'bold',
         marginBottom: 5,
+        color: 'black',
     },
     detail: {
         fontSize: 14,
         marginVertical: 2,
+        color: 'black',
     },
     delete: {
         fontSize: 14,

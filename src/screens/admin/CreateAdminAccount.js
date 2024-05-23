@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, TextInput, Button } from 'react-native';
+import { View, TextInput, Button, Text } from 'react-native';
 import styles from '../../styles/CreateAdminAccountStyles';
 
 const CreateAdminAccount = ({ navigation }) => {
@@ -13,15 +13,18 @@ const CreateAdminAccount = ({ navigation }) => {
 
     return (
         <View style={styles.container}>
+            <Text style={styles.title}>Creat Admin Account</Text>
             <TextInput
                 style={styles.input}
                 placeholder="Enter Email"
+                placeholderTextColor='black'
                 value={email}
                 onChangeText={setEmail}
             />
             <TextInput
                 style={styles.input}
                 placeholder="Enter Password"
+                placeholderTextColor='black'
                 value={password}
                 onChangeText={setPassword}
                 secureTextEntry
