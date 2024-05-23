@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import {Text, View, ScrollView, Button} from 'react-native';
-import styles from "../components/CangePasswordComponent"
-import TextBox from "../components/CangePasswordComponent";
+import styles from "../styles/ChangePasswordStyles";
+import TextBox from "../components/ChangePasswordComponent";
 
 
 const ChangePassword = () => {
