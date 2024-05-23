@@ -46,6 +46,10 @@ const styles = StyleSheet.create({
       alignItems: 'center',
       fontSize: 18,
     },
+    button: {
+      color: "#d97455",
+      paddingVertical: 5,
+    }
   });
 
   export default styles;

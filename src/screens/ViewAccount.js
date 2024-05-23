@@ -4,8 +4,12 @@ import styles from '../styles/ViewAccountStyles';
 import {fetchUserDetails} from '../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../components/CustomAlert';
+import TrainerDetailsForm from '../components/PTDetailsForm';
 
 const ViewAccount = () => {
+  const [showPTForm, setPTForm] = useState('');
+  const [showEmailForm, setEmailForm] = useState('');
+  const [showPassForm, setPassForm] = useState('');
   const [userData, setUserData] = useState(null);
   // const [newsLetterPref, setnewsLetterPref] = useState(true);
   const [alertVisible, setAlertVisible] = useState(false);
@@ -54,10 +58,10 @@ const ViewAccount = () => {
         Name: <Text style={styles.detail}>{userData.name}</Text>
       </Text>
       <Text style={styles.label}>
-        Height: <Text style={styles.detail}>{userData.height}</Text>
+        Height: <Text style={styles.detail}>{userData.height}cm</Text>
       </Text>
       <Text style={styles.label}>
-        Weight: <Text style={styles.detail}>{userData.weight}</Text>
+        Weight: <Text style={styles.detail}>{userData.weight}kg</Text>
       </Text>
       <View style={styles.switchContainer}>
         <Text style={styles.label}>Tick to recieve Newsletter via email</Text>
@@ -67,12 +71,36 @@ const ViewAccount = () => {
         />
       </View>
       <View style={styles.separator} />
-      <Button
+      <Button 
+        title="Change Email"
+        style={styles.button}
+        // update on press event handler after change password is generated
+        onPress={() => {}}
+        
+      />
+      <Button style={styles.button}
         title="Change Password"
         // update on press event handler after change password is generated
         onPress={() => {}}
-        color="#d97455"
+        
       />
+      
+       
+        
+          <View style={styles.container}>
+            {showPTForm ? (
+                <TrainerDetailsForm />
+            ) : (
+                <Button
+                    style={styles.button}
+                    title="Apply for PT"
+                    onPress={() => setPTForm(true)}
+                />
+            )}
+          </View>
+        
+        
+      
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
