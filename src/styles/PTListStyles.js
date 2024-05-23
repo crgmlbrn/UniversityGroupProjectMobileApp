@@ -2,10 +2,7 @@ import { StyleSheet} from "react-native";
 
 
 const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#F5F5F5',
-    },
+    
     title: {
       fontSize: 24,
       fontWeight: 'bold',
@@ -15,8 +12,9 @@ const styles = StyleSheet.create({
       color: 'black',
     },
     scrollContainer: {
-      paddingHorizontal: 10,
-      paddingBottom: 20,
+      flexGrow : 1,
+      padding: 20,
+      backgroundColor:'#F5F5F5'
     },
     footerMessage: {
       textAlign: 'center',

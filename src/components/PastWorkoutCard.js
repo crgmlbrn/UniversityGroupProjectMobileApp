@@ -2,18 +2,17 @@ import React from "react";
 import { View, Text, TouchableOpacity } from 'react-native';
 import styles from "../styles/PastWorkoutsStyles";
 
-const Card = ({workout}) => {
+const Card = ({workout, navigation}) => {
 
-    const DisplayWorkout = () => {
-        console.log('card pressed');
-        
-    }
+
 
     return (
         <View>
-        <TouchableOpacity style={styles.card} onPress={() => DisplayWorkout()}>
+        <TouchableOpacity style={styles.card} onPress={() => 
+            navigation.navigate('PastWorkoutDetails', {workout})
+        }>
             <View>
-                <Text style={styles.name}>{workout["name"]}</Text>
+                <Text style={styles.name}>{workout["workoutName"]}</Text>
                 <Text style={styles.description}>{workout["location"]}</Text>
                 <Text style={styles.description}>{workout['date']['day']}/{workout['date']['month']}/{workout['date']['year']}
                 </Text>

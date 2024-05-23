@@ -8,8 +8,12 @@ import {
 import auth from '@react-native-firebase/auth';
 import { logoutUser } from '../services/FirebaseAuth';
 import CustomAlert from '../components/CustomAlert';
+import TrainerDetailsForm from '../components/PTDetailsForm';
 
 const ViewAccount = ({navigation}) => {
+  const [showPTForm, setPTForm] = useState('');
+  const [showEmailForm, setEmailForm] = useState('');
+  const [showPassForm, setPassForm] = useState('');
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
@@ -83,10 +87,10 @@ const ViewAccount = ({navigation}) => {
         Name: <Text style={styles.detail}>{userData.name}</Text>
       </Text>
       <Text style={styles.label}>
-        Height: <Text style={styles.detail}>{userData.height}</Text>
+        Height: <Text style={styles.detail}>{userData.height}cm</Text>
       </Text>
       <Text style={styles.label}>
-        Weight: <Text style={styles.detail}>{userData.weight}</Text>
+        Weight: <Text style={styles.detail}>{userData.weight}kg</Text>
       </Text>
       <View style={styles.switchContainer}>
         <Text style={styles.label}>Tick to recieve Newsletter via email</Text>
@@ -96,13 +100,37 @@ const ViewAccount = ({navigation}) => {
         />
       </View>
       <View style={styles.separator} />
-      <Button
+      <Button 
+        title="Change Email"
+        style={styles.button}
+        // update on press event handler after change password is generated
+        onPress={() => {}}
+        
+      />
+      <Button style={styles.button}
         title="Change Password"
         // update on press event handler after change password is generated
         onPress={() => {}}
         style={styles.changePassButton}
       />
       <Button title="Logout" style={styles.logoutButton} onPress={handleLogout}/>
+      
+       
+        
+           <View style={[styles.container, ]}> 
+            {showPTForm ? (
+                <TrainerDetailsForm style={{paddingRight: 5, paddingHorizontal: 5}}/>
+            ) : (
+                <Button
+                    style={styles.button}
+                    title="Apply for PT"
+                    onPress={() => setPTForm(true)}
+                />
+            )}
+          </View> 
+        
+        
+      
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}

@@ -19,6 +19,7 @@ const GoalForm = ({navigate}) => {
   const [targetExercise, setTargetExercise] = useState('');
   const [targetMetric, setTargetMetric] = useState('');
   const [targetValue, setTargetValue] = useState('');
+  const [progress, setProgress] = useState('')
   const [errors, setErrors] = useState({});
 
   const validate = (field, value) => {

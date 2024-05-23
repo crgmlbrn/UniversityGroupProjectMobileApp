@@ -1,70 +1,70 @@
 
 [
     {
-        "name": "Chest and Shoulders",
+        "workoutName": "Chest and Shoulders",
         "date": { "day": 5, "month": 4, "year": 2024 },
         "description": "This chest and shoulders workout builds strength and definition with a mix of bench presses, shoulder presses, and fly movements. It's balanced for effective upper body development and suitable for all fitness levels.",
         "location": "Newcastle University Sports Centre",
-        "exercises": ["Bench Press", "Incline Dumbbell Press", "Dumbbell Shoulder Press", "Chest Flyes", "Lateral Raises"]
+        "exercises": [{ "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}, { "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}, { "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}, { "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}, { "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}]
     },
     {
-        "name": "Leg Day Blast",
+        "workoutName": "Leg Day Blast",
         "date": { "day": 7, "month": 4, "year": 2024 },
         "description": "A comprehensive leg workout targeting quads, hamstrings, glutes, and calves for strength and endurance.",
         "location": "Newcastle University Sports Centre",
         "exercises": ["Squats", "Leg Press", "Lunges", "Hamstring Curls", "Calf Raises"]
     },
     {
-        "name": "Back and Biceps",
+        "workoutName": "Back and Biceps",
         "date": { "day": 9, "month": 4, "year": 2024 },
         "description": "Strengthen and define your back and biceps with this focused routine, featuring rows, pull-ups, and curls.",
         "location": "Newcastle University Sports Centre",
         "exercises": ["Deadlifts", "Bent Over Rows", "Lat Pulldowns", "Bicep Curls", "Hammer Curls"]
     },
     {
-        "name": "Core Workout",
+        "workoutName": "Core Workout",
         "date": { "day": 11, "month": 4, "year": 2024 },
         "description": "A targeted core workout to build strength and stability in your abs and lower back.",
         "location": "Newcastle University Sports Centre",
         "exercises": ["Planks", "Russian Twists", "Leg Raises", "Bicycle Crunches", "Mountain Climbers"]
     },
     {
-        "name": "Full Body HIIT",
+        "workoutName": "Full Body HIIT",
         "date": { "day": 13, "month": 4, "year": 2024 },
         "description": "A high-intensity interval training session to boost cardiovascular fitness and burn calories.",
         "location": "Newcastle University Sports Centre",
         "exercises": ["Burpees", "Jump Squats", "Push-Ups", "High Knees", "Kettlebell Swings"]
     },
     {
-        "name": "Upper Body Strength",
+        "workoutName": "Upper Body Strength",
         "date": { "day": 15, "month": 4, "year": 2024 },
         "description": "An upper body workout focusing on building strength in the chest, back, and arms.",
         "location": "Newcastle University Sports Centre",
         "exercises": ["Pull-Ups", "Bench Press", "Dumbbell Rows", "Overhead Press", "Tricep Dips"]
     },
     {
-        "name": "Lower Body Power",
+        "workoutName": "Lower Body Power",
         "date": { "day": 17, "month": 4, "year": 2024 },
         "description": "A workout designed to increase power and strength in the lower body, focusing on explosive movements.",
         "location": "Newcastle University Sports Centre",
         "exercises": ["Box Jumps", "Bulgarian Split Squats", "Deadlifts", "Leg Extensions", "Calf Raises"]
     },
     {
-        "name": "Yoga Flexibility",
+        "workoutName": "Yoga Flexibility",
         "date": { "day": 19, "month": 4, "year": 2024 },
         "description": "A yoga session aimed at improving flexibility, balance, and relaxation.",
         "location": "Newcastle University Sports Centre",
         "exercises": ["Downward Dog", "Warrior II", "Triangle Pose", "Seated Forward Bend", "Child's Pose"]
     },
     {
-        "name": "Cardio Burn",
+        "workoutName": "Cardio Burn",
         "date": { "day": 21, "month": 4, "year": 2024 },
         "description": "A high-intensity cardio workout designed to burn calories and improve cardiovascular fitness.",
         "location": "Newcastle University Sports Centre",
         "exercises": ["Jumping Jacks", "Mountain Climbers", "Burpees", "High Knees", "Sprint Intervals"]
     },
     {
-        "name": "Mobility and Stretching",
+        "workoutName": "Mobility and Stretching",
         "date": { "day": 23, "month": 4, "year": 2024 },
         "description": "A session focused on improving overall mobility and flexibility through dynamic and static stretching.",
         "location": "Newcastle University Sports Centre",

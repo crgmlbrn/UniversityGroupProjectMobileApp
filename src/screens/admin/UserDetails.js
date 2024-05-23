@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Button, CheckBox } from 'react-native';
-import styles from '../styles/UserDetailsStyles';
+import styles from '../../styles/UserDetailsStyles';
 
 const UserDetails = ({ route, navigation }) => {
     const { detail, isPTApplication } = route.params;

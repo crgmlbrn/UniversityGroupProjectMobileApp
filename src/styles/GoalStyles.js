@@ -1,4 +1,5 @@
-//cardTitle, subtitle, divider, pbar, card, divider, detail, container, listContainer
+// Created by Hal 180722370
+//Stylesheet that contains all of the styles for the relevant goal screens and components
 import { StyleSheet } from 'react-native';
 
 const GoalStyles = StyleSheet.create({

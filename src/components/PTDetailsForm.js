@@ -32,7 +32,7 @@ const TrainerDetailsForm = ({ onSubmit }) => {
         description,
       };
       console.log('Submitting trainer details:', trainerDetails);
-      onSubmit(trainerDetails);
+      //onSubmit(trainerDetails);
     } else {
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);
@@ -48,6 +48,7 @@ const TrainerDetailsForm = ({ onSubmit }) => {
           placeholder="Location (City)"
           value={location}
           onChangeText={setLocation}
+          placeholderTextColor="#808080"
           style={[styles.input, errors.location && styles.inputError]}
         />
         {errors.location && <Text style={styles.error}>{errors.location}</Text>}
@@ -55,6 +56,7 @@ const TrainerDetailsForm = ({ onSubmit }) => {
           placeholder="Speciality"
           value={speciality}
           onChangeText={setSpeciality}
+          placeholderTextColor="#808080"
           style={[styles.input, errors.speciality && styles.inputError]}
         />
         {errors.speciality && <Text style={styles.error}>{errors.speciality}</Text>}
@@ -62,6 +64,7 @@ const TrainerDetailsForm = ({ onSubmit }) => {
           placeholder="Description"
           value={description}
           onChangeText={setDescription}
+          placeholderTextColor="#808080"
           style={[styles.textArea, errors.description && styles.inputError]}
           multiline
           numberOfLines={4}
