@@ -29,7 +29,7 @@ function MainTab() {
      <Tab.Screen name="Breakdown" component={Breakdown} />
 
       <Tab.Screen name="LogWorkout" component={LogWorkout} />
-      <Tab.Screen name="ViewGoals" component={ViewGoals} />
+      
       <Tab.Screen name="ViewAccount" component={ViewAccount} />
   </Tab.Navigator>
   )
@@ -46,6 +46,8 @@ function App() {
         <Stack.Screen name="MainTab" component={MainTab} />
         <Stack.Screen name='PastWorkoutScreen' component={PastWorkoutScreen} />
         <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />
+        <Stack.Screen name="ViewGoals" component={ViewGoals} />
+        <Stack.Screen name='AddGoal' component={AddGoal} />
         
       </Stack.Navigator>
     </NavigationContainer>

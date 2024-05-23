@@ -32,7 +32,7 @@ const TrainerDetailsForm = ({ onSubmit }) => {
         description,
       };
       console.log('Submitting trainer details:', trainerDetails);
-      onSubmit(trainerDetails);
+      //onSubmit(trainerDetails);
     } else {
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);
