@@ -17,6 +17,7 @@ const GoalForm = () => {
   const [targetExercise, setTargetExercise] = useState('');
   const [targetMetric, setTargetMetric] = useState('');
   const [targetValue, setTargetValue] = useState('');
+  const [progress, setProgress] = useState('')
   const [errors, setErrors] = useState({});
 
   const validate = (field, value) => {
@@ -95,6 +96,7 @@ const GoalForm = () => {
   
       if (Object.keys(newErrors).length === 0) {
         setStartDate(format(new Date(), 'dd/MM/yyyy'));
+        setProgress(0);
         const userDetails = {
           title,
           startDate,
@@ -102,7 +104,8 @@ const GoalForm = () => {
           targetExerciseType,
           targetExercise,
           targetMetric,
-          targetValue
+          targetValue,
+          progress
         };
         console.log('Submitting user details:', userDetails);
         //onSubmit(userDetails);
