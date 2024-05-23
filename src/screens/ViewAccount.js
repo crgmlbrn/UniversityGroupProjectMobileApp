@@ -119,7 +119,7 @@ const ViewAccount = ({navigation}) => {
         
            <View style={[styles.container, ]}> 
             {showPTForm ? (
-                <TrainerDetailsForm style={{paddingRight: 5, paddingHorizontal: 5}}/>
+                <TrainerDetailsForm navigation={navigation}style={{paddingRight: 5, paddingHorizontal: 5}}/>
             ) : (
                 <Button
                     style={styles.button}
