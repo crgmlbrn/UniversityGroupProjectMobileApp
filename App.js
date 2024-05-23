@@ -9,14 +9,14 @@ import UserDetailsForm from './src/screens/UserDetailsForm';
 import LoginScreen from './src/screens/LoginScreen';
 import ViewAccount from './src/screens/ViewAccount';
 import AddGoal from './src/screens/AddGoal';
-import AdminControls from './src/screens/AdminControls';
+import AdminControls from './src/screens/admin/AdminControls';
 import Breakdown from './src/screens/BreakdownScreen';
 import ViewGoals from './src/screens/ViewGoals';
-import CreateAdminAccount from './src/screens/CreateAdminAccount';
+import CreateAdminAccount from './src/screens/admin/CreateAdminAccount';
 import LogWorkout from './src/screens/LogWorkout';
 import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
 import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
-import UserDetails from './src/screens/UserDetails';
+import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/ViewUserList';
 
 
@@ -43,6 +43,7 @@ function App() {
         <Stack.Screen name="SignUp" component={SignUpForm} />
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
         
+        {/*display if user isnt admin*/}
         <Stack.Screen name="MainTab" component={MainTab} />
         <Stack.Screen name='PastWorkoutScreen' component={PastWorkoutScreen} />
         <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />

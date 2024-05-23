@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
-import UserCard from '../components/UserCard';
+import UserCard from '../components/admin/UserCard';
 import SearchBar from '../components/SearchBar';
 import ViewUserListStyles from '../styles/ViewUserListStyles';
 

@@ -15,7 +15,7 @@ const PastWorkoutDetail = ({workout}) => {
     };
 
     return ( <View>
-        <ViewPastWorkout workout={workout} />
+        <ViewPastWorkout workout={workout2} />
     </View>);
 }
 
