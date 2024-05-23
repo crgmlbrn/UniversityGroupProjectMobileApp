@@ -79,6 +79,7 @@ const UserDetailsForm = ({navigation}) => {
           height,
           weight,
           newsletter,
+          appliedForPT: false,
         };
 
         const currentUser = auth().currentUser;
@@ -145,7 +146,7 @@ const UserDetailsForm = ({navigation}) => {
           onClose={() => {
             setAlertVisible(false)
             if (alertMessage === 'User details saved successfully') {
-              navigation.navigate('ActivityBreakdown');
+              navigation.navigate('ViewAccount');
             }
           }}
           

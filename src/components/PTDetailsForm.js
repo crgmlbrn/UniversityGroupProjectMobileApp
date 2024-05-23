@@ -42,6 +42,7 @@ const TrainerDetailsForm = ({navigation}) => {
           location,
           speciality,
           description,
+          appliedForPT: true,
         };
 
         const currentUser = auth().currentUser;
