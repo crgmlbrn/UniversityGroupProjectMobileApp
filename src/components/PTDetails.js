@@ -4,15 +4,15 @@ import { Card } from 'react-native-elements';
 import styles from '../styles/PTDetailsStyles';
 
 // Mock personal trainer object for testing
-const mockTrainer = {
-    name: 'John Doe',
-    location: 'New York',
-    speciality: 'Strength Training',
-    templates: 7,
-    description: 'John is a certified personal trainer specializing in strength training and bodybuilding. He has helped numerous clients achieve their fitness goals through personalized workout plans and nutrition advice.',
-};
+// const mockTrainer = {
+//     name: 'John Doe',
+//     location: 'New York',
+//     speciality: 'Strength Training',
+//     templates: 7,
+//     description: 'John is a certified personal trainer specializing in strength training and bodybuilding. He has helped numerous clients achieve their fitness goals through personalized workout plans and nutrition advice.',
+// };
 
-const PTDetails = ({ trainer = mockTrainer }) => {
+const PTDetails = ({ trainer }) => {
     return (
         <ScrollView>
             <ScrollView contentContainerStyle={styles.container}>
@@ -21,7 +21,7 @@ const PTDetails = ({ trainer = mockTrainer }) => {
                 <View style={styles.detailContainer}>
                     <Text style={styles.label}>Location: <Text style={styles.detail}>{trainer.location}</Text></Text>
                     <Text style={styles.label}>Speciality: <Text style={styles.detail}>{trainer.speciality}</Text></Text>
-                    <Text style={styles.label}>Number of Templates: <Text style={styles.detail}>{trainer.templates}</Text></Text>
+                    {/* <Text style={styles.label}>Number of Templates: <Text style={styles.detail}>{trainer.templates}</Text></Text> */}
                     <Text style={styles.label}>Description: <Text style={styles.detail}>{trainer.description}</Text></Text>
                 </View>
             </ScrollView>
