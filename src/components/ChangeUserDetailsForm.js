@@ -1,5 +1,5 @@
 // Made by Didrik
-// Purpose: To create a Component to be used in the Change Email Function of the app.
+// Purpose: To create a Component to be used in the Change User Details Function of the app.
 import React, { useState } from 'react';
 import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
 import styles from "../styles/ChangeUserDetailsStyle";
@@ -11,11 +11,10 @@ const ChangeUserDetailsForm = () => {
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   
-
   const validate = (field, value) => {
     const newErrors = { ...errors };
-
     switch (field) {
+      
       case 'email':
         if (!value.trim()) {
           newErrors.email = 'Email is required';
@@ -47,7 +46,11 @@ const ChangeUserDetailsForm = () => {
         if (!value.trim()) {
           newErrors.password = 'Current user password is required';
           //additional else if case to compare input password to current user password
-        } else {
+        } 
+        else if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/.test(value)){
+          newErrors.password = 'Invalid Password'
+        }
+        else {
           delete newErrors.password;
         }
       break;
