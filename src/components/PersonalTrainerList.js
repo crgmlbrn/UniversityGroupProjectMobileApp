@@ -5,7 +5,7 @@ import styles from '../styles/PTListStyles';
 import { fetchPersonalTrainers } from '../services/FirebaseDB';
 
 
-const PersonalTrainerList = () => {
+const PersonalTrainerList = ({navigation}) => {
   const [trainers, setTrainers] = useState([]);
   const [loading, setLoading] = useState(true);
 
