@@ -15,7 +15,7 @@ const PersonalTrainer = ({ trainer }) => {
       <Text style={styles.detail}>Email: {trainer.email}</Text>
       <Text style={styles.detail}>Speciality: {trainer.speciality}</Text>
       <Text style={styles.detail}>Number of Workouts: {trainer.workouts}</Text>
-      <Text style={styles.detail}>City: {trainer.city}</Text>
+      <Text style={styles.detail}>City: {trainer.location}</Text>
     </Card>
      ) : (
       <Text>No trainer data</Text>
