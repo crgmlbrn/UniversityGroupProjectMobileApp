@@ -11,15 +11,13 @@ import GoalStyles from '../styles/GoalStyles';
 import auth from '@react-native-firebase/auth';
 import {addGoal} from '../services/FirebaseDB';
 
-const GoalForm = ({navigate}) => {
+const GoalForm = ({navigation}) => {
   const [title, setTitle] = useState('');
-  const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [targetExerciseType, setTargetExerciseType] = useState('');
   const [targetExercise, setTargetExercise] = useState('');
   const [targetMetric, setTargetMetric] = useState('');
   const [targetValue, setTargetValue] = useState('');
-  const [progress, setProgress] = useState('')
   const [errors, setErrors] = useState({});
 
   const validate = (field, value) => {
@@ -98,22 +96,23 @@ const GoalForm = ({navigate}) => {
     };
 
     if (Object.keys(newErrors).length === 0) {
-      setStartDate(format(new Date(), 'dd/MM/yyyy'));
       try {
         const newGoal = {
           title,
-          startDate,
+          startDate: format(new Date(), 'dd/MM/yyyy'),
           endDate,
           targetExerciseType,
           targetExercise,
           targetMetric,
           targetValue,
+          progress: 0
         };
 
         const currentUser = auth().currentUser;
         if (currentUser) {
           await addGoal(currentUser.uid, newGoal);
           Alert.alert('Success', 'Goal added successfully');
+          navigation.navigate('ViewGoals');
         } else {
           throw new Error('No user is currently logged in');
         }
