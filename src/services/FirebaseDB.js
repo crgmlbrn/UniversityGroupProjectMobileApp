@@ -86,3 +86,14 @@ export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
     throw error;
   }
 };
+
+export const fetchPersonalTrainers = async () => {
+  try {
+    const trainersSnapshot = await firestore().collection('users').where('role', '==', 'PT').get();
+    const trainers = trainersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    return trainers;
+  } catch (error) {
+    console.error('Error fetching personal trainers:', error);
+    throw error;
+  }
+};
