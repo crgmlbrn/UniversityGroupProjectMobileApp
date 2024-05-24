@@ -104,30 +104,26 @@ const ViewAccount = ({navigation}) => {
         title="Change Email"
         style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {}}
+        onPress={() => {navigation.navigate("ChangeEmail")}}
         
       />
-      <Button
+      <Button 
         title="Change Password"
+        style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {}}
-        style={styles.changePassButton}
+        onPress={() => {navigation.navigate("ChangePassword")}}
+        
       />
-      <Button title="Logout" style={styles.logoutButton} onPress={handleLogout}/>
       
        
         
-           <View style={[styles.container, ]}> 
-            {showPTForm ? (
-                <TrainerDetailsForm navigation={navigation}style={{paddingRight: 5, paddingHorizontal: 5}}/>
-            ) : (
-                <Button
-                    style={styles.button}
-                    title="Apply for PT"
-                    onPress={() => setPTForm(true)}
-                />
-            )}
-          </View> 
+      <Button 
+        title="Apply for PT"
+        style={styles.button}
+        // update on press event handler after change password is generated
+        onPress={() => {navigation.navigate("PTDetailsForm")}}
+        
+      />
         
         
       

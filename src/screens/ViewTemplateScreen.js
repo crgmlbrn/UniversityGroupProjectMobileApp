@@ -2,8 +2,10 @@ import React, {useState} from "react";
 import { View, Text, Button } from "react-native";
 import ShowTemplateCards from "../components/ViewTemplateCards";
 import PersonalTrainerList from "../components/PersonalTrainerList";
+import { useNavigation } from '@react-navigation/native';
 
 const TemplateScreen = () => {
+  const navigation = useNavigation();
     const [showCards, setShowCards] = useState(true);
 
     return(
@@ -20,7 +22,7 @@ const TemplateScreen = () => {
         onPress={() => setShowCards(false)}
       />
     </View>
-    {showCards ? <ShowTemplateCards /> : <PersonalTrainerList />}
+    {showCards ? <ShowTemplateCards /> : <PersonalTrainerList navigation={navigation}/>}
     
   </View>
 )
