@@ -67,6 +67,16 @@ export const updateGoalProgress = async (userId, goalId, newProgress) => {
   }
 };
 
+export const deleteGoal = async (userId, goalId) => {
+  try {
+    await firestore().collection('users').doc(userId).collection('goals').doc(goalId).delete();
+    console.log('Goal deleted successfully');
+  } catch (error) {
+    console.error('Error deleting goal:', error);
+    throw error;
+  }
+};
+
 export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
   try {
     await firestore().collection('users').doc(userId).set(trainerDetails, { merge: true });
