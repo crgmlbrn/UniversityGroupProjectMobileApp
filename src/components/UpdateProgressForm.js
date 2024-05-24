@@ -14,6 +14,8 @@ const UpdateProgressForm = ({
   goal}) => {
     const [newProgress, setNewProgress] = useState('')
     const [errors, setErrors] = useState({});
+    const [alertVisible, setAlertVisible] = useState(false);
+    const [alertMessage, setAlertMessage] = useState('');
 
 const validate = (field, value) => {
   const newErrors = { ...errors };

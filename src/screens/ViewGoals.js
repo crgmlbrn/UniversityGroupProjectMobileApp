@@ -1,7 +1,6 @@
 // Created by Hal 180722370
 //Screen to display a list of goals related to the user, as well as a button that allows them to create a new goal. Will also contain some back end code to retrieve this list of
 //goals from the database
-import {useState, useEffect, React} from 'react';
 import {Button, View, Text} from 'react-native';
 import React, {useState, useEffect} from 'react';
 import GoalStyles from '../styles/GoalStyles';
