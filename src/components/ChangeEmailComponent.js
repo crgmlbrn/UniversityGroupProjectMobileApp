@@ -14,29 +14,38 @@ const ChangeEmailComponent = () => {
   const validateFields = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
-
+    let errorType = '';
+  
     if (!email || !weight || !height || !password) {
-      setErrorMessage('All fields are required');
-      return false;
+      errorType = 'missingFields';
+    } else if (!emailRegex.test(email)) {
+      errorType = 'invalidEmail';
+    } else if (!passwordRegex.test(password)) {
+      errorType = 'invalidPassword';
     }
-    if (!emailRegex.test(email)) {
-      setErrorMessage('Invalid email format');
-      return false;
+  
+    switch (errorType) {
+      case 'missingFields':
+        setErrorMessage('All fields are required');
+        return false;
+      case 'invalidEmail':
+        setErrorMessage('Invalid email format');
+        return false;
+      case 'invalidPassword':
+        setErrorMessage('Password must be at least 6 characters long, include an uppercase letter, a lowercase letter, a number, and a special character');
+        return false;
+      default:
+        setErrorMessage('');
+        return true;
     }
-    if (!passwordRegex.test(password)) {
-      setErrorMessage('Password must be at least 6 characters long, include an uppercase letter, a lowercase letter, a number, and a special character');
-      return false;
-    }
-    setErrorMessage('');
-    return true;
   };
-
+  
   const handleSubmit = () => {
     if (validateFields()) {
       console.log('All fields are valid, proceed with the operation');
     }
   };
-
+  
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.innerContainer}>
