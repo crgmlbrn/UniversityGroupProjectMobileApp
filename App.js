@@ -22,6 +22,7 @@ import ViewUserList from './src/screens/admin/ViewUserList';
 import TemplateScreen from './src/screens/ViewTemplateScreen';
 import ChangePassword from './src/screens/ChangePasswordScreen';
 import ChangeEmail from './src/screens/ChangeEmailScreen';
+import PTFormScreen from './src/screens/PTFormScreen';
 
 
 
@@ -89,6 +90,7 @@ function App() {
             <Stack.Screen name='AddGoal' component={AddGoal} />
             <Stack.Screen name='ChangePassword' component={ChangePassword}/>
             <Stack.Screen name='ChangeEmail' component={ChangeEmail}/>
+            <Stack.Screen name='PTDetailsForm' component={PTFormScreen}/>
             
           </>
         )}
