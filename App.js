@@ -23,6 +23,7 @@ import ViewGoals from './src/screens/ViewGoals';
 import AddGoal from './src/screens/AddGoal';
 import ChangePassword from './src/screens/ChangePasswordScreen';
 import ChangeEmail from './src/screens/ChangeEmailScreen';
+import ViewGoalDetails from './src/screens/ViewGoalDetails';
 
 // Import PT-related screens
 import PTFormScreen from './src/screens/PTFormScreen';
@@ -32,7 +33,8 @@ import PTDetails from './src/screens/PTDetails';
 import AdminControls from './src/screens/admin/AdminControls';
 import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
-import TemplateScreen from './src/screens/ViewTemplateScreen';
+
+
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -82,6 +84,7 @@ function App() {
         <Stack.Screen name="PastWorkoutScreen" component={PastWorkoutScreen} />
         <Stack.Screen name="PastWorkoutDetail" component={PastWorkoutDetail} />
         <Stack.Screen name="ViewGoals" component={ViewGoals} />
+        <Stack.Screen name="ViewGoalDetails" component={ViewGoalDetails} />
         <Stack.Screen name="AddGoal" component={AddGoal} />
         <Stack.Screen name="ChangePassword" component={ChangePassword} />
         <Stack.Screen name="ChangeEmail" component={ChangeEmail} />
