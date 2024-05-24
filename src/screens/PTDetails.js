@@ -12,7 +12,8 @@ import styles from '../styles/PTDetailsStyles';
 //     description: 'John is a certified personal trainer specializing in strength training and bodybuilding. He has helped numerous clients achieve their fitness goals through personalized workout plans and nutrition advice.',
 // };
 
-const PTDetails = ({ trainer }) => {
+const PTDetails = ({route}) => {
+    const {trainer} = route.params;
     return (
         <ScrollView>
             <ScrollView contentContainerStyle={styles.container}>
