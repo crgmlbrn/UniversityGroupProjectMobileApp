@@ -1,93 +1,94 @@
 // Created by Hal 180722370
 //Subcomponent to handle user input for new progress to be added to the relevant goal.
 import React, {useState} from 'react';
-import { Text, TextInput, TouchableOpacity, ScrollView} from 'react-native';
-import GoalStyles from '../styles/GoalStyles'; 
+import {Text, TextInput, TouchableOpacity, ScrollView} from 'react-native';
+import GoalStyles from '../styles/GoalStyles';
 import auth from '@react-native-firebase/auth';
-import { updateGoalProgress } from '../services/FirebaseDB';
+import {updateGoalProgress} from '../services/FirebaseDB';
 import CustomAlert from './CustomAlert';
 
+const UpdateProgressForm = ({setRenderForm, goal}) => {
+  const [newProgress, setNewProgress] = useState('');
+  const [errors, setErrors] = useState({});
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
 
+  const validate = (field, value) => {
+    const newErrors = {...errors};
 
-const UpdateProgressForm = ({
-  setRenderForm,
-  goal}) => {
-    const [newProgress, setNewProgress] = useState('')
-    const [errors, setErrors] = useState({});
-
-const validate = (field, value) => {
-  const newErrors = { ...errors };
-
-  switch (field) {
-    case 'newProgress':
+    switch (field) {
+      case 'newProgress':
         if (!value.trim()) {
           newErrors.newProgress = 'Progress is required';
-        } else if (isNaN(value) || value <= 0){
+        } else if (isNaN(value) || value <= 0) {
           newErrors.newProgress = 'Value must be a number greater than 0';
         } else {
           delete newErrors.newProgress;
         }
-      break;
-    default:
-      break;
-  }
-  setErrors(newErrors);
-  return newErrors;
-};
+        break;
+      default:
+        break;
+    }
+    setErrors(newErrors);
+    return newErrors;
+  };
 
-const handleBlur = (field, value) => {
-  validate(field, value);
-};
+  const handleBlur = (field, value) => {
+    validate(field, value);
+  };
 
-const handleSubmit = async () => {
+  const handleSubmit = async () => {
     const newErrors = {
-       ...validate('newProgress', newProgress),
+      ...validate('newProgress', newProgress),
     };
 
     if (Object.keys(newErrors).length === 0) {
-        try {
-          const currentUser = auth().currentUser;
-          if (currentUser) {
-            await updateGoalProgress(currentUser.uid, goal.id, newProgress);
-            setRenderForm(false);
-            setAlertMessage('Progress updated successfully');
-            setAlertVisible(true);
-          } else {
-            throw new Error('No user is currently logged in');
-          }
-        } catch (error) {
-          console.error('Error updating goal progress:', error);
-          setAlertMessage('Failed to update progress');
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          await updateGoalProgress(currentUser.uid, goal.id, newProgress);
+          setRenderForm(false);
+          setAlertMessage('Progress updated successfully');
           setAlertVisible(true);
+          console.log(goal);
+        } else {
+          throw new Error('No user is currently logged in');
         }
+      } catch (error) {
+        console.error('Error updating goal progress:', error);
+        setAlertMessage('Failed to update progress');
+        setAlertVisible(true);
+      }
     } else {
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);
     }
   };
 
-    return (
-      <ScrollView contentContainerStyle={GoalStyles.card}>
-        <Text style={GoalStyles.label}>Add new progress:</Text>
-        <TextInput
-          style={GoalStyles.input}
-          value={newProgress}
-          onChangeText={setNewProgress}
-          onBlur={() => handleBlur('newProgress', newProgress)}
-          placeholder="Enter new progress"
-          keyboardType="numeric"
-        />
-        {errors.newProgress && <Text style={GoalStyles.error}>{errors.newProgress}</Text>}
-        <TouchableOpacity style={GoalStyles.button} onPress={handleSubmit}>
-          <Text style={GoalStyles.buttonText}>Update Progress</Text>
-        </TouchableOpacity>
-        <CustomAlert
+  return (
+    <ScrollView contentContainerStyle={GoalStyles.card}>
+      <Text style={GoalStyles.label}>Add new progress:</Text>
+      <TextInput
+        style={GoalStyles.input}
+        value={newProgress}
+        onChangeText={setNewProgress}
+        onBlur={() => handleBlur('newProgress', newProgress)}
+        placeholder="Enter new progress"
+        keyboardType="numeric"
+      />
+      {errors.newProgress && (
+        <Text style={GoalStyles.error}>{errors.newProgress}</Text>
+      )}
+      <TouchableOpacity style={GoalStyles.button} onPress={handleSubmit}>
+        <Text style={GoalStyles.buttonText}>Update Progress</Text>
+      </TouchableOpacity>
+      <CustomAlert
         visible={alertVisible}
         message={alertMessage}
         onClose={() => setAlertVisible(false)}
       />
-      </ScrollView>
-    );
-  };
+    </ScrollView>
+  );
+};
 
 export default UpdateProgressForm;
