@@ -55,6 +55,18 @@ export const fetchGoals = async (userId) => {
   }
 };
 
+export const updateGoalProgress = async (userId, goalId, newProgress) => {
+  try {
+    await firestore().collection('users').doc(userId).collection('goals').doc(goalId).update({
+      progress: newProgress
+    });
+    console.log('Goal progress updated successfully');
+  } catch (error) {
+    console.error('Error updating goal progress:', error);
+    throw error;
+  }
+};
+
 export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
   try {
     await firestore().collection('users').doc(userId).set(trainerDetails, { merge: true });
