@@ -33,6 +33,8 @@ const SignUpForm = ({navigation}) => {
             setIsAdmin(true);
             setRole('admin');
           }
+        } else {
+          return;
         }
       } catch (error) {
         console.error('Error checking user role:', error);

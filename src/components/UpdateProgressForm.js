@@ -1,8 +1,14 @@
 // Created by Hal 180722370
 //Subcomponent to handle user input for new progress to be added to the relevant goal.
 import React, {useState} from 'react';
-import { View, Text, TextInput, TouchableOpacity} from 'react-native';
+import { Text, TextInput, TouchableOpacity, ScrollView} from 'react-native';
 import GoalStyles from '../styles/GoalStyles'; 
+import auth from '@react-native-firebase/auth';
+import { updateGoalProgress } from '../services/FirebaseDB';
+import CustomAlert from './CustomAlert';
+
+
+
 const UpdateProgressForm = ({
   setRenderForm,
   goal}) => {
@@ -33,24 +39,27 @@ const handleBlur = (field, value) => {
   validate(field, value);
 };
 
-const handleSubmit = () => {
+const handleSubmit = async () => {
     const newErrors = {
        ...validate('newProgress', newProgress),
     };
 
     if (Object.keys(newErrors).length === 0) {
-        setRenderForm(false);
-      const updatedGoal = {
-        title: goal.title,
-        startDate: goal.startDate,
-        endDate: goal.endDate,
-        targetExerciseType: goal.targetExerciseType,
-        targetExercise: goal.targetExercise,
-        targetMetric: goal.targetMetric,
-        targetValue: goal.targetValue,
-        progress: parseFloat(goal.progress) + parseFloat(newProgress)
-      };
-      console.log('Updating goal progress:', updatedGoal);
+        try {
+          const currentUser = auth().currentUser;
+          if (currentUser) {
+            await updateGoalProgress(currentUser.uid, goal.id, newProgress);
+            setRenderForm(false);
+            setAlertMessage('Progress updated successfully');
+            setAlertVisible(true);
+          } else {
+            throw new Error('No user is currently logged in');
+          }
+        } catch (error) {
+          console.error('Error updating goal progress:', error);
+          setAlertMessage('Failed to update progress');
+          setAlertVisible(true);
+        }
     } else {
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);
@@ -58,21 +67,26 @@ const handleSubmit = () => {
   };
 
     return (
-      <View style={GoalStyles.card}>
+      <ScrollView contentContainerStyle={GoalStyles.card}>
         <Text style={GoalStyles.label}>Add new progress:</Text>
         <TextInput
           style={GoalStyles.input}
           value={newProgress}
           onChangeText={setNewProgress}
           onBlur={() => handleBlur('newProgress', newProgress)}
-          placeholder="Enter target value"
+          placeholder="Enter new progress"
           keyboardType="numeric"
         />
         {errors.newProgress && <Text style={GoalStyles.error}>{errors.newProgress}</Text>}
         <TouchableOpacity style={GoalStyles.button} onPress={handleSubmit}>
-          <Text style={GoalStyles.buttonText}>Submit</Text>
+          <Text style={GoalStyles.buttonText}>Update Progress</Text>
         </TouchableOpacity>
-      </View>
+        <CustomAlert
+        visible={alertVisible}
+        message={alertMessage}
+        onClose={() => setAlertVisible(false)}
+      />
+      </ScrollView>
     );
   };
 

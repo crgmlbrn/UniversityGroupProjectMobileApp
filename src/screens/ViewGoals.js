@@ -3,6 +3,7 @@
 //goals from the database
 import {useState, useEffect, React} from 'react';
 import {Button, View, Text} from 'react-native';
+import React, {useState, useEffect} from 'react';
 import GoalStyles from '../styles/GoalStyles';
 import GoalList from '../components/GoalList';
 import {fetchGoals} from '../services/FirebaseDB';

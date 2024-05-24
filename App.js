@@ -13,7 +13,7 @@ import AddGoal from './src/screens/AddGoal';
 import AdminControls from './src/screens/admin/AdminControls';
 import Breakdown from './src/screens/BreakdownScreen';
 import ViewGoals from './src/screens/ViewGoals';
-import CreateAdminAccount from './src/screens/admin/CreateAdminAccount';
+//import CreateAdminAccount from './src/screens/admin/CreateAdminAccount';
 import LogWorkout from './src/screens/LogWorkout';
 import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
 import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
@@ -71,7 +71,7 @@ function App() {
   const admin = false;
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'MainTab'} screenOptions={{headerShown: false}}>
+      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'Login'} screenOptions={{headerShown: false}}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="SignUp" component={SignUpForm} />
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
@@ -93,7 +93,7 @@ function App() {
         {admin && (
           <>
             <Stack.Screen name='AdminControls' component={AdminControls}/>
-            <Stack.Screen name='CreateAdminAccount' component={CreateAdminAccount}/>
+            
             <Stack.Screen name='UserDetails' component={UserDetails}/>
             <Stack.Screen name='ViewUserList' component={ViewUserList}/>
             </>
