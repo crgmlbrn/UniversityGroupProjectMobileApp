@@ -145,7 +145,7 @@ const UserDetailsForm = ({navigation}) => {
           onClose={() => {
             setAlertVisible(false)
             if (alertMessage === 'User details saved successfully') {
-              navigation.navigate('ActivityBreakdown');
+              navigation.navigate('MainTab');
             }
           }}
           
