@@ -1,9 +1,8 @@
 import * as React from 'react';
 import {Image} from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-
+import {NavigationContainer} from '@react-navigation/native';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 
 import SignUpForm from './src/screens/SignUpForm';
 import UserDetailsForm from './src/screens/UserDetailsForm';
@@ -19,84 +18,92 @@ import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
 import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
 import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
-import TemplateScreen from './src/screens/ViewTemplateScreen'
-
-
+import TemplateScreen from './src/screens/ViewTemplateScreen';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
 function MainTab() {
   return (
-  <Tab.Navigator initialRouteName='Breakdown'
-    screenOptions={({ route, }) => ({
-      tabBarActiveTintColor: 'orange',
-      tabBarInactiveTintColor: 'gray',
-      tabBarIcon: ({ focused, color, size}) => {
-        let iconName;
+    <Tab.Navigator
+      initialRouteName="Breakdown"
+      screenOptions={({route}) => ({
+        activeTintColor: 'orange',
+        inactiveTintColor: 'gray',
+        tabBarActiveTintColor: 'orange',
+        tabBarInactiveTintColor: 'gray',
+        tabBarIcon: ({focused, color, size}) => {
+          let iconName;
 
-        if (route.name === 'LogWorkout') {
-          iconName = focused ? require('./src/assests/dumbbell-fitness.png') : require('./src/assests/dumbbell-fitness.png');
-        } else if (route.name === 'Breakdown') {
-          iconName = focused ? require('./src/assests/chart-simple.png') : require('./src/assests/chart-simple.png');
-        } else if (route.name === 'FindTemplates') {
-          iconName = focused ? require('./src/assests/search.png') : require('./src/assests/search.png');
-        } else if (route.name === 'ViewAccount') {
-          iconName = focused ? require('./src/assests/user-pen.png') : require('./src/assests/user-pen.png');
-        }
+          if (route.name === 'LogWorkout') {
+            iconName = focused
+              ? require('./src/assests/dumbbell-fitness.png')
+              : require('./src/assests/dumbbell-fitness.png');
+          } else if (route.name === 'Breakdown') {
+            iconName = focused
+              ? require('./src/assests/chart-simple.png')
+              : require('./src/assests/chart-simple.png');
+          } else if (route.name === 'FindTemplates') {
+            iconName = focused
+              ? require('./src/assests/search.png')
+              : require('./src/assests/search.png');
+          } else if (route.name === 'ViewAccount') {
+            iconName = focused
+              ? require('./src/assests/user-pen.png')
+              : require('./src/assests/user-pen.png');
+          }
 
-        return <Image source={iconName} style={{ width: 24, height: 24 }} />;
-
-      }
-    })}
-  
-  tabBarOptions={{
-    activeTintColor: 'orange',
-    inactiveTintColor: 'gray',
-  }}
-      
-  >
-     <Tab.Screen name="Breakdown" component={Breakdown} />
+          return <Image source={iconName} style={{width: 24, height: 24}} />;
+        },
+      })}
+      >
+      <Tab.Screen name="Breakdown" component={Breakdown} />
 
       <Tab.Screen name="LogWorkout" component={LogWorkout} />
 
-      <Tab.Screen name="FindTemplates" component={TemplateScreen}/>
-      
+      <Tab.Screen name="FindTemplates" component={TemplateScreen} />
+
       <Tab.Screen name="ViewAccount" component={ViewAccount} />
-  </Tab.Navigator>
-  )
+    </Tab.Navigator>
+  );
 }
 
 function App() {
   const admin = false;
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'Login'} screenOptions={{headerShown: false}}>
+      <Stack.Navigator
+        initialRouteName={admin ? 'AdminControls' : 'Login'}
+        screenOptions={{headerShown: false}}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="SignUp" component={SignUpForm} />
-        <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
-        
+        <Stack.Screen name="UserDetailsForm" component={UserDetailsForm} />
+
         {/*display if user isnt admin*/}
-        {!admin && ( 
+        {!admin && (
           <>
-          
             <Stack.Screen name="MainTab" component={MainTab} />
-            <Stack.Screen name='PastWorkoutScreen' component={PastWorkoutScreen} />
-            <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />
+            <Stack.Screen
+              name="PastWorkoutScreen"
+              component={PastWorkoutScreen}
+            />
+            <Stack.Screen
+              name="PastWorkoutDetails"
+              component={PastWorkoutDetail}
+            />
             <Stack.Screen name="ViewGoals" component={ViewGoals} />
-            <Stack.Screen name='AddGoal' component={AddGoal} />
-            
+            <Stack.Screen name="AddGoal" component={AddGoal} />
           </>
         )}
-        
+
         {/*displays for admin*/}
         {admin && (
           <>
-            <Stack.Screen name='AdminControls' component={AdminControls}/>
-            
-            <Stack.Screen name='UserDetails' component={UserDetails}/>
-            <Stack.Screen name='ViewUserList' component={ViewUserList}/>
-            </>
+            <Stack.Screen name="AdminControls" component={AdminControls} />
+
+            <Stack.Screen name="UserDetails" component={UserDetails} />
+            <Stack.Screen name="ViewUserList" component={ViewUserList} />
+          </>
         )}
       </Stack.Navigator>
     </NavigationContainer>
