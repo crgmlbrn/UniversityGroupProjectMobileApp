@@ -47,9 +47,12 @@ const styles = StyleSheet.create({
       alignItems: 'center',
       fontSize: 18,
     },
-    button: {
-      color: "#d97455",
-      paddingVertical: 5,
+    logoutButton: {
+      color: '#FF6347',
+      marginTop: 10,
+    },
+    changePassButton:{
+      color: 'FFA500'
     }
   });
 

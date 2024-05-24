@@ -23,3 +23,44 @@ export const fetchUserDetails = async (userId) => {
     throw error;
   }
 };
+
+export const updateNewsletterPreference = async (userId, preference) => {
+  try {
+    await firestore().collection('users').doc(userId).update({ newsletter: preference });
+    console.log('Newsletter preference updated successfully');
+  } catch (error) {
+    console.error('Error updating newsletter preference:', error);
+    throw error;
+  }
+};
+
+export const addGoal = async (userId, goal) => {
+  try {
+    await firestore().collection('users').doc(userId).collection('goals').add(goal);
+    console.log('Goal added successfully');
+  } catch (error) {
+    console.error('Error adding goal:', error);
+    throw error;
+  }
+};
+
+export const fetchGoals = async (userId) => {
+  try {
+    const goalsSnapshot = await firestore().collection('users').doc(userId).collection('goals').get();
+    const goals = goalsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    return goals;
+  } catch (error) {
+    console.error('Error fetching goals:', error);
+    throw error;
+  }
+};
+
+export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
+  try {
+    await firestore().collection('users').doc(userId).set(trainerDetails, { merge: true });
+    console.log('Personal trainer details saved successfully');
+  } catch (error) {
+    console.error('Error saving personal trainer details:', error);
+    throw error;
+  }
+};

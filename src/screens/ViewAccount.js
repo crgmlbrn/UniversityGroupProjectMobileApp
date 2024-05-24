@@ -1,42 +1,71 @@
 import React, {useState, useEffect} from 'react';
-import {View, Text, Button, Switch, ScrollView} from 'react-native';
+import {View, Text, Button, Switch, ScrollView, TouchableOpacity} from 'react-native';
 import styles from '../styles/ViewAccountStyles';
-import {fetchUserDetails} from '../services/FirebaseDB';
+import {
+  fetchUserDetails,
+  updateNewsletterPreference,
+} from '../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
+import { logoutUser } from '../services/FirebaseAuth';
 import CustomAlert from '../components/CustomAlert';
 import TrainerDetailsForm from '../components/PTDetailsForm';
 
-const ViewAccount = () => {
+const ViewAccount = ({navigation}) => {
   const [showPTForm, setPTForm] = useState('');
   const [showEmailForm, setEmailForm] = useState('');
   const [showPassForm, setPassForm] = useState('');
   const [userData, setUserData] = useState(null);
-  // const [newsLetterPref, setnewsLetterPref] = useState(true);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
+  
+
+  const getUserDetails = async () => {
+    try {
+      const currentUser = auth().currentUser;
+      if (currentUser) {
+        const userDetails = await fetchUserDetails(currentUser.uid);
+        setUserData(userDetails);
+
+      } else {
+        setAlertMessage('No user is logged in currently!');
+        setAlertVisible(true);
+        throw new Error('No user is logged in currently!');
+      }
+    } catch (error) {
+      console.log(2);
+      console.error('Error fetching user details:', error);
+    }
+  };
 
   useEffect(() => {
-    const getUserDetails = async () => {
-      try {
-        const currentUser = auth().currentUser;
-        if (currentUser) {
-          const userDetails = await fetchUserDetails(currentUser.uid);
-          setUserData(userDetails);
-        } else {
-          throw new Error('No user is currently logged in');
-        }
-      } catch (error) {
-        console.error('Error fetching user details:', error);
-        setAlertMessage(error.message);
-        setAlertVisible(true);
-      }
-    };
-
     getUserDetails();
   }, []);
 
-  const handlenewsLetterPrefChange = value => {
-    setnewsLetterPref(value);
+  const handleNewsLetterChange = async value => {
+    try {
+      const currentUser = auth().currentUser;
+      if (currentUser) {
+        await updateNewsletterPreference(currentUser.uid, value);
+        await getUserDetails();
+      } else {
+        console.log('No user is currently logged in');
+      }
+    } catch (error) {
+      console.log('Error updating newsletter preference:', error);
+    }
+  };
+
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      navigation.navigate('Login');
+      console.log(auth.currentUser)
+    } catch (error) {
+      console.error('Error logging out:', error);
+      setAlertMessage('Failed to log out');
+      setAlertVisible(true);
+    }
   };
 
   if (!userData) {
@@ -67,7 +96,7 @@ const ViewAccount = () => {
         <Text style={styles.label}>Tick to recieve Newsletter via email</Text>
         <Switch
           value={userData.newsletter}
-          onValueChange={handlenewsLetterPrefChange}
+          onValueChange={handleNewsLetterChange}
         />
       </View>
       <View style={styles.separator} />
@@ -78,18 +107,19 @@ const ViewAccount = () => {
         onPress={() => {}}
         
       />
-      <Button style={styles.button}
+      <Button
         title="Change Password"
         // update on press event handler after change password is generated
         onPress={() => {}}
-        
+        style={styles.changePassButton}
       />
+      <Button title="Logout" style={styles.logoutButton} onPress={handleLogout}/>
       
        
         
            <View style={[styles.container, ]}> 
             {showPTForm ? (
-                <TrainerDetailsForm style={{paddingRight: 5, paddingHorizontal: 5}}/>
+                <TrainerDetailsForm navigation={navigation}style={{paddingRight: 5, paddingHorizontal: 5}}/>
             ) : (
                 <Button
                     style={styles.button}

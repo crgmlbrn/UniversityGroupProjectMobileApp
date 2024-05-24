@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -7,8 +7,11 @@ import {
   ScrollView,
 } from 'react-native';
 import {signUpWithEmailAndPassword} from '../services/FirebaseAuth';
+import {fetchUserDetails} from '../services/FirebaseDB';
 import CustomAlert from '../components/CustomAlert';
 import styles from '../styles/SignUpFormStyles';
+import validate from '../services/SignUpValidate';
+import auth from '@react-native-firebase/auth';
 
 const SignUpForm = ({navigation}) => {
   const [email, setEmail] = useState('');
@@ -16,56 +19,40 @@ const SignUpForm = ({navigation}) => {
   const [errors, setErrors] = useState({});
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
+  const [role, setRole] = useState('user');
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  const validate = (field, value) => {
-    const newErrors = {...errors};
-
-    switch (field) {
-      case 'email':
-        if (!value.trim()) {
-          newErrors.email = 'Email is required';
-        } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
-          newErrors.email = 'Invalid email address';
-        } else {
-          delete newErrors.email;
+  useEffect(() => {
+    const checkUserRole = async () => {
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          const userDetails = await fetchUserDetails(currentUser.uid);
+          if (userDetails.role === 'admin') {
+            setIsAdmin(true);
+            setRole('admin');
+          }
         }
-        break;
-      case 'password':
-        if (!value.trim()) {
-          newErrors.password = 'Password is required';
-        } else if (value.length < 6) {
-          newErrors.password = 'Password must be at least 6 characters';
-        } else if (!/[A-Z]/.test(value)) {
-          newErrors.password =
-            'Password must contain at least one uppercase letter';
-        } else if (!/[a-z]/.test(value)) {
-          newErrors.password =
-            'Password must contain at least one lowercase letter';
-        } else if (!/[0-9]/.test(value)) {
-          newErrors.password = 'Password must contain at least one number';
-        } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(value)) {
-          newErrors.password =
-            'Password must contain at least one special character';
-        } else {
-          delete newErrors.password;
-        }
-        break;
-      default:
-        break;
-    }
+      } catch (error) {
+        console.error('Error checking user role:', error);
+        Alert.alert('Error', 'Failed to check user role');
+      } finally {
+        setLoading(false);
+      }
+    };
 
-    setErrors(newErrors);
-    return newErrors;
-  };
+    checkUserRole();
+  }, []);
 
   const handleBlur = (field, value) => {
-    validate(field, value);
+    validate(errors, setErrors, field, value);
   };
 
   const handleSubmit = async () => {
     const newErrors = {
-      ...validate('email', email),
-      ...validate('password', password),
+      ...validate(errors, setErrors, 'email', email),
+      ...validate(errors, setErrors, 'password', password),
     };
 
     if (Object.keys(newErrors).length === 0) {
@@ -73,16 +60,18 @@ const SignUpForm = ({navigation}) => {
         const userCredential = await signUpWithEmailAndPassword(
           email,
           password,
+          role,
         );
         if (userCredential) {
           console.log('User registered successfully:', userCredential);
           setAlertMessage('User registered successfully');
           setAlertVisible(true);
+        } else {
+          setAlertMessage('Error signing up.');
+          setAlertVisible(true);
         }
       } catch (error) {
         console.log('Error during sign up:', error);
-        setAlertMessage(error.message);
-        setAlertVisible(true);
       }
     } else {
       setErrors(newErrors);
@@ -90,11 +79,21 @@ const SignUpForm = ({navigation}) => {
     }
   };
 
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
+
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
-        <Text style={styles.title}>Sign Up</Text>
-        <View style={styles.separator} />
+        <Text style={styles.title}>
+          {isAdmin ? 'Register New Admin' : 'Sign Up'}
+        </Text>
+        <View style={styles.separator}/>
         <TextInput
           placeholder="Email"
           value={email}
@@ -113,7 +112,9 @@ const SignUpForm = ({navigation}) => {
         />
         {errors.password && <Text style={styles.error}>{errors.password}</Text>}
         <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-          <Text style={styles.buttonText}>Continue</Text>
+          <Text style={styles.buttonText}>
+            {isAdmin ? 'Add Admin Details' : 'Continue'}
+          </Text>
         </TouchableOpacity>
 
         <CustomAlert

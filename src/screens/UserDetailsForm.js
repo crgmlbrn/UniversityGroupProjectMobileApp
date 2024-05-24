@@ -79,6 +79,7 @@ const UserDetailsForm = ({navigation}) => {
           height,
           weight,
           newsletter,
+          appliedForPT: false,
         };
 
         const currentUser = auth().currentUser;
