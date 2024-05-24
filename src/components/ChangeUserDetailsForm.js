@@ -2,62 +2,89 @@
 // Purpose: To create a Component to be used in the Change Email Function of the app.
 import React, { useState } from 'react';
 import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
-// Ensure the styles are imported correctly
 import styles from "../styles/ChangeUserDetailsStyle";
 
-const ChangeEmailComponent = () => {
+const ChangeUserDetailsForm = () => {
   const [email, setEmail] = useState('');
   const [weight, setWeight] = useState('');
   const [height, setHeight] = useState('');
   const [password, setPassword] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
+  const [errors, setErrors] = useState({});
+  
 
-  const validateFields = () => {
-    try {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
-      let errorType = '';
-  
-      if (!email || !weight || !height || !password) {
-        errorType = 'missingFields';
-      } else if (!emailRegex.test(email)) {
-        errorType = 'invalidEmail';
-      } else if (!passwordRegex.test(password)) {
-        errorType = 'invalidPassword';
-      }
-  
-      switch (errorType) {
-        case 'missingFields':
-          setErrorMessage('All fields are required');
-          return false;
-        case 'invalidEmail':
-          setErrorMessage('Invalid email format');
-          return false;
-        case 'invalidPassword':
-          setErrorMessage('Password must be at least 6 characters long, include an uppercase letter, a lowercase letter, a number, and a special character');
-          return false;
-        default:
-          setErrorMessage('');
-          return true;
-      }
-    } catch (error) {
-      setErrorMessage('An unexpected error occurred during validation');
-      console.error('Validation error:', error);
-      return false;
+  const validate = (field, value) => {
+    const newErrors = { ...errors };
+
+    switch (field) {
+      case 'email':
+        if (!value.trim()) {
+          newErrors.email = 'Email is required';
+        } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
+          newErrors.email = 'Invalid email address';
+        } else {
+          delete newErrors.email;
+        }
+        break;
+      case 'weight':
+        if (!value.trim()) {
+          newErrors.weight = 'Weight is required ';
+        } else if (isNaN(value) || value <= 0){
+          newErrors.weight = 'Weight must be a number greater than 0';
+        } else {
+          delete newErrors.weight;
+        }
+        break;
+      case 'height':
+          if (!value.trim()) {
+            newErrors.height = 'Height is required ';
+          } else if (isNaN(value) || value <= 0){
+            newErrors.height = 'Height must be a number greater than 0';
+          } else {
+            delete newErrors.height;
+          }
+          break;
+      case 'password':
+        if (!value.trim()) {
+          newErrors.password = 'Current user password is required';
+          //additional else if case to compare input password to current user password
+        } else {
+          delete newErrors.password;
+        }
+      break;
+      default:
+        break;
     }
+    setErrors(newErrors);
+    return newErrors;
   };
 
-  const handleSubmit = () => {
-    try {
-      if (validateFields()) {
-        console.log('All fields are valid, proceed with the operation');
-        // Proceed with further operations such as API calls
+    const handleBlur = (field, value) => {
+      validate(field, value);
+    };
+  
+    const handleSubmit = () => {
+      const newErrors = {
+         ...validate('email', email),
+         ...validate('weight', weight),
+         ...validate('height', height),
+         ...validate('password', password)
+      };
+  
+      if (Object.keys(newErrors).length === 0) {
+        const userDetails = {
+          email,
+          weight,
+          height
+        };
+        console.log('Submitting user details:', userDetails);
+        //onSubmit(userDetails);
+      } else {
+        setErrors(newErrors);
+        console.log('Validation errors:', newErrors);
       }
-    } catch (error) {
-      setErrorMessage('An unexpected error occurred during submission');
-      console.error('Submission error:', error);
-    }
-  };
+    };
+
+
 
   return (
     <SafeAreaView style={styles.container}>
@@ -68,9 +95,10 @@ const ChangeEmailComponent = () => {
             placeholder="Email"
             value={email}
             onChangeText={setEmail}
+            onBlur={() => handleBlur('email', email)}
             keyboardType="email-address"
           />
-          <Text style={styles.displayText}>{email}</Text>
+          {errors.email && <Text style={styles.error}>{errors.email}</Text>}
         </View>
         <View style={styles.box}>
           <TextInput
@@ -78,9 +106,10 @@ const ChangeEmailComponent = () => {
             placeholder="Weight"
             value={weight}
             onChangeText={setWeight}
+            onBlur={() => handleBlur('weight', weight)}
             keyboardType="numeric"
           />
-          <Text style={styles.displayText}>{weight}</Text>
+          {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
         </View>
         <View style={styles.box}>
           <TextInput
@@ -88,9 +117,10 @@ const ChangeEmailComponent = () => {
             placeholder="Height"
             value={height}
             onChangeText={setHeight}
+            onBlur={() => handleBlur('height', height)}
             keyboardType="numeric"
           />
-          <Text style={styles.displayText}>{height}</Text>
+          {errors.height && <Text style={styles.error}>{errors.height}</Text>}
         </View>
         <View style={styles.box}>
           <TextInput
@@ -98,15 +128,15 @@ const ChangeEmailComponent = () => {
             placeholder="Password"
             value={password}
             onChangeText={setPassword}
+            onBlur={() => handleBlur('height', height)}
             secureTextEntry
           />
-          <Text style={styles.displayText}>{password}</Text>
+          {errors.password && <Text style={styles.error}>{errors.password}</Text>}
         </View>
-        {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
         <Button title="Submit" onPress={handleSubmit} />
       </View>
     </SafeAreaView>
   );
 };
 
-export default ChangeEmailComponent;
+export default ChangeUserDetailsForm;
