@@ -5,7 +5,7 @@ import styles from '../styles/PTListStyles';
 
 
 //test data until db connects
-const PersonalTrainerList = () => {
+const PersonalTrainerList = (navigation) => {
   const trainers = [
     {
       name: 'John Doe',
@@ -56,7 +56,7 @@ const PersonalTrainerList = () => {
       <Text style={styles.title}>Discover Trainers</Text>
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         {trainers.map((trainer, index) => (
-          <PersonalTrainer key={index} trainer={trainer} />
+          <PersonalTrainer key={index} trainer={trainer} navigation={navigation}/>
         ))}
         <Text style={styles.footerMessage}>These is the end of the personal trainers list</Text>
       </ScrollView>

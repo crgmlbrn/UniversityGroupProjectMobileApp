@@ -23,6 +23,7 @@ import TemplateScreen from './src/screens/ViewTemplateScreen';
 import ChangePassword from './src/screens/ChangePasswordScreen';
 import ChangeEmail from './src/screens/ChangeEmailScreen';
 import PTFormScreen from './src/screens/PTFormScreen';
+import PTDetails from './src/screens/PTDetails';
 
 
 
@@ -74,7 +75,7 @@ function App() {
   const admin = false;
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'Login'} screenOptions={{headerShown: false}}>
+      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'MainTab'} screenOptions={{headerShown: false}}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="SignUp" component={SignUpForm} />
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
@@ -91,6 +92,7 @@ function App() {
             <Stack.Screen name='ChangePassword' component={ChangePassword}/>
             <Stack.Screen name='ChangeEmail' component={ChangeEmail}/>
             <Stack.Screen name='PTDetailsForm' component={PTFormScreen}/>
+            <Stack.Screen name='PTDetails' component={PTDetails} />
             
           </>
         )}
