@@ -108,12 +108,14 @@ const GoalForm = ({navigate}) => {
           targetExercise,
           targetMetric,
           targetValue,
+          progress: 0,
         };
 
         const currentUser = auth().currentUser;
         if (currentUser) {
           await addGoal(currentUser.uid, newGoal);
           Alert.alert('Success', 'Goal added successfully');
+          console.log(newGoal);
         } else {
           throw new Error('No user is currently logged in');
         }
