@@ -104,16 +104,16 @@ const ViewAccount = ({navigation}) => {
         title="Change Email"
         style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {}}
+        onPress={() => {navigation.navigate("ChangeEmail")}}
         
       />
-      <Button
+      <Button 
         title="Change Password"
+        style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {}}
-        style={styles.changePassButton}
+        onPress={() => {navigation.navigate("ChangePassword")}}
+        
       />
-      <Button title="Logout" style={styles.logoutButton} onPress={handleLogout}/>
       
        
         

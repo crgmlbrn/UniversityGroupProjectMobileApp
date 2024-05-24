@@ -19,7 +19,9 @@ import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
 import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
 import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
-import TemplateScreen from './src/screens/ViewTemplateScreen'
+import TemplateScreen from './src/screens/ViewTemplateScreen';
+import ChangePassword from './src/screens/ChangePasswordScreen';
+import ChangeEmail from './src/screens/ChangeEmailScreen';
 
 
 
@@ -85,6 +87,8 @@ function App() {
             <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />
             <Stack.Screen name="ViewGoals" component={ViewGoals} />
             <Stack.Screen name='AddGoal' component={AddGoal} />
+            <Stack.Screen name='ChangePassword' component={ChangePassword}/>
+            <Stack.Screen name='ChangeEmail' component={ChangeEmail}/>
             
           </>
         )}
