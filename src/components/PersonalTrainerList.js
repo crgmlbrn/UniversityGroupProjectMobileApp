@@ -1,55 +1,38 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import { Text, ScrollView, View, StyleSheet } from 'react-native';
 import PersonalTrainer from './PersonalTrainerCard';
 import styles from '../styles/PTListStyles';
+import { fetchPersonalTrainers } from '../services/FirebaseDB';
 
 
-//test data until db connects
 const PersonalTrainerList = () => {
-  const trainers = [
-    {
-      name: 'John Doe',
-      email: 'john.doe@example.com',
-      speciality: 'Strength Training',
-      workouts: 5,
-      city: 'Newcastle'
-    },
-    {
-      name: 'Jane Smith',
-      email: 'jane.smith@example.com',
-      speciality: 'Cardio',
-      workouts: 7,
-      city: 'Newcastle'
-    },
-    {
-      name: 'Alex Johnson',
-      email: 'alex.johnson@example.com',
-      speciality: 'Yoga',
-      workouts: 3,
-      city: 'Newcastle'
-    },
-    {
-    name: 'John Doe',
-    email: 'john.doe@example.com',
-    speciality: 'Strength Training',
-    workouts: 5,
-    city: 'Newcastle'
-    },
-    {
-    name: 'Jane Smith',
-    email: 'jane.smith@example.com',
-    speciality: 'Cardio',
-    workouts: 7,
-    city: 'Newcastle'
-    },
-    {
-    name: 'Alex Johnson',
-    email: 'alex.johnson@example.com',
-    speciality: 'Yoga',
-    workouts: 3,
-    city: 'Newcastle'
-    }
-  ];
+  const [trainers, setTrainers] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const trainerList = await fetchPersonalTrainers();
+        setTrainers(trainerList);
+      } catch (error) {
+        console.error('Error fetching personal trainers:', error);
+        Alert.alert('Error', 'Failed to fetch personal trainers');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
