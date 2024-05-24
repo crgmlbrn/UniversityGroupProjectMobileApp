@@ -17,27 +17,32 @@ const ViewAccount = ({navigation}) => {
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
+  const [role, setRole] = useState('');
+  const [appliedForPT, setAppliedForPT] = useState(null);
   
 
-  const getUserDetails = async () => {
-    try {
-      const currentUser = auth().currentUser;
-      if (currentUser) {
-        const userDetails = await fetchUserDetails(currentUser.uid);
-        setUserData(userDetails);
 
-      } else {
-        setAlertMessage('No user is logged in currently!');
-        setAlertVisible(true);
-        throw new Error('No user is logged in currently!');
-      }
-    } catch (error) {
-      console.log(2);
-      console.error('Error fetching user details:', error);
-    }
-  };
 
   useEffect(() => {
+    const getUserDetails = async () => {
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          const userDetails = await fetchUserDetails(currentUser.uid);
+          setUserData(userDetails);
+          setAppliedForPT(userData.appliedForPT);
+          setRole(userData.role);
+        } else {
+          setAlertMessage('No user is logged in currently!');
+          setAlertVisible(true);
+          throw new Error('No user is logged in currently!');
+        }
+      } catch (error) {
+        console.log(2);
+        console.error('Error fetching user details:', error);
+      }
+    };
+
     getUserDetails();
   }, []);
 
@@ -66,6 +71,22 @@ const ViewAccount = ({navigation}) => {
       setAlertMessage('Failed to log out');
       setAlertVisible(true);
     }
+  };
+
+
+  const renderPTApplicationStatus = () => {
+    if (userData.role === 'PT') {
+      return null;
+    }
+
+    if (userData.ptApplicationStatus === 'under_review') {
+      return <Text>Your application to become a personal trainer is under review.</Text>;
+    }
+
+    return (
+      <Button style={styles.button} title="Apply to become Personal Trainer" onPress={() => {navigation.navigate("PTDetailsForm")}}/>
+        
+    );
   };
 
   if (!userData) {
@@ -112,21 +133,9 @@ const ViewAccount = ({navigation}) => {
         style={styles.button}
         // update on press event handler after change password is generated
         onPress={() => {navigation.navigate("ChangePassword")}}
-        
       />
-      
-       
-        
-      <Button 
-        title="Apply for PT"
-        style={styles.button}
-        // update on press event handler after change password is generated
-        onPress={() => {navigation.navigate("PTDetailsForm")}}
-        
-      />
-        
-        
-      
+      {renderPTApplicationStatus()}
+      <Button title="Logout" style={styles.button} onPress={handleLogout}/>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
