@@ -1,8 +1,9 @@
 // Made by Didrik
-// Purpose: To create a Component to be used in the Change Email Function of the app. 
+// Purpose: To create a Component to be used in the Change Email Function of the app.
 import React, { useState } from 'react';
-import { SafeAreaView, TextInput, View, Text, Button } from 'react-native';
-import styles from "../styles/ChangeEmailStyles";
+import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
+// Ensure the styles are imported correctly
+import styles from "../styles/ChangeUserDetailsStyle";
 
 const ChangeEmailComponent = () => {
   const [email, setEmail] = useState('');
@@ -12,28 +13,49 @@ const ChangeEmailComponent = () => {
   const [errorMessage, setErrorMessage] = useState('');
 
   const validateFields = () => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
-
-    if (!email || !weight || !height || !password) {
-      setErrorMessage('All fields are required');
+    try {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/;
+      let errorType = '';
+  
+      if (!email || !weight || !height || !password) {
+        errorType = 'missingFields';
+      } else if (!emailRegex.test(email)) {
+        errorType = 'invalidEmail';
+      } else if (!passwordRegex.test(password)) {
+        errorType = 'invalidPassword';
+      }
+  
+      switch (errorType) {
+        case 'missingFields':
+          setErrorMessage('All fields are required');
+          return false;
+        case 'invalidEmail':
+          setErrorMessage('Invalid email format');
+          return false;
+        case 'invalidPassword':
+          setErrorMessage('Password must be at least 6 characters long, include an uppercase letter, a lowercase letter, a number, and a special character');
+          return false;
+        default:
+          setErrorMessage('');
+          return true;
+      }
+    } catch (error) {
+      setErrorMessage('An unexpected error occurred during validation');
+      console.error('Validation error:', error);
       return false;
     }
-    if (!emailRegex.test(email)) {
-      setErrorMessage('Invalid email format');
-      return false;
-    }
-    if (!passwordRegex.test(password)) {
-      setErrorMessage('Password must be at least 6 characters long, include an uppercase letter, a lowercase letter, a number, and a special character');
-      return false;
-    }
-    setErrorMessage('');
-    return true;
   };
 
   const handleSubmit = () => {
-    if (validateFields()) {
-      console.log('All fields are valid, proceed with the operation');
+    try {
+      if (validateFields()) {
+        console.log('All fields are valid, proceed with the operation');
+        // Proceed with further operations such as API calls
+      }
+    } catch (error) {
+      setErrorMessage('An unexpected error occurred during submission');
+      console.error('Submission error:', error);
     }
   };
 
