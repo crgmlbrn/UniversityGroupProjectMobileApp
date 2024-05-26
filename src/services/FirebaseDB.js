@@ -35,18 +35,7 @@ export const updateNewsletterPreference = async (userId, preference) => {
   }
 };
 
-export const reauthenticateUser = async (currentPassword) => {
-  const user = auth().currentUser;
-  const credential = auth.EmailAuthProvider.credential(user.email, currentPassword);
 
-  try {
-    await user.reauthenticateWithCredential(credential);
-    return true;
-  } catch (error) {
-    console.error('Error re-authenticating user:', error);
-    return false;
-  }
-};
 
 
 export const updateUserDetails = async (userId, userDetails) => {
