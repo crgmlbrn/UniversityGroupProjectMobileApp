@@ -5,6 +5,7 @@ import { styles } from '../styles/TrackingStyles.js';
 const CardioExercise = ({handleDigitOnly, exercise, num, updateExercise}) => {
 
     const handleChange = (field, value) => {
+        //Creates a new exercise with the relevant field updated with the new value, this is then passed to the above updateExercise function to replace the old exercise object in exerciseList
         const updatedExercise = { ...exercise, [field]: value };
         updateExercise(updatedExercise);
     };

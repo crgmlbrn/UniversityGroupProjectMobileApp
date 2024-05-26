@@ -6,6 +6,7 @@ import { styles } from '../styles/TrackingStyles.js';
 
 const ResistanceExercise = ({handleDigitOnly, exercise, num, updateExercise}) => {
     const handleChange = (field, value) => {
+        //As in CardioExercise, used to change a field of an exercise (in this case only title)
         const updatedExercise = { ...exercise, [field]: value };
         updateExercise(updatedExercise);
     };
@@ -20,6 +21,8 @@ const ResistanceExercise = ({handleDigitOnly, exercise, num, updateExercise}) =>
     };
 
     const handleSetChange = (index, field, value) => {
+        //Creates a temporary variable of sets of the relevant exercise, retrieves relevant set, and updates the value stored in the given field
+        //Then passes new set value to the exercise, then up to updateExercise to update the relevant exercise in Exercise list
         const updatedSets = [...exercise.sets];
         updatedSets[index] = { ...updatedSets[index], [field]: value };
         const updatedExercise = { ...exercise, sets: updatedSets };
@@ -27,6 +30,7 @@ const ResistanceExercise = ({handleDigitOnly, exercise, num, updateExercise}) =>
     };
 
     const handleAddSet = () => {
+        //Creates a new set object, then appends it to the end of the current sets in a new temporary copy variable, updates using updateExercise
         if (exercise.sets.length < 3) {
             const newSet = { reps: '', weight: '' };
             const updatedExercise = { ...exercise, sets: [...exercise.sets, newSet] };
@@ -35,6 +39,7 @@ const ResistanceExercise = ({handleDigitOnly, exercise, num, updateExercise}) =>
     };
 
     const handleRemoveSet = () => {
+         //Removes the last element of sets in a temporary copy variable, updates using updateExercise
         if (exercise.sets.length > 0) {
             const updatedSets = exercise.sets.slice(0, -1);
             const updatedExercise = { ...exercise, sets: updatedSets };

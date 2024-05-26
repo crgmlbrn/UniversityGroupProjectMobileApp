@@ -24,6 +24,7 @@ const ExerciseList = ({exerciseList, setExerciseList}) => {
   };
 
   const updateExercise = (index, updatedExercise) => {
+    //Receives updated exercise from child component, and updates the value stored within the exerciseList attribute of workout
     const newExerciseList = [...exerciseList];
     newExerciseList[index] = updatedExercise;
     setExerciseList(newExerciseList);
