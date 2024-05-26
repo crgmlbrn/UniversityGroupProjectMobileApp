@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, ScrollView, Text} from 'react-native';
 import UserCard from '../../components/admin/UserCard';
 import SearchBar from '../../components/admin/SearchBar';
@@ -32,40 +32,51 @@ import CustomAlert from '../../components/CustomAlert';
 const ViewUserList = ({navigation}) => {
   const [filteredUsers, setFilteredUsers] = useState(users);
   const [users, setUsers] = useState([]);
+  const [tempList, setTempList] = useState([]);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
 
+  useEffect(()=>{
+    const handleFetchUsers = async () => {
+      try {
+        const userList = await fetchUsers();
+        
+        setUsers(userList);
+        setTempList(userList);
+
+        console.log(users);
+      } catch (error) {
+        console.error('Error fetching users:', error);
+        setAlertMessage('Failed to fetch users');
+        setAlertVisible(true);
+      }
+    };
+
+    handleFetchUsers();
+  }, [])
+  
+
   const handleSearch = query => {
-    const filtered = users.filter(
-      user =>
-        user.email.includes(query) ||
-        user.name.includes(query) ||
-        user.creationTime.includes(query),
+    const searchQuery = query.toLowerCase();
+    const filtered = users.filter(user =>
+      user['name'].toLowerCase().includes(searchQuery)
     );
-    setFilteredUsers(filtered);
+    setTempList(filtered);
   };
 
   const handleFilter = () => {
-    const filtered = users.filter(user => user.isPTApplication);
-    setFilteredUsers(filtered);
+    console.log("PT BUTTON HANDLER ACTIVATED")
+    const filtered = users.filter(user => user['appliedForPT'] === true);
+    setTempList(filtered);
+    console.log(tempList);
   };
 
-  const handleFetchUsers = async () => {
-    try {
-      const userList = await fetchUsers();
-      setUsers(userList);
-      
-    } catch (error) {
-      console.error('Error fetching users:', error);
-      setAlertMessage('Failed to fetch users');
-      setAlertVisible(true);
-    }
-  };
+
 
   return (
     <View style={ViewUserListStyles.container}>
-      <SearchBar onSearch={handleFetchUsers} onFilter={handleFilter} />
+      <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
       <ScrollView>
         {/* {filteredUsers.map((user, index) => (
           <UserCard
@@ -79,9 +90,14 @@ const ViewUserList = ({navigation}) => {
             }
           />
         ))} */}
-        {users.length > 0 ? (
-        users.map((user, index) => (
-          <UserCard key={index} user={user}/>
+        {tempList.length > 0 ? (
+        tempList.map((user, index) => (
+          <UserCard key={index} user={user} onPress={() =>
+            navigation.navigate('UserDetails', {
+              detail: user,
+              isPTApplication: user.isPTApplication,
+            })
+          }/>
         ))
       ) : (
         <Text>No users found</Text>
