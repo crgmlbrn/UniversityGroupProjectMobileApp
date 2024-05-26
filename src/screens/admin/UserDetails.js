@@ -31,7 +31,7 @@ const UserDetails = ({ route, navigation }) => {
         if(viewPTApplication){
             return(
             <>
-                <Button title="View PT Application"/>
+                <Button title="View PT Application" onPress={() => {navigation.navigate('ViewPTApplication', {user: user})}}/>
             </>
             )
         }
