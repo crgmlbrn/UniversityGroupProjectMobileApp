@@ -122,4 +122,33 @@ export const fetchPersonalTrainers = async () => {
   }
 };
 
+export const approvePTApplication = async (userId) => {
+  try {
+    await firestore().collection('users').doc(userId).update({
+      role: 'PT',
+      appliedForPT: false
+    });
+    console.log('PT application approved successfully');
+  } catch (error) {
+    console.error('Error approving PT application:', error);
+    throw error;
+  }
+};
+
+export const rejectPTApplication = async (userId) => {
+  try {
+    await firestore().collection('users').doc(userId).update({
+      appliedForPT: false,
+      description: firestore.FieldValue.delete(),
+      speciality: firestore.FieldValue.delete(),
+      location: firestore.FieldValue.delete()
+    });
+    console.log('PT application rejected and fields deleted successfully');
+  } catch (error) {
+    console.error('Error rejecting PT application:', error);
+    throw error;
+  }
+};
+
+
 
