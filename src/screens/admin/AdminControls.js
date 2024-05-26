@@ -7,6 +7,7 @@ const AdminControls = ({ navigation }) => {
       <Button title="View User List" onPress={() => navigation.navigate('ViewUserList')} />
       <Button title="Add New Admin" onPress={() => navigation.navigate('CreateAdminAccount')} />
       <Button title="Change Password" onPress={() => navigation.navigate('ChangePassword')} />
+      <Button title="Send Emails" onPress={() => navigation.navigate('EmailForm')} />
     </View>
   );
 };
