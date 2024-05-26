@@ -1,21 +1,20 @@
 // Code made by Maulish
 // Purpose: To create an authentication system with Firebase
 import auth from '@react-native-firebase/auth';
+import firestore from '@react-native-firebase/firestore';
 
-export const signUpWithEmailAndPassword = async (email, password) => {
+export const signUpWithEmailAndPassword = async (email, password, role) => {
   try {
     const userCredential = await auth().createUserWithEmailAndPassword(email, password);
-    console.log(`User account created & signed in: ${userCredential.user.email}`);
+    const userId = userCredential.user.uid;
+
+    await firestore().collection('users').doc(userId).set({ role: role }, { merge: true });
+
+    console.log('New user registered successfully');
     return userCredential;
-    
   } catch (error) {
-    if (error.code === 'auth/email-already-in-use') {
-      console.log('That email address is already in use!');
-    }
-    if (error.code === 'auth/invalid-email') {
-      console.log('That email address is invalid!');
-    }
-    console.error(error);
+    console.error('Error registering new user:', error);
+    throw error;
   }
 };
 
@@ -34,3 +33,15 @@ export const signInWithEmailAndPassword = async (email, password) => {
     console.error(error);
   }
 };
+
+export const logoutUser = async () => {
+  try {
+    await auth().signOut();
+    console.log('User logged out successfully');
+  } catch (error) {
+    console.error('Error logging out:', error);
+    throw error;
+  }
+};
+
+

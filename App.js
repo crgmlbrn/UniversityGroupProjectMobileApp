@@ -1,25 +1,38 @@
 import * as React from 'react';
-import {Image} from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Image } from 'react-native';
 
+// Import essential screens
+import Breakdown from './src/screens/BreakdownScreen';
+import LogWorkout from './src/screens/LogWorkout';
+import TemplateScreen from './src/screens/ViewTemplateScreen';
+import ViewAccount from './src/screens/ViewAccount';
+import TemplateDetails from './src/screens/TemplateDetails'; // <-- Import new screen
 
+// Import auth screens
+import LoginScreen from './src/screens/LoginScreen';
 import SignUpForm from './src/screens/SignUpForm';
 import UserDetailsForm from './src/screens/UserDetailsForm';
-import LoginScreen from './src/screens/LoginScreen';
-import ViewAccount from './src/screens/ViewAccount';
-import AddGoal from './src/screens/AddGoal';
-import AdminControls from './src/screens/admin/AdminControls';
-import Breakdown from './src/screens/BreakdownScreen';
-import ViewGoals from './src/screens/ViewGoals';
-import CreateAdminAccount from './src/screens/admin/CreateAdminAccount';
-import LogWorkout from './src/screens/LogWorkout';
-import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
+
+// Import user-related screens
 import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
+import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
+import ViewGoals from './src/screens/ViewGoals';
+import AddGoal from './src/screens/AddGoal';
+import ChangePassword from './src/screens/ChangePasswordScreen';
+import ChangeUserDetails from './src/screens/ChangeUserDetails';
+import ViewGoalDetails from './src/screens/ViewGoalDetails';
+
+// Import PT-related screens
+import PTFormScreen from './src/screens/PTFormScreen';
+import PTDetails from './src/screens/PTDetails';
+
+// Import admin screens
+import AdminControls from './src/screens/admin/AdminControls';
 import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
-import TemplateScreen from './src/screens/ViewTemplateScreen'
 
 
 
@@ -28,75 +41,61 @@ const Tab = createBottomTabNavigator();
 
 function MainTab() {
   return (
-  <Tab.Navigator initialRouteName='Breakdown'
-    screenOptions={({ route, }) => ({
-      tabBarActiveTintColor: 'orange',
-      tabBarInactiveTintColor: 'gray',
-      tabBarIcon: ({ focused, color, size}) => {
-        let iconName;
+    <Tab.Navigator initialRouteName='Breakdown'
+      screenOptions={({ route }) => ({
+        tabBarActiveTintColor: 'orange',
+        tabBarInactiveTintColor: 'gray',
+        tabBarIcon: ({ focused }) => {
+          let iconName;
 
-        if (route.name === 'LogWorkout') {
-          iconName = focused ? require('./src/assests/dumbbell-fitness.png') : require('./src/assests/dumbbell-fitness.png');
-        } else if (route.name === 'Breakdown') {
-          iconName = focused ? require('./src/assests/chart-simple.png') : require('./src/assests/chart-simple.png');
-        } else if (route.name === 'FindTemplates') {
-          iconName = focused ? require('./src/assests/search.png') : require('./src/assests/search.png');
-        } else if (route.name === 'ViewAccount') {
-          iconName = focused ? require('./src/assests/user-pen.png') : require('./src/assests/user-pen.png');
+          if (route.name === 'LogWorkout') {
+            iconName = require('./src/assests/dumbbell-fitness.png');
+          } else if (route.name === 'Breakdown') {
+            iconName = require('./src/assests/chart-simple.png');
+          } else if (route.name === 'FindTemplates') {
+            iconName = require('./src/assests/search.png');
+          } else if (route.name === 'ViewAccount') {
+            iconName = require('./src/assests/user-pen.png');
+          }
+
+          return <Image source={iconName} style={{ width: 24, height: 24 }} />;
         }
-
-        return <Image source={iconName} style={{ width: 24, height: 24 }} />;
-
-      }
-    })}
-  
-  tabBarOptions={{
-    activeTintColor: 'orange',
-    inactiveTintColor: 'gray',
-  }}
-      
-  >
-     <Tab.Screen name="Breakdown" component={Breakdown} />
-
+      })}
+    >
+      <Tab.Screen name="Breakdown" component={Breakdown} />
       <Tab.Screen name="LogWorkout" component={LogWorkout} />
-
-      <Tab.Screen name="FindTemplates" component={TemplateScreen}/>
-      
+      <Tab.Screen name="FindTemplates" component={TemplateScreen} />
       <Tab.Screen name="ViewAccount" component={ViewAccount} />
-  </Tab.Navigator>
-  )
+    </Tab.Navigator>
+  );
 }
 
 function App() {
   const admin = false;
+  console.log('Rendering App, admin:', admin);
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'MainTab'} screenOptions={{headerShown: false}}>
+      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'MainTab'} screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="SignUp" component={SignUpForm} />
-        <Stack.Screen name="UserDetailsForm" component={UserDetailsForm}/>
-        
-        {/*display if user isnt admin*/}
-        {!admin && ( 
-          <>
-          
-            <Stack.Screen name="MainTab" component={MainTab} />
-            <Stack.Screen name='PastWorkoutScreen' component={PastWorkoutScreen} />
-            <Stack.Screen name='PastWorkoutDetails' component={PastWorkoutDetail} />
-            <Stack.Screen name="ViewGoals" component={ViewGoals} />
-            <Stack.Screen name='AddGoal' component={AddGoal} />
-            
-          </>
-        )}
-        
-        {/*displays for admin*/}
+        <Stack.Screen name="UserDetailsForm" component={UserDetailsForm} />
+        <Stack.Screen name="MainTab" component={MainTab} />
+        <Stack.Screen name="TemplateDetails" component={TemplateDetails} />
+        <Stack.Screen name="PastWorkoutScreen" component={PastWorkoutScreen} />
+        <Stack.Screen name="PastWorkoutDetail" component={PastWorkoutDetail} />
+        <Stack.Screen name="ViewGoals" component={ViewGoals} />
+        <Stack.Screen name="ViewGoalDetails" component={ViewGoalDetails} />
+        <Stack.Screen name="AddGoal" component={AddGoal} />
+        <Stack.Screen name="ChangePassword" component={ChangePassword} />
+        <Stack.Screen name="ChangeUserDetails" component={ChangeUserDetails} />
+        <Stack.Screen name="PTDetailsForm" component={PTFormScreen} />
+        <Stack.Screen name="PTDetails" component={PTDetails} />
         {admin && (
           <>
-            <Stack.Screen name='AdminControls' component={AdminControls}/>
-            <Stack.Screen name='CreateAdminAccount' component={CreateAdminAccount}/>
-            <Stack.Screen name='UserDetails' component={UserDetails}/>
-            <Stack.Screen name='ViewUserList' component={ViewUserList}/>
-            </>
+            <Stack.Screen name="AdminControls" component={AdminControls} />
+            <Stack.Screen name="UserDetails" component={UserDetails} />
+            <Stack.Screen name="ViewUserList" component={ViewUserList} />
+          </>
         )}
       </Stack.Navigator>
     </NavigationContainer>

@@ -6,37 +6,41 @@ import {
   updateNewsletterPreference,
 } from '../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
+import { logoutUser } from '../services/FirebaseAuth';
 import CustomAlert from '../components/CustomAlert';
 import TrainerDetailsForm from '../components/PTDetailsForm';
 
-const ViewAccount = () => {
+const ViewAccount = ({navigation}) => {
   const [showPTForm, setPTForm] = useState('');
   const [showEmailForm, setEmailForm] = useState('');
   const [showPassForm, setPassForm] = useState('');
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
-  const [newsletterValue, setNewsletterValue] = useState(undefined);
 
-  const getUserDetails = async () => {
-    try {
-      const currentUser = auth().currentUser;
-      if (currentUser) {
-        const userDetails = await fetchUserDetails(currentUser.uid);
-        setUserData(userDetails);
-        setNewsletterValue(userData.newsletter);
-      } else {
-        setAlertMessage('No user is logged in currently!');
-        setAlertVisible(true);
-        throw new Error('No user is logged in currently!');
-      }
-    } catch (error) {
-      console.log(2);
-      console.error('Error fetching user details:', error);
-    }
-  };
+  
+
+
 
   useEffect(() => {
+    const getUserDetails = async () => {
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          const userDetails = await fetchUserDetails(currentUser.uid);
+          setUserData(userDetails);
+
+        } else {
+          setAlertMessage('No user is logged in currently!');
+          setAlertVisible(true);
+          throw new Error('No user is logged in currently!');
+        }
+      } catch (error) {
+        console.log(2);
+        console.error('Error fetching user details:', error);
+      }
+    };
+
     getUserDetails();
   }, []);
 
@@ -52,6 +56,35 @@ const ViewAccount = () => {
     } catch (error) {
       console.log('Error updating newsletter preference:', error);
     }
+  };
+
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      navigation.navigate('Login');
+      console.log(auth.currentUser)
+    } catch (error) {
+      console.error('Error logging out:', error);
+      setAlertMessage('Failed to log out');
+      setAlertVisible(true);
+    }
+  };
+
+
+  const renderPTApplicationStatus = () => {
+    if (userData.role === 'PT') {
+      return null;
+    }
+
+    if (userData.ptApplicationStatus === 'under_review') {
+      return <Text>Your application to become a personal trainer is under review.</Text>;
+    }
+
+    return (
+      <Button style={styles.button} title="Apply to become Personal Trainer" onPress={() => {navigation.navigate("PTDetailsForm")}}/>
+        
+    );
   };
 
   if (!userData) {
@@ -90,32 +123,17 @@ const ViewAccount = () => {
         title="Change Email"
         style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {}}
+        onPress={() => {navigation.navigate("ChangeEmail")}}
         
       />
-      <Button style={styles.button}
+      <Button 
         title="Change Password"
+        style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {}}
-        
+        onPress={() => {navigation.navigate("ChangeUserDetails")}}
       />
-      
-       
-        
-           <View style={[styles.container, ]}> 
-            {showPTForm ? (
-                <TrainerDetailsForm style={{paddingRight: 5, paddingHorizontal: 5}}/>
-            ) : (
-                <Button
-                    style={styles.button}
-                    title="Apply for PT"
-                    onPress={() => setPTForm(true)}
-                />
-            )}
-          </View> 
-        
-        
-      
+      {renderPTApplicationStatus()}
+      <Button title="Logout" style={styles.button} onPress={handleLogout}/>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}

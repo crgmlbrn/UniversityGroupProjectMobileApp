@@ -35,3 +35,67 @@ export const updateNewsletterPreference = async (userId, preference) => {
     throw error;
   }
 };
+
+export const addGoal = async (userId, goal) => {
+  try {
+    await firestore().collection('users').doc(userId).collection('goals').add(goal);
+    console.log('Goal added successfully');
+  } catch (error) {
+    console.error('Error adding goal:', error);
+    throw error;
+  }
+};
+
+export const fetchGoals = async (userId) => {
+  try {
+    const goalsSnapshot = await firestore().collection('users').doc(userId).collection('goals').get();
+    const goals = goalsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    return goals;
+  } catch (error) {
+    console.error('Error fetching goals:', error);
+    throw error;
+  }
+};
+
+export const updateGoalProgress = async (userId, goalId, newProgress) => {
+  try {
+    await firestore().collection('users').doc(userId).collection('goals').doc(goalId).update({
+      progress: newProgress
+    });
+    console.log('Goal progress updated successfully');
+  } catch (error) {
+    console.error('Error updating goal progress:', error);
+    throw error;
+  }
+};
+
+export const deleteGoal = async (userId, goalId) => {
+  try {
+    await firestore().collection('users').doc(userId).collection('goals').doc(goalId).delete();
+    console.log('Goal deleted successfully');
+  } catch (error) {
+    console.error('Error deleting goal:', error);
+    throw error;
+  }
+};
+
+export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
+  try {
+    await firestore().collection('users').doc(userId).set(trainerDetails, { merge: true });
+    console.log('Personal trainer details saved successfully');
+  } catch (error) {
+    console.error('Error saving personal trainer details:', error);
+    throw error;
+  }
+};
+
+export const fetchPersonalTrainers = async () => {
+  try {
+    const trainersSnapshot = await firestore().collection('users').where('role', '==', 'PT').get();
+    const trainers = trainersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    return trainers;
+  } catch (error) {
+    console.error('Error fetching personal trainers:', error);
+    throw error;
+  }
+};

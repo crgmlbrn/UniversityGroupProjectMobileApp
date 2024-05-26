@@ -3,10 +3,10 @@
 import { View } from "react-native";
 import GoalForm from "../components/GoalForm";
 
-const AddGoal = () =>{
+const AddGoal = ({navigation}) =>{
     return(
         <View>
-            <GoalForm/>
+            <GoalForm navigation={navigation}/>
         </View>
     );
 }
