@@ -92,10 +92,10 @@ const ViewUserList = ({navigation}) => {
         ))} */}
         {tempList.length > 0 ? (
         tempList.map((user, index) => (
-          <UserCard key={index} user={user} onPress={() =>
+          <UserCard key={index} user={user} navigation={navigation} onPress={() =>
             navigation.navigate('UserDetails', {
               detail: user,
-              isPTApplication: user.isPTApplication,
+              appliedForPT: user['appliedForPT'],
             })
           }/>
         ))
