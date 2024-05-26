@@ -1,8 +1,10 @@
 // Made by Didrik
 // Purpose: To create a Component to be used in the Change User Details Function of the app.
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
 import styles from "../styles/ChangeUserDetailsStyle";
+import { fetchUserDetails } from '../services/FirebaseDB';
+import CustomAlert from './CustomAlert';
 
 const ChangeUserDetailsForm = () => {
   const [email, setEmail] = useState('');
@@ -10,6 +12,34 @@ const ChangeUserDetailsForm = () => {
   const [height, setHeight] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const [userData, setUserData] = useState();
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+
+  useEffect(() => {
+    const getUserDetails = async () => {
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          const userDetails = await fetchUserDetails(currentUser.uid);
+          setUserData(userDetails);
+          setRole(userData.role);
+          setEmail(userData.email);
+          setWeight(userData.weight);
+          setHeight(userData.height);
+        } else {
+          setAlertMessage('No user is logged in currently!');
+          setAlertVisible(true);
+          throw new Error('No user is logged in currently!');
+        }
+      } catch (error) {
+        console.log(2);
+        console.error('Error fetching user details:', error);
+      }
+    };
+
+    getUserDetails();
+  }, []);
   
   const validate = (field, value) => {
     const newErrors = { ...errors };
@@ -138,6 +168,11 @@ const ChangeUserDetailsForm = () => {
         </View>
         <Button title="Submit" onPress={handleSubmit} />
       </View>
+      <CustomAlert
+        visible={alertVisible}
+        message={alertMessage}
+        onClose={() => setAlertVisible(false)}
+      />
     </SafeAreaView>
   );
 };
