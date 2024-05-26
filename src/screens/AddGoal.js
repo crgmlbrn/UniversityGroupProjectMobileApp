@@ -1,6 +1,13 @@
-// Made By Hal
-// Purpose: Create a screen for the AddGoal function to run
+// Created by Hal 180722370
+//Screen to display a form that allows users to input values for a new goal
+import { View } from "react-native";
+import GoalForm from "../components/GoalForm";
+
 const AddGoal = () =>{
-    return;
+    return(
+        <View>
+            <GoalForm/>
+        </View>
+    );
 }
 export default AddGoal;

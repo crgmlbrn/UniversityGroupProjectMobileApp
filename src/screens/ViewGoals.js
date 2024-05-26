@@ -1,4 +1,6 @@
-
+// Created by Hal 180722370
+//Screen to display a list of goals related to the user, as well as a button that allows them to create a new goal. Will also contain some back end code to retrieve this list of
+//goals from the database
 import React from 'react';
 import { Button, View, Text } from 'react-native';
 import GoalStyles from '../styles/GoalStyles';
@@ -13,7 +15,8 @@ const ViewGoals= ({ navigation }) => {
         targetExerciseType: 'cardio',
         targetExercise: 'Swimming',
         targetMetric: 'distance',
-        deadline: '19/12/2026',
+        startDate: '12/12/2026',
+        endDate: '19/12/2026',
         targetValue: 30,
         progress:0.8
     },
