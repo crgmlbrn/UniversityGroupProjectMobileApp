@@ -11,6 +11,8 @@ import {
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../components/CustomAlert';
 import styles from '../styles/ChangePasswordStyles';
+import {reauthenticateUser, updatePassword} from '../services/FirebaseAuth';
+
 
 const ChangePassword = ({navigation}) => {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -84,12 +86,27 @@ const ChangePassword = ({navigation}) => {
     };
 
     if (Object.keys(newErrors).length === 0) {
-      console.log(
-        'RECEIVED DATA: ',
-        currentPassword,
-        newPassword,
-        confirmNewPassword,
-      );
+      const isReauthenticated = await reauthenticateUser(currentPassword);
+      if (!isReauthenticated){
+        setAlertMessage("Failed to check current password. Try again.")
+        setAlertVisible(true);
+      } else{
+        try {
+          await updatePassword(newPassword);
+          setAlertMessage('Password updated successfully');
+          setAlertVisible(true);
+        } catch (error) {
+          console.error('Error updating password:', error);
+          setAlertMessage('Failed to update password');
+          setAlertVisible(true);
+        }
+      };
+      // console.log(
+      //   'RECEIVED DATA: ',
+      //   currentPassword,
+      //   newPassword,
+      //   confirmNewPassword,
+      // );
     } else {
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);
