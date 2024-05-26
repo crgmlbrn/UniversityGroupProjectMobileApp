@@ -18,8 +18,6 @@ const ViewAccount = ({navigation}) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
-  
-
 
 
   useEffect(() => {
@@ -120,17 +118,17 @@ const ViewAccount = ({navigation}) => {
       </View>
       <View style={styles.separator} />
       <Button 
-        title="Change Email"
+        title="Change your details"
         style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {navigation.navigate("ChangeEmail")}}
+        onPress={() => {navigation.navigate("ChangeUserDetails", {userDetails: userData, userEmail: auth().currentUser.email})}}
         
       />
       <Button 
         title="Change Password"
         style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {navigation.navigate("ChangeUserDetails")}}
+        onPress={() => {navigation.navigate("ChangePassword")}}
       />
       {renderPTApplicationStatus()}
       <Button title="Logout" style={styles.button} onPress={handleLogout}/>
