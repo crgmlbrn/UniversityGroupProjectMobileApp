@@ -1,5 +1,6 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback , useState} from 'react';
 import {View, ScrollView, Text} from 'react-native';
+import {useFocusEffect} from '@react-navigation/native'
 import UserCard from '../../components/admin/UserCard';
 import SearchBar from '../../components/admin/SearchBar';
 import ViewUserListStyles from '../../styles/ViewUserListStyles';
@@ -35,26 +36,28 @@ const ViewUserList = ({navigation}) => {
   const [tempList, setTempList] = useState([]);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
+  const [loading, setLoading] = useState(true);
 
 
-  useEffect(()=>{
-    const handleFetchUsers = async () => {
-      try {
-        const userList = await fetchUsers();
-        
-        setUsers(userList);
-        setTempList(userList);
+  useFocusEffect(
+    useCallback(() => {
+      const handleFetchUsers = async () => {
+        try {
+          const userList = await fetchUsers();
+          setUsers(userList);
+          setTempList(userList);
+        } catch (error) {
+          console.error('Error fetching users:', error);
+          setAlertMessage('Failed to fetch users');
+          setAlertVisible(true);
+        } finally {
+          setLoading(false);
+        }
+      };
 
-        console.log(users);
-      } catch (error) {
-        console.error('Error fetching users:', error);
-        setAlertMessage('Failed to fetch users');
-        setAlertVisible(true);
-      }
-    };
-
-    handleFetchUsers();
-  }, [])
+      handleFetchUsers();
+    }, [])
+  );
   
 
   const handleSearch = query => {
@@ -72,7 +75,13 @@ const ViewUserList = ({navigation}) => {
     console.log(tempList);
   };
 
-
+  if (loading) {
+    return (
+      <View>
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={ViewUserListStyles.container}>
