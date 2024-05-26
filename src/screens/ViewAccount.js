@@ -17,8 +17,7 @@ const ViewAccount = ({navigation}) => {
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
-  const [role, setRole] = useState('');
-  const [appliedForPT, setAppliedForPT] = useState(null);
+
   
 
 
@@ -30,8 +29,7 @@ const ViewAccount = ({navigation}) => {
         if (currentUser) {
           const userDetails = await fetchUserDetails(currentUser.uid);
           setUserData(userDetails);
-          setAppliedForPT(userData.appliedForPT);
-          setRole(userData.role);
+
         } else {
           setAlertMessage('No user is logged in currently!');
           setAlertVisible(true);
@@ -132,7 +130,7 @@ const ViewAccount = ({navigation}) => {
         title="Change Password"
         style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {navigation.navigate("ChangePassword")}}
+        onPress={() => {navigation.navigate("ChangeUserDetails")}}
       />
       {renderPTApplicationStatus()}
       <Button title="Logout" style={styles.button} onPress={handleLogout}/>
