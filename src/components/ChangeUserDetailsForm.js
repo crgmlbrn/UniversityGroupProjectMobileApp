@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
 import styles from "../styles/ChangeUserDetailsStyle";
-import { fetchUserDetails, updateUserDetails, reauthenticateUser } from '../services/FirebaseDB';
+import { updateUserDetails } from '../services/FirebaseDB';
+import { reauthenticateUser } from '../services/FirebaseAuth';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from './CustomAlert';
 
