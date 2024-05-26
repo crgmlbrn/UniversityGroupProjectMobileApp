@@ -1,4 +1,5 @@
 import firestore from '@react-native-firebase/firestore';
+import auth from "@react-native-firebase/auth";
 
 export const saveDetailsToDB = async (userId, userDetails) => {
   try {
@@ -30,6 +31,40 @@ export const updateNewsletterPreference = async (userId, preference) => {
     console.log('Newsletter preference updated successfully');
   } catch (error) {
     console.error('Error updating newsletter preference:', error);
+    throw error;
+  }
+};
+
+export const reauthenticateUser = async (currentPassword) => {
+  const user = auth().currentUser;
+  const credential = auth.EmailAuthProvider.credential(user.email, currentPassword);
+
+  try {
+    await user.reauthenticateWithCredential(credential);
+    return true;
+  } catch (error) {
+    console.error('Error re-authenticating user:', error);
+    return false;
+  }
+};
+
+
+export const updateUserDetails = async (userId, userDetails) => {
+  try {
+    const currentUser = auth().currentUser;
+
+    if (userDetails.email && currentUser.email !== userDetails.email) {
+      await currentUser.updateEmail(userDetails.email);
+    }
+
+    await firestore().collection('users').doc(userId).update({
+      height: userDetails.height,
+      weight: userDetails.weight,
+    });
+
+    console.log('User details updated successfully');
+  } catch (error) {
+    console.error('Error updating user details:', error);
     throw error;
   }
 };
@@ -97,3 +132,5 @@ export const fetchPersonalTrainers = async () => {
     throw error;
   }
 };
+
+
