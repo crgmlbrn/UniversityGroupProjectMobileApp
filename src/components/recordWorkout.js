@@ -1,39 +1,43 @@
 import React , {useState} from "react";
 import { View , TextInput, TouchableOpacity, ScrollView, Text, Alert} from "react-native";
-import ScalableTextInput from "./ScalableInput";
+import {format} from 'date-fns';
 import ExerciseList from "./exerciseList";
 import { styles } from "../styles/TrackingStyles";
 
 
 const RecordWorkout = () => {
-    const [exerciseItems, setExerciseItems] = useState([]);
+    const [title, setTitle] = useState('');
+    const [location, setLocation] = useState('');
+    const [description, setDescription] = useState('');
+    const [exerciseList, setExerciseList] = useState([]);
+    const [textHeight, setTextHeight] = useState(40); 
 
   const handleAddCardio = () => {
     let type = 'cardio';
-    setExerciseItems([...exerciseItems, type])
+    setExerciseList([...exerciseList, type])
   }
   const handleAddResistance = () => {
     let type = 'resistance';
-    setExerciseItems([...exerciseItems, type])
+    setExerciseList([...exerciseList, type])
   }
   const handleSaveWorkout = () => {
-    (
-      Alert.alert(
-        'Workout Saved',
-        'Your workout has been saved successfully.',
-        [{ text: 'OK'}]
-      )
-  )
+    const newWorkout = {
+      title,
+      location,
+      date: format(new Date(), 'dd/MM/yyyy'),
+      description,
+      exerciseList
+    };
+    console.log(newWorkout);
   };
 
   const handleSaveTemplate = () => {
-    (
-      Alert.alert(
-        'Template Saved',
-        'Your workout template has been saved successfully.',
-        [{ text: 'OK'}]
-      )
-  )
+    const newTemplate = {
+      title,
+      description,
+      exerciseList,
+  };
+  console.log(newTemplate);
   };
 
   const handleNotEmpty = (text) => {
@@ -50,14 +54,19 @@ const RecordWorkout = () => {
         <View style={styles.Wrapper}>
             
             <View style={styles.sectionTitle}>
-            <TextInput style={styles.workoutTitle} onChangeText={handleNotEmpty} placeholder={'Enter Workout Title'} />
-            <TextInput style={styles.workoutLocation} placeholder={'Enter Location'} />
+              <TextInput style={styles.workoutTitle} onChangeText={setTitle} placeholder={'Enter Workout Title'} />
+              <TextInput style={styles.workoutLocation} onChangeText={setLocation} placeholder={'Enter Location'} />
             </View>
-            <ScalableTextInput placeholder={'Enter Workout Description'}/>
-
-            <ScrollView>
-            <ExerciseList exerciseItems={exerciseItems} setExerciseItems={setExerciseItems}/>
-            </ScrollView>
+            <TextInput
+                style={[styles.textInput, { height: Math.min(Math.max(40, textHeight), 160)  }]}
+                placeholder={'Enter Workout Description'}
+                onChangeText={setDescription}
+                multiline
+                onContentSizeChange={(event) => {
+                     setTextHeight(event.nativeEvent.contentSize.height);
+                 }}
+            />
+            <ExerciseList exerciseList={exerciseList} setExerciseList={setExerciseList}/>
 
         </View>
 

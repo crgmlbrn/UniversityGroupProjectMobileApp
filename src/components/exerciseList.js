@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Alert, TouchableOpacity} from "react-native";
+import { View, Alert, TouchableOpacity, ScrollView} from "react-native";
 import ResistanceExercise from './restisanceExercise.js';
 import CardioExercise from './cardioExercise.js';
 import { styles } from "../styles/TrackingStyles";
@@ -7,9 +7,9 @@ import { styles } from "../styles/TrackingStyles";
 
 const ExerciseList = (props) => {
   const handleRemoveExercise = (index) => {
-      let itemsCopy = [...props.exerciseItems];
+      let itemsCopy = [...props.exerciseList];
       itemsCopy.splice(index, 1);
-      props.setExerciseItems(itemsCopy)
+      props.setExerciseList(itemsCopy)
     }
   
     const handleDigitOnly = (text) => {
@@ -24,9 +24,10 @@ const ExerciseList = (props) => {
   };
 
     return (
+      <ScrollView>
         <View style={styles.items}>
             {
-              props.exerciseItems.map((type, index) => {
+              props.exerciseList.map((type, index) => {
                 if (type == 'cardio'){
                   return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }}>
                     <CardioExercise handleDigitOnly={handleDigitOnly} num={index} />
@@ -39,6 +40,7 @@ const ExerciseList = (props) => {
               })
             }
           </View>
+        </ScrollView>
     )
 }
 
