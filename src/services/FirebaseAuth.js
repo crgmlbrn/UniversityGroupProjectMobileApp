@@ -6,7 +6,7 @@ export const signUpWithEmailAndPassword = async (email, password, role) => {
     const userCredential = await auth().createUserWithEmailAndPassword(email, password);
     const userId = userCredential.user.uid;
 
-    await firestore().collection('users').doc(userId).set({ role: role }, { merge: true });
+    await firestore().collection('users').doc(userId).set({ role: role, email: email }, { merge: true });
 
     console.log('New user registered successfully');
     return userCredential;
