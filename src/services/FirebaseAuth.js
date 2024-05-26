@@ -42,4 +42,28 @@ export const logoutUser = async () => {
   }
 };
 
+export const updatePassword = async (newPassword) => {
+  try {
+    const user = auth().currentUser;
+    await user.updatePassword(newPassword);
+    console.log('Password updated successfully');
+  } catch (error) {
+    console.error('Error updating password:', error);
+    throw error;
+  }
+};
+
+export const reauthenticateUser = async (currentPassword) => {
+  const user = auth().currentUser;
+  const credential = auth.EmailAuthProvider.credential(user.email, currentPassword);
+
+  try {
+    await user.reauthenticateWithCredential(credential);
+    return true;
+  } catch (error) {
+    console.error('Error re-authenticating user:', error);
+    return false;
+  }
+};
+
 
