@@ -3,44 +3,29 @@
 import React, { useState, useEffect } from 'react';
 import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
 import styles from "../styles/ChangeUserDetailsStyle";
-import { fetchUserDetails } from '../services/FirebaseDB';
+import { fetchUserDetails, updateUserDetails, reauthenticateUser } from '../services/FirebaseDB';
+import auth from '@react-native-firebase/auth';
 import CustomAlert from './CustomAlert';
 
-const ChangeUserDetailsForm = () => {
+const ChangeUserDetailsForm = ({route, navigation}) => {
+  const {userDetails, userEmail} = route.params;
   const [email, setEmail] = useState('');
   const [weight, setWeight] = useState('');
   const [height, setHeight] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
-  const [userData, setUserData] = useState();
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const getUserDetails = async () => {
-      try {
-        const currentUser = auth().currentUser;
-        if (currentUser) {
-          const userDetails = await fetchUserDetails(currentUser.uid);
-          setUserData(userDetails);
-          setRole(userData.role);
-          setEmail(userData.email);
-          setWeight(userData.weight);
-          setHeight(userData.height);
-        } else {
-          setAlertMessage('No user is logged in currently!');
-          setAlertVisible(true);
-          throw new Error('No user is logged in currently!');
-        }
-      } catch (error) {
-        console.log(2);
-        console.error('Error fetching user details:', error);
-      }
-    };
+  useEffect(()=>{
+    setEmail(userEmail);
+    setHeight(userDetails.height);
+    setWeight(userDetails.weight);
+    setLoading(false);
+  }, [])
 
-    getUserDetails();
-  }, []);
-  
+
   const validate = (field, value) => {
     const newErrors = { ...errors };
     switch (field) {
@@ -75,15 +60,11 @@ const ChangeUserDetailsForm = () => {
       case 'password':
         if (!value.trim()) {
           newErrors.password = 'Current user password is required';
-          //additional else if case to compare input password to current user password
-        } 
-        else if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/.test(value)){
-          newErrors.password = 'Invalid Password'
         }
         else {
           delete newErrors.password;
         }
-      break;
+          break;
       default:
         break;
     }
@@ -94,29 +75,52 @@ const ChangeUserDetailsForm = () => {
     const handleBlur = (field, value) => {
       validate(field, value);
     };
+
+
   
-    const handleSubmit = () => {
+    const handleSubmit = async () => {
       const newErrors = {
          ...validate('email', email),
          ...validate('weight', weight),
          ...validate('height', height),
-         ...validate('password', password)
+         ...validate('password', password),
       };
-  
-      if (Object.keys(newErrors).length === 0) {
-        const userDetails = {
-          email,
-          weight,
-          height
-        };
-        console.log('Submitting user details:', userDetails);
-        //onSubmit(userDetails);
-      } else {
-        setErrors(newErrors);
-        console.log('Validation errors:', newErrors);
-      }
-    };
 
+      if (Object.keys(newErrors).length === 0){
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          const isReauthenticated = await reauthenticateUser(password);
+          if (isReauthenticated) {
+            const userDetails = { email, height, weight };
+            await updateUserDetails(currentUser.uid, userDetails);
+            setAlertMessage('User details updated successfully');
+            setAlertVisible(true);
+          } else{
+            setAlertMessage('Incorrect password or error updating details. Please try again.');
+            setAlertVisible(true);
+          }
+        } else {
+          throw new Error('No user is currently logged in');
+        }
+      } catch (error) {
+        console.error('Error updating user details:', error);
+        setAlertMessage('Failed to update user details');
+        setAlertVisible(true);
+      }
+    } else{
+      setErrors(newErrors);
+      console.log('Validation errors:', newErrors);
+    }
+    };
+  
+    if (loading) {
+      return (
+        <View style={styles.loadingContainer}>
+          <Text>Loading...</Text>
+        </View>
+      );
+    }
 
 
   return (
@@ -171,7 +175,12 @@ const ChangeUserDetailsForm = () => {
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
-        onClose={() => setAlertVisible(false)}
+        onClose={() => {
+          setAlertVisible(false) 
+          if(alertMessage === 'User details updated successfully'){
+            navigation.navigate("ViewAccount");
+          }
+        }}
       />
     </SafeAreaView>
   );
