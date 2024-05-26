@@ -1,4 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useCallback} from 'react';
+import {useFocusEffect} from '@react-navigation/native'
 import {View, Text, Button, Switch, ScrollView, TouchableOpacity} from 'react-native';
 import styles from '../styles/ViewAccountStyles';
 import {
@@ -20,7 +21,9 @@ const ViewAccount = ({navigation}) => {
 
 
 
-  useEffect(() => {
+  useFocusEffect(
+
+    useCallback(() => {
     const getUserDetails = async () => {
       try {
         const currentUser = auth().currentUser;
@@ -40,7 +43,7 @@ const ViewAccount = ({navigation}) => {
     };
 
     getUserDetails();
-  }, []);
+  }, []));
 
   const handleNewsLetterChange = async value => {
     try {
