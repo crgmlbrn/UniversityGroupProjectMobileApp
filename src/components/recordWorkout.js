@@ -13,12 +13,12 @@ const RecordWorkout = () => {
     const [textHeight, setTextHeight] = useState(40); 
 
   const handleAddCardio = () => {
-    let type = 'cardio';
-    setExerciseList([...exerciseList, type])
+    let newExercise = {title: '', type: 'cardio', distance: '', time: '', calories: '', heartrate: '',};
+    setExerciseList([...exerciseList, newExercise])
   }
   const handleAddResistance = () => {
-    let type = 'resistance';
-    setExerciseList([...exerciseList, type])
+    let newExercise = {title: '', type: 'rt', sets: [{reps: '', weight: ''}]};
+    setExerciseList([...exerciseList, newExercise])
   }
   const handleSaveWorkout = () => {
     const newWorkout = {
@@ -38,6 +38,11 @@ const RecordWorkout = () => {
       exerciseList,
   };
   console.log(newTemplate);
+  exerciseList.forEach((exercise, index) => {
+    if (exercise.type === 'rt') {
+        console.log(`Exercise ${index + 1} (RT) sets:`, exercise.sets);
+    }
+});
   };
 
   const handleNotEmpty = (text) => {

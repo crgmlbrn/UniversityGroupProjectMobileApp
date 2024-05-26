@@ -5,11 +5,11 @@ import CardioExercise from './cardioExercise.js';
 import { styles } from "../styles/TrackingStyles";
 
 
-const ExerciseList = (props) => {
+const ExerciseList = ({exerciseList, setExerciseList}) => {
   const handleRemoveExercise = (index) => {
-      let itemsCopy = [...props.exerciseList];
+      let itemsCopy = [...exerciseList];
       itemsCopy.splice(index, 1);
-      props.setExerciseList(itemsCopy)
+      setExerciseList(itemsCopy)
     }
   
     const handleDigitOnly = (text) => {
@@ -23,18 +23,24 @@ const ExerciseList = (props) => {
       }
   };
 
+  const updateExercise = (index, updatedExercise) => {
+    const newExerciseList = [...exerciseList];
+    newExerciseList[index] = updatedExercise;
+    setExerciseList(newExerciseList);
+};
+
     return (
       <ScrollView>
         <View style={styles.items}>
             {
-              props.exerciseList.map((type, index) => {
-                if (type == 'cardio'){
+              exerciseList.map((exercise, index) => {
+                if (exercise.type == 'cardio'){
                   return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }}>
-                    <CardioExercise handleDigitOnly={handleDigitOnly} num={index} />
+                    <CardioExercise handleDigitOnly={handleDigitOnly} num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)}/>
                   </TouchableOpacity>}
                 else {
-                  return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }}>
-                    <ResistanceExercise handleDigitOnly={handleDigitOnly} num={index} />
+                  return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }} >
+                    <ResistanceExercise handleDigitOnly={handleDigitOnly} num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)}/>
                   </TouchableOpacity>
                 }
               })

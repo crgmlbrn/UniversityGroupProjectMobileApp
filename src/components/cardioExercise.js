@@ -1,8 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import { View, Text, Alert, TextInput } from "react-native";
 import { styles } from '../styles/TrackingStyles.js';
 
-const CardioExercise = (props) => {
+const CardioExercise = ({handleDigitOnly, exercise, num, updateExercise}) => {
+
+    const handleChange = (field, value) => {
+        const updatedExercise = { ...exercise, [field]: value };
+        updateExercise(updatedExercise);
+    };
 
     const handleNotEmpty = (text) => {
       if (text.length === 0) {
@@ -16,18 +21,18 @@ const CardioExercise = (props) => {
     return (
         <View>
             <View style={styles.name}>
-                <Text style={styles.number}>{props.num + 1}</Text>
-                <TextInput style={styles.itemName} onChangeText={handleNotEmpty} placeholder={'Cardio Exercise'} />
+                <Text style={styles.number}>{num + 1}</Text>
+                <TextInput style={styles.itemName}  onChangeText={(text) => handleChange('title', text)} placeholder={'Cardio Exercise'}  value={exercise.title}/>
                 <Text style={styles.minus}>-</Text>
             </View>
             <View style={styles.body}>
                 <View style={styles.bodyRow}>
-                    <TextInput style={styles.input} onChangeText={props.handleDigitOnly} placeholder={'Distance'} keyboardType="numeric" />
-                    <TextInput style={styles.input} onChangeText={props.handleDigitOnly} placeholder={'Time'} keyboardType="numeric" />
+                    <TextInput style={styles.input} onChangeText={(text) => handleChange('distance', text)} placeholder={'Distance'} keyboardType="numeric" value={exercise.distance}/>
+                    <TextInput style={styles.input} onChangeText={(text) => handleChange('time', text)} placeholder={'Time'} keyboardType="numeric" value={exercise.time} />
                 </View>
                 <View style={styles.bodyRow}>
-                    <TextInput style={styles.input} onChangeText={props.handleDigitOnly} placeholder={'Heart Rate'} keyboardType="numeric" />
-                    <TextInput style={styles.input} onChangeText={props.handleDigitOnly} placeholder={'Calories Burnt'} keyboardType="numeric" />
+                    <TextInput style={styles.input} onChangeText={(text) => handleChange('heartrate', text)} placeholder={'Heart Rate'} keyboardType="numeric" value={exercise.heartrate} />
+                    <TextInput style={styles.input} onChangeText={(text) => handleChange('calories', text)} placeholder={'Calories Burnt'} keyboardType="numeric" value={exercise.calories} />
                 </View>
             </View>
             
