@@ -5,23 +5,12 @@ import CardioExercise from './cardioExercise.js';
 import { styles } from "../styles/TrackingStyles";
 
 
-const ExerciseList = ({exerciseList, setExerciseList}) => {
+const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleBlur}) => {
   const handleRemoveExercise = (index) => {
       let itemsCopy = [...exerciseList];
       itemsCopy.splice(index, 1);
       setExerciseList(itemsCopy)
     }
-  
-    const handleDigitOnly = (text) => {
-      const digitOnlyRegex = /^[0-9]*\.?[0-9]*$/;
-  
-      if (!digitOnlyRegex.test(text)) {
-      Alert.alert(
-          'Invalid Input',
-          'Please enter digits only.',
-          [{text: 'OK'}]);
-      }
-  };
 
   const updateExercise = (index, updatedExercise) => {
     //Receives updated exercise from child component, and updates the value stored within the exerciseList attribute of workout
@@ -37,11 +26,11 @@ const ExerciseList = ({exerciseList, setExerciseList}) => {
               exerciseList.map((exercise, index) => {
                 if (exercise.type == 'cardio'){
                   return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }}>
-                    <CardioExercise handleDigitOnly={handleDigitOnly} num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)}/>
+                    <CardioExercise num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} errors={errors} setErrors={setErrors} handleBlur={handleBlur}/>
                   </TouchableOpacity>}
                 else {
                   return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }} >
-                    <ResistanceExercise handleDigitOnly={handleDigitOnly} num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)}/>
+                    <ResistanceExercise num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} errors={errors} setErrors={setErrors} handleBlur={handleBlur}/>
                   </TouchableOpacity>
                 }
               })
