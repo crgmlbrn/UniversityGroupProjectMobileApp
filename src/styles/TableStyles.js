@@ -23,19 +23,18 @@ const styles = StyleSheet.create({
       alignContent: 'center',
       flex: 1,
       justifyContent: 'center',
-      borderWidth: 0,
-      borderColor: 'black',
+      borderColor: '#FEA557',
       padding: 0,
       
     },
     
     row: {
       flexDirection: 'row',
-      backgroundColor: '#76D7EA',
+      backgroundColor: '#4D9DE0',
       minheight: 75,
       width: 300,
       borderBottomWidth: 1,
-      borderBottomColor: "#FFF",
+      borderBottomColor: '#FEA557',
     },
     cellHead: {
       flex: 1,
