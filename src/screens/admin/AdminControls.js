@@ -71,7 +71,7 @@ const AdminControls = ({ navigation }) => {
           <Button title="View User List" onPress={() => navigation.navigate('ViewUserList')} />
         </View>
         <View style={styles.button}>
-          <Button title="Add New Admin" onPress={() => navigation.navigate('SignUp')} />
+          <Button title="Add New Admin" onPress={() => navigation.navigate('SignUp', { isAdminSignup: true })} />
         </View>
         <View style={styles.button}>
           <Button title="Change Password" onPress={() => navigation.navigate('ChangePassword')} />
