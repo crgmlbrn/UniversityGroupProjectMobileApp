@@ -3,7 +3,6 @@ import { useFocusEffect } from '@react-navigation/native';
 import {View, Text, Button} from 'react-native';
 import ShowTemplateCards from '../../components/templates/ViewTemplateCards';
 import PersonalTrainerList from '../../components/templates/PersonalTrainerList';
-import {useNavigation} from '@react-navigation/native';
 import auth from '@react-native-firebase/auth';
 import { fetchTemplates } from '../../services/FirebaseDB';
 
@@ -69,7 +68,7 @@ const TemplateScreen = ({navigation}) => {
         />
       </View>
       {showCards ? (
-        <ShowTemplateCards templates={templates} />
+        <ShowTemplateCards navigation={navigation} templates={templates} fromPT={false} />
       ) : (
         <PersonalTrainerList navigation={navigation} />
       )}
