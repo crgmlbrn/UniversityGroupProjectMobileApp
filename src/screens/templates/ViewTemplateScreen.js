@@ -1,31 +1,80 @@
-import React, {useState} from "react";
-import { View, Text, Button } from "react-native";
-import ShowTemplateCards from "../../components/templates/ViewTemplateCards";
-import PersonalTrainerList from "../../components/templates/PersonalTrainerList";
-import { useNavigation } from '@react-navigation/native';
+import React, { useState, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import {View, Text, Button} from 'react-native';
+import ShowTemplateCards from '../../components/templates/ViewTemplateCards';
+import PersonalTrainerList from '../../components/templates/PersonalTrainerList';
+import {useNavigation} from '@react-navigation/native';
+import auth from '@react-native-firebase/auth';
+import { fetchTemplates } from '../../services/FirebaseDB';
 
-const TemplateScreen = () => {
-  const navigation = useNavigation();
-    const [showCards, setShowCards] = useState(true);
 
-    return(
+const TemplateScreen = ({navigation}) => {
+  const [showCards, setShowCards] = useState(true);
+  const [templates, setTemplates] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      const loadTemplates = async () => {
+        try {
+          const currentUser = auth().currentUser;
+          if (currentUser) {
+            const fetchedTemplates = await fetchTemplates(currentUser.uid);
+            setTemplates(fetchedTemplates);
+          } else {
+            throw new Error('No user is currently logged in');
+          }
+        } catch (err) {
+          setError(err.message);
+          console.error('Error loading templates:', err);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      loadTemplates();
+    }, [])
+  );
+
+  if (loading) {
+    return (
+      <View >
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View >
+        <Text>{error}</Text>
+      </View>
+    );
+  }
+
+
+  return (
     <View>
-    <View style={{ marginVertical: 10 }}>
-      <Button
-        title="Show Template Cards"
-        onPress={() => setShowCards(true)}
-      />
+      <View style={{marginVertical: 10}}>
+        <Button
+          title="Show Template Cards"
+          onPress={() => setShowCards(true)}
+        />
+      </View>
+      <View style={{marginVertical: 10}}>
+        <Button
+          title="Show Personal Trainer List"
+          onPress={() => setShowCards(false)}
+        />
+      </View>
+      {showCards ? (
+        <ShowTemplateCards templates={templates} />
+      ) : (
+        <PersonalTrainerList navigation={navigation} />
+      )}
     </View>
-    <View style={{ marginVertical: 10 }}>
-      <Button
-        title="Show Personal Trainer List"
-        onPress={() => setShowCards(false)}
-      />
-    </View>
-    {showCards ? <ShowTemplateCards /> : <PersonalTrainerList navigation={navigation}/>}
-    
-  </View>
-)
-}
+  );
+};
 
 export default TemplateScreen;
