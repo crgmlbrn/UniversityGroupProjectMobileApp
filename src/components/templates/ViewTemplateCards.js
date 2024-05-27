@@ -6,7 +6,7 @@ import templates from "../../assests/templates.json"
 import Card from "./TemplateCard";
 import styles from "../../styles/TemplateCardStyles";
 
-const ShowTemplateCards = ({templates, navigation}) => {
+const ShowTemplateCards = ({templates, fromPT, navigation}) => {
     console.log('TEMPLATES PASSED IN LIST TEMPLATES: ', templates)
     return (
         <View>
@@ -16,6 +16,7 @@ const ShowTemplateCards = ({templates, navigation}) => {
                 key={index}
                 template={template}
                 navigation={navigation}
+                fromPT={fromPT}
                 />
 
         ))}
