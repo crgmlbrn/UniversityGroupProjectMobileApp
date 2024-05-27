@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Card, Divider } from 'react-native-elements';
-import styles from '../styles/PTCardStyles';
+import styles from '../../styles/PTCardStyles';
 import { useNavigation } from '@react-navigation/native';
 
 const PersonalTrainer = ({ trainer }) => {

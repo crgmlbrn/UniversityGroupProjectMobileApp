@@ -1,8 +1,8 @@
 import React, {useState, useEffect} from 'react';
 import { Text, ScrollView, View, StyleSheet } from 'react-native';
 import PersonalTrainer from './PersonalTrainerCard';
-import styles from '../styles/PTListStyles';
-import { fetchPersonalTrainers } from '../services/FirebaseDB';
+import styles from '../../styles/PTListStyles';
+import { fetchPersonalTrainers } from '../../services/FirebaseDB';
 
 
 const PersonalTrainerList = ({navigation}) => {

@@ -1,7 +1,7 @@
 import React from "react";
 import { Text, View, ScrollView } from "react-native";
 import styles from "../../styles/PastWorkoutsStyles";
-import ShowCards from "../components/PastWorkoutCards";
+import ShowCards from "../../components/pastWorkout/PastWorkoutCards";
 
 
 const PastWorkoutScreen =({ navigation}) => {

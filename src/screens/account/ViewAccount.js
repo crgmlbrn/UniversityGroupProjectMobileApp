@@ -9,7 +9,6 @@ import {
 import auth from '@react-native-firebase/auth';
 import { logoutUser } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
-import TrainerDetailsForm from './PTDetailsForm';
 
 const ViewAccount = ({navigation}) => {
   const [showPTForm, setPTForm] = useState('');

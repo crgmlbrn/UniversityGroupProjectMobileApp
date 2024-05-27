@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import { Card } from 'react-native-elements';
-import styles from '../styles/PTDetailsStyles';
+import styles from '../../styles/PTDetailsStyles';
 
 // Mock personal trainer object for testing
 // const mockTrainer = {

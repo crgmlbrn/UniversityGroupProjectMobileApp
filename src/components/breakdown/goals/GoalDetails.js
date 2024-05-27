@@ -4,10 +4,10 @@ import React, {useState} from 'react';
 import {View, Text, ScrollView, Button, TouchableOpacity} from 'react-native';
 import ProgressBar from 'react-native-progress-bar-horizontal';
 import UpdateProgressForm from './UpdateProgressForm';
-import styles from '../styles/GoalStyles';
+import styles from '../../../styles/GoalStyles';
 import auth from '@react-native-firebase/auth';
-import {deleteGoal} from '../services/FirebaseDB';
-import CustomAlert from './CustomAlert';
+import {deleteGoal} from '../../../services/FirebaseDB';
+import CustomAlert from '../../CustomAlert';
 
 const GoalDetails = ({goal}) => {
   const [renderForm, setRenderForm] = useState(false);

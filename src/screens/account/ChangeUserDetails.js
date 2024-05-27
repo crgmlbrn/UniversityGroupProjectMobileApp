@@ -3,7 +3,7 @@
 import React, {useState} from "react";
 import {Text, View, ScrollView, Button} from 'react-native';
 import styles from "../../styles/ChangeUserDetailsStyle"
-import ChangeUserDetailsForm from "../components/ChangeUserDetailsForm";
+import ChangeUserDetailsForm from "./ChangeUserDetailsForm";
 
 
 const ChangeUserDetails = ({route, navigation}) => {

@@ -2,11 +2,11 @@
 // Purpose: To create a Component to be used in the Change User Details Function of the app.
 import React, { useState, useEffect } from 'react';
 import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
-import styles from "../styles/ChangeUserDetailsStyle";
-import { updateUserDetails } from '../services/FirebaseDB';
-import { reauthenticateUser } from '../services/FirebaseAuth';
+import styles from "../../styles/ChangeUserDetailsStyle";
+import { updateUserDetails } from '../../services/FirebaseDB';
+import { reauthenticateUser } from '../../services/FirebaseAuth';
 import auth from '@react-native-firebase/auth';
-import CustomAlert from './CustomAlert';
+import CustomAlert from '../../components/CustomAlert';
 
 const ChangeUserDetailsForm = ({route, navigation}) => {
   const {userDetails, userEmail} = route.params;

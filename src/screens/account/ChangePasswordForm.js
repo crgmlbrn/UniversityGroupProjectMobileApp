@@ -9,9 +9,9 @@ import {
   ScrollView,
 } from 'react-native';
 import auth from '@react-native-firebase/auth';
-import CustomAlert from '../components/CustomAlert';
-import styles from '../styles/ChangePasswordStyles';
-import {reauthenticateUser, updatePassword} from '../services/FirebaseAuth';
+import CustomAlert from '../../components/CustomAlert';
+import styles from '../../styles/ChangePasswordStyles';
+import {reauthenticateUser, updatePassword} from '../../services/FirebaseAuth';
 
 
 const ChangePassword = ({navigation}) => {

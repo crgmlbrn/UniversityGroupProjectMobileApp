@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
-import styles from '../styles/TemplateDetailsStyles';
+import styles from '../../styles/TemplateDetailsStyles';
 
 const TemplateDetails = ({ route }) => {
     const { template } = route.params;

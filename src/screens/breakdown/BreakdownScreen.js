@@ -2,7 +2,7 @@ import React, {useState} from "react";
 import {Text, View, ScrollView, TouchableOpacity, Button} from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import styles from "../../styles/BreakdownStyles";
-import ActivityBreakdown from "../components/ActivityBreakdown";
+import ActivityBreakdown from "../../components/breakdown/ActivityBreakdown";
 
 const Breakdown = ( ) => {
 

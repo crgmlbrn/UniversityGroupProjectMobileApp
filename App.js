@@ -6,14 +6,14 @@ import { Image } from 'react-native';
 
 // Import essential screens
 import Breakdown from './src/screens/breakdown/BreakdownScreen';
-import LogWorkout from './src/screens/LogWorkout';
+import LogWorkout from './src/screens/logWorkout/LogWorkout';
 import TemplateScreen from './src/screens/templates/ViewTemplateScreen';
 import ViewAccount from './src/screens/account/ViewAccount';
-import TemplateDetails from './src/screens/TemplateDetails'; // <-- Import new screen
+import TemplateDetails from './src/screens/templates/TemplateDetails';
 
 // Import auth screens
 import LoginScreen from './src/screens/auth/LoginScreen';
-import SignUpForm from './src/screens/SignUpForm';
+import SignUpForm from './src/screens/auth/SignUpForm';
 import UserDetailsForm from './src/screens/auth/UserDetailsForm';
 
 // Import user-related screens
@@ -21,20 +21,18 @@ import PastWorkoutScreen from './src/screens/breakdown/PastWorkoutScreen';
 import PastWorkoutDetail from './src/screens/breakdown/PastWorkoutDetail';
 import ViewGoals from './src/screens/breakdown/goals/ViewGoals';
 import AddGoal from './src/screens/breakdown/goals/AddGoal';
-import ChangePassword from './src/screens/ChangePasswordForm';
+import ChangePassword from './src/screens/account/ChangePasswordForm';
 import ChangeUserDetails from './src/screens/account/ChangeUserDetails';
 import ViewGoalDetails from './src/screens/breakdown/goals/ViewGoalDetails';
 
 // Import PT-related screens
 import PTDetailsForm from './src/screens/account/PTDetailsForm';
-import PTDetails from './src/screens/PTDetails';
+import PTDetails from './src/screens/templates/PTDetails';
 
 // Import admin screens
 import AdminControls from './src/screens/admin/AdminControls';
 import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
-
-//to test
 import EmailForm from './src/screens/admin/EmailForm';
 
 

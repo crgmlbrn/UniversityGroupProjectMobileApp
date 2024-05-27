@@ -2,7 +2,7 @@ import React from "react";
 import {ScrollView, View} from "react-native";
 import PieChartComp from "./PieChart";
 import Table from "./Table";
-import styles from "../styles/BreakdownStyles";
+import styles from "../../styles/BreakdownStyles";
 
 
 const ActivityBreakdown = () => {

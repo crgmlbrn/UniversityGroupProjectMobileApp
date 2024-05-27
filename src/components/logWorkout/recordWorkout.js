@@ -1,6 +1,6 @@
 import React , {useState} from "react";
 import { View , TextInput, TouchableOpacity, ScrollView, Text, Alert} from "react-native";
-import ScalableTextInput from "../ScalableInput";
+// import ScalableTextInput from "../ScalableInput";
 import ExerciseList from "./exerciseList";
 import { styles } from "../../styles/TrackingStyles";
 
@@ -53,7 +53,7 @@ const RecordWorkout = () => {
             <TextInput style={styles.workoutTitle} onChangeText={handleNotEmpty} placeholder={'Enter Workout Title'} />
             <TextInput style={styles.workoutLocation} placeholder={'Enter Location'} />
             </View>
-            <ScalableTextInput placeholder={'Enter Workout Description'}/>
+            {/* <ScalableTextInput placeholder={'Enter Workout Description'}/> */}
 
             <ScrollView>
             <ExerciseList exerciseItems={exerciseItems} setExerciseItems={setExerciseItems}/>

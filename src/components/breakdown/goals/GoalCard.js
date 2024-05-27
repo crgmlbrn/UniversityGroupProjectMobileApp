@@ -4,7 +4,7 @@ import React from 'react';
 import { Text, TouchableWithoutFeedback } from 'react-native';
 import { Card, Divider } from 'react-native-elements';
 import ProgressBar from 'react-native-progress-bar-horizontal';
-import styles from '../styles/GoalStyles';
+import styles from '../../../styles/GoalStyles';
 
 const Goal = ({ goal, navigation }) => {
   return (

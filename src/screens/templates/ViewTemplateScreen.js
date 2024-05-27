@@ -1,7 +1,7 @@
 import React, {useState} from "react";
 import { View, Text, Button } from "react-native";
 import ShowTemplateCards from "../../components/templates/ViewTemplateCards";
-import PersonalTrainerList from "../components/PersonalTrainerList";
+import PersonalTrainerList from "../../components/templates/PersonalTrainerList";
 import { useNavigation } from '@react-navigation/native';
 
 const TemplateScreen = () => {

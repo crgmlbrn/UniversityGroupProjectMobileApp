@@ -1,8 +1,8 @@
 import React from "react";
 import { ScrollView, View } from "react-native";
-import workouts from "../assests/workouts.json"
+import workouts from "../../assests/workouts.json"
 import Card from "./PastWorkoutCard";
-import styles from "../styles/PastWorkoutsStyles";
+import styles from "../../styles/PastWorkoutsStyles";
 
 const ShowCards = ({ navigation }) => {
     

@@ -6,11 +6,11 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
-import {signUpWithEmailAndPassword} from '../services/FirebaseAuth';
-import {fetchUserDetails} from '../services/FirebaseDB';
-import CustomAlert from '../components/CustomAlert';
-import styles from '../styles/SignUpFormStyles';
-import validate from '../services/SignUpValidate';
+import {signUpWithEmailAndPassword} from '../../services/FirebaseAuth';
+import {fetchUserDetails} from '../../services/FirebaseDB';
+import CustomAlert from '../../components/CustomAlert';
+import styles from '../../styles/SignUpFormStyles';
+import validate from '../../services/SignUpValidate';
 import auth from '@react-native-firebase/auth';
 
 const SignUpForm = ({navigation}) => {

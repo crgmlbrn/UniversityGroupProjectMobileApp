@@ -3,7 +3,7 @@
 import React, {useEffect} from 'react';
 import { View, Text, TextInput} from 'react-native';
 import {Picker} from '@react-native-picker/picker';
-import GoalStyles from '../styles/GoalStyles'; 
+import GoalStyles from '../../../styles/GoalStyles'; 
 const CardioGoalForm = (
     {targetExercise,
     setTargetExercise,

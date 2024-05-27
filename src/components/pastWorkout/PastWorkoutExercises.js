@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text } from "react-native";
-import { styles } from "../styles/PastWorkoutStyles.js";
+import { styles } from "../../styles/PastWorkoutStyles.js";
 import ViewWorkoutCardio from "./viewWorkoutCardio.js";
 import ViewWorkoutResistance from "./viewWorkoutResistance.js";
 
