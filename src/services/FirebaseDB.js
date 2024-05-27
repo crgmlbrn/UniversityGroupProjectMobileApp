@@ -218,11 +218,8 @@ export const addTemplateToUser = async (userId, newTemplate) => {
   }
 };
 
-
-
 export const addWorkoutToUser = async (userId, newWorkout) => {
   try {
-
     const workoutRef = await firestore()
       .collection('users')
       .doc(userId)
@@ -234,8 +231,7 @@ export const addWorkoutToUser = async (userId, newWorkout) => {
         description: newWorkout.description,
       });
 
-
-    const exercisePromises = newWorkout.exerciseList.map(async (exercise) => {
+    const exercisePromises = newWorkout.exerciseList.map(async exercise => {
       const exerciseRef = await workoutRef.collection('exercises').add({
         title: exercise.title,
         type: exercise.type,
@@ -244,7 +240,7 @@ export const addWorkoutToUser = async (userId, newWorkout) => {
       });
 
       if (exercise.type === 'rt') {
-        const setPromises = exercise.sets.map(async (set) => {
+        const setPromises = exercise.sets.map(async set => {
           await exerciseRef.collection('sets').add(set);
         });
         await Promise.all(setPromises);
@@ -256,6 +252,60 @@ export const addWorkoutToUser = async (userId, newWorkout) => {
     console.log('Workout added successfully');
   } catch (error) {
     console.error('Error adding workout:', error);
+    throw error;
+  }
+};
+
+export const fetchWorkouts = async (userId) => {
+  try {
+    const workoutsSnapshot = await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('workouts')
+      .get();
+
+    const workouts = [];
+    for (const doc of workoutsSnapshot.docs) {
+      const workout = {id: doc.id, ...doc.data()};
+
+      const exercisesSnapshot = await firestore()
+        .collection('users')
+        .doc(userId)
+        .collection('workouts')
+        .doc(workout.id)
+        .collection('exercises')
+        .get();
+
+      const exercises = [];
+      for (const exerciseDoc of exercisesSnapshot.docs) {
+        const exercise = {id: exerciseDoc.id, ...exerciseDoc.data()};
+
+        if (exercise.type === 'rt') {
+          const setsSnapshot = await firestore()
+            .collection('users')
+            .doc(userId)
+            .collection('workouts')
+            .doc(workout.id)
+            .collection('exercises')
+            .doc(exercise.id)
+            .collection('sets')
+            .get();
+
+          const sets = setsSnapshot.docs.map(setDoc => ({
+            id: setDoc.id,
+            ...setDoc.data(),
+          }));
+          exercise.sets = sets;
+        }
+        exercises.push(exercise);
+      }
+      workout.exerciseList = exercises;
+      workouts.push(workout);
+    }
+
+    return workouts;
+  } catch (error) {
+    console.error('Error fetching workouts:', error);
     throw error;
   }
 };
