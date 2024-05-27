@@ -217,3 +217,45 @@ export const addTemplateToUser = async (userId, newTemplate) => {
     throw error;
   }
 };
+
+
+
+export const addWorkoutToUser = async (userId, newWorkout) => {
+  try {
+
+    const workoutRef = await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('workouts')
+      .add({
+        title: newWorkout.title,
+        location: newWorkout.location,
+        date: newWorkout.date,
+        description: newWorkout.description,
+      });
+
+
+    const exercisePromises = newWorkout.exerciseList.map(async (exercise) => {
+      const exerciseRef = await workoutRef.collection('exercises').add({
+        title: exercise.title,
+        type: exercise.type,
+
+        ...exercise,
+      });
+
+      if (exercise.type === 'rt') {
+        const setPromises = exercise.sets.map(async (set) => {
+          await exerciseRef.collection('sets').add(set);
+        });
+        await Promise.all(setPromises);
+      }
+    });
+
+    await Promise.all(exercisePromises);
+
+    console.log('Workout added successfully');
+  } catch (error) {
+    console.error('Error adding workout:', error);
+    throw error;
+  }
+};
