@@ -41,6 +41,20 @@ import ViewPTApplication from './src/screens/admin/ViewPTApplication'
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
+
+function BreakdownStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Breakdown" component={Breakdown} />
+      <Stack.Screen name="PastWorkoutScreen" component={PastWorkoutScreen} />
+      <Stack.Screen name="PastWorkoutDetails" component={PastWorkoutDetail} />
+      <Stack.Screen name="ViewGoals" component={ViewGoals} />
+      <Stack.Screen name="ViewGoalDetails" component={ViewGoalDetails} />
+      <Stack.Screen name="AddGoal" component={AddGoal} />
+    </Stack.Navigator>
+  );
+}
+
 function MainTab() {
   return (
     <Tab.Navigator initialRouteName='Breakdown'
@@ -53,7 +67,7 @@ function MainTab() {
 
           if (route.name === 'LogWorkout') {
             iconName = require('./src/assests/dumbbell-fitness.png');
-          } else if (route.name === 'Breakdown') {
+          } else if (route.name === 'BreakdownMain') {
             iconName = require('./src/assests/chart-simple.png');
           } else if (route.name === 'FindTemplates') {
             iconName = require('./src/assests/search.png');
@@ -65,7 +79,7 @@ function MainTab() {
         }
       })}
     >
-      <Tab.Screen name="Breakdown" component={Breakdown} />
+      <Tab.Screen name="BreakdownMain" component={BreakdownStack} />
       <Tab.Screen name="LogWorkout" component={LogWorkout} />
       <Tab.Screen name="FindTemplates" component={TemplateScreen} />
       <Tab.Screen name="ViewAccount" component={ViewAccount} />
@@ -83,12 +97,12 @@ function App() {
         <Stack.Screen name="SignUp" component={SignUpForm} />
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm} />
         <Stack.Screen name="MainTab" component={MainTab} />
-        <Stack.Screen name="TemplateDetails" component={TemplateDetails} />
         <Stack.Screen name="PastWorkoutScreen" component={PastWorkoutScreen} />
         <Stack.Screen name="PastWorkoutDetails" component={PastWorkoutDetail} />
         <Stack.Screen name="ViewGoals" component={ViewGoals} />
         <Stack.Screen name="ViewGoalDetails" component={ViewGoalDetails} />
         <Stack.Screen name="AddGoal" component={AddGoal} />
+        <Stack.Screen name="TemplateDetails" component={TemplateDetails} />
         <Stack.Screen name="ChangePassword" component={ChangePassword} />
         <Stack.Screen name="ChangeUserDetails" component={ChangeUserDetails} />
         <Stack.Screen name="PTDetailsForm" component={PTDetailsForm} />
