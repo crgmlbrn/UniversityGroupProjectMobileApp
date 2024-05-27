@@ -1,4 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useCallback} from 'react';
+import {useFocusEffect} from '@react-navigation/native'
 import {View, Text, Button, Switch, ScrollView, TouchableOpacity} from 'react-native';
 import styles from '../styles/ViewAccountStyles';
 import {
@@ -18,11 +19,11 @@ const ViewAccount = ({navigation}) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
-  
 
 
+  useFocusEffect(
 
-  useEffect(() => {
+    useCallback(() => {
     const getUserDetails = async () => {
       try {
         const currentUser = auth().currentUser;
@@ -42,7 +43,7 @@ const ViewAccount = ({navigation}) => {
     };
 
     getUserDetails();
-  }, []);
+  }, []));
 
   const handleNewsLetterChange = async value => {
     try {
@@ -120,10 +121,10 @@ const ViewAccount = ({navigation}) => {
       </View>
       <View style={styles.separator} />
       <Button 
-        title="Change Email"
+        title="Change your details"
         style={styles.button}
         // update on press event handler after change password is generated
-        onPress={() => {navigation.navigate("ChangeUserDetails")}}
+        onPress={() => {navigation.navigate("ChangeUserDetails", {userDetails: userData, userEmail: auth().currentUser.email})}}
         
       />
       <Button 

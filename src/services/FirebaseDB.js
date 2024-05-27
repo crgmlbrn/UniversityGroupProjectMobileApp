@@ -1,4 +1,5 @@
 import firestore from '@react-native-firebase/firestore';
+import auth from "@react-native-firebase/auth";
 
 export const saveDetailsToDB = async (userId, userDetails) => {
   try {
@@ -30,6 +31,29 @@ export const updateNewsletterPreference = async (userId, preference) => {
     console.log('Newsletter preference updated successfully');
   } catch (error) {
     console.error('Error updating newsletter preference:', error);
+    throw error;
+  }
+};
+
+
+
+
+export const updateUserDetails = async (userId, userDetails) => {
+  try {
+    const currentUser = auth().currentUser;
+
+    if (userDetails.email && currentUser.email !== userDetails.email) {
+      await currentUser.updateEmail(userDetails.email);
+    }
+
+    await firestore().collection('users').doc(userId).update({
+      height: userDetails.height,
+      weight: userDetails.weight,
+    });
+
+    console.log('User details updated successfully');
+  } catch (error) {
+    console.error('Error updating user details:', error);
     throw error;
   }
 };
@@ -97,3 +121,34 @@ export const fetchPersonalTrainers = async () => {
     throw error;
   }
 };
+
+export const approvePTApplication = async (userId) => {
+  try {
+    await firestore().collection('users').doc(userId).update({
+      role: 'PT',
+      appliedForPT: false
+    });
+    console.log('PT application approved successfully');
+  } catch (error) {
+    console.error('Error approving PT application:', error);
+    throw error;
+  }
+};
+
+export const rejectPTApplication = async (userId) => {
+  try {
+    await firestore().collection('users').doc(userId).update({
+      appliedForPT: false,
+      description: firestore.FieldValue.delete(),
+      speciality: firestore.FieldValue.delete(),
+      location: firestore.FieldValue.delete()
+    });
+    console.log('PT application rejected and fields deleted successfully');
+  } catch (error) {
+    console.error('Error rejecting PT application:', error);
+    throw error;
+  }
+};
+
+
+

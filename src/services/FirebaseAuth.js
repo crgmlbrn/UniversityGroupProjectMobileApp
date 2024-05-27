@@ -6,7 +6,7 @@ export const signUpWithEmailAndPassword = async (email, password, role) => {
     const userCredential = await auth().createUserWithEmailAndPassword(email, password);
     const userId = userCredential.user.uid;
 
-    await firestore().collection('users').doc(userId).set({ role: role }, { merge: true });
+    await firestore().collection('users').doc(userId).set({ role: role, email: email }, { merge: true });
 
     console.log('New user registered successfully');
     return userCredential;
@@ -39,6 +39,30 @@ export const logoutUser = async () => {
   } catch (error) {
     console.error('Error logging out:', error);
     throw error;
+  }
+};
+
+export const updatePassword = async (newPassword) => {
+  try {
+    const user = auth().currentUser;
+    await user.updatePassword(newPassword);
+    console.log('Password updated successfully');
+  } catch (error) {
+    console.error('Error updating password:', error);
+    throw error;
+  }
+};
+
+export const reauthenticateUser = async (currentPassword) => {
+  const user = auth().currentUser;
+  const credential = auth.EmailAuthProvider.credential(user.email, currentPassword);
+
+  try {
+    await user.reauthenticateWithCredential(credential);
+    return true;
+  } catch (error) {
+    console.error('Error re-authenticating user:', error);
+    return false;
   }
 };
 

@@ -21,7 +21,7 @@ import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
 import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
 import ViewGoals from './src/screens/ViewGoals';
 import AddGoal from './src/screens/AddGoal';
-import ChangePassword from './src/screens/ChangePasswordScreen';
+import ChangePassword from './src/screens/ChangePasswordForm';
 import ChangeUserDetails from './src/screens/ChangeUserDetails';
 import ViewGoalDetails from './src/screens/ViewGoalDetails';
 
@@ -33,6 +33,9 @@ import PTDetails from './src/screens/PTDetails';
 import AdminControls from './src/screens/admin/AdminControls';
 import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
+
+//to test
+import EmailForm from './src/screens/admin/EmailForm';
 
 
 
@@ -95,6 +98,7 @@ function App() {
             <Stack.Screen name="AdminControls" component={AdminControls} />
             <Stack.Screen name="UserDetails" component={UserDetails} />
             <Stack.Screen name="ViewUserList" component={ViewUserList} />
+            <Stack.Screen name="EmailForm" component={EmailForm}/>
           </>
         )}
       </Stack.Navigator>

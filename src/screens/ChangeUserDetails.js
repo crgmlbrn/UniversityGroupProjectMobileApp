@@ -3,16 +3,16 @@
 import React, {useState} from "react";
 import {Text, View, ScrollView, Button} from 'react-native';
 import styles from "../styles/ChangeUserDetailsStyle"
-import ChangeEmailComponent from "../components/ChangeUserDetailsForm";
+import ChangeUserDetailsForm from "../components/ChangeUserDetailsForm";
 
 
-const ChangeUserDetails = () => {
+const ChangeUserDetails = ({route, navigation}) => {
 
 
     return (
         <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.container}>
-        <ChangeEmailComponent />
+        <ChangeUserDetailsForm navigation={navigation} route={route}/>
         </View>
         </ScrollView>
     )
