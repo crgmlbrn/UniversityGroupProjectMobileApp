@@ -178,13 +178,13 @@ const handleSaveTemplate = () => {
         </View>
 
         <View style={styles.addExerciseWrapper}>
-            <TouchableOpacity onPress={() => {handleAddCardio(); handleBlur('exerciseList', exerciseList);}}>
+            <TouchableOpacity onPress={() => {handleAddCardio();}}>
             <View style={styles.addButton}>
                 <Text style={styles.type}>Cardio</Text>
             </View>
             </TouchableOpacity>
 
-            <TouchableOpacity onPress={() => {handleAddResistance(); handleBlur('exerciseList', exerciseList);}}>
+            <TouchableOpacity onPress={() => {handleAddResistance();}}>
             <View style={styles.addButton}>
                 <Text style={styles.type}>Resistance</Text>
             </View>
