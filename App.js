@@ -22,7 +22,7 @@ import PastWorkoutDetail from './src/screens/breakdown/PastWorkoutDetail';
 import ViewGoals from './src/screens/breakdown/goals/ViewGoals';
 import AddGoal from './src/screens/breakdown/goals/AddGoal';
 import ChangePassword from './src/screens/account/ChangePasswordForm';
-import ChangeUserDetails from './src/screens/account/ChangeUserDetails';
+import ChangeUserDetails from './src/screens/account/ChangeUserDetailsForm';
 import ViewGoalDetails from './src/screens/breakdown/goals/ViewGoalDetails';
 
 // Import PT-related screens
@@ -84,7 +84,7 @@ function App() {
         <Stack.Screen name="MainTab" component={MainTab} />
         <Stack.Screen name="TemplateDetails" component={TemplateDetails} />
         <Stack.Screen name="PastWorkoutScreen" component={PastWorkoutScreen} />
-        <Stack.Screen name="PastWorkoutDetail" component={PastWorkoutDetail} />
+        <Stack.Screen name="PastWorkoutDetails" component={PastWorkoutDetail} />
         <Stack.Screen name="ViewGoals" component={ViewGoals} />
         <Stack.Screen name="ViewGoalDetails" component={ViewGoalDetails} />
         <Stack.Screen name="AddGoal" component={AddGoal} />

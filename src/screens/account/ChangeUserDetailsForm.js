@@ -8,7 +8,7 @@ import { reauthenticateUser } from '../../services/FirebaseAuth';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../../components/CustomAlert';
 
-const ChangeUserDetailsForm = ({route, navigation}) => {
+const ChangeUserDetails = ({route, navigation}) => {
   const {userDetails, userEmail} = route.params;
   const [email, setEmail] = useState('');
   const [weight, setWeight] = useState('');
@@ -187,4 +187,4 @@ const ChangeUserDetailsForm = ({route, navigation}) => {
   );
 };
 
-export default ChangeUserDetailsForm;
+export default ChangeUserDetails;
