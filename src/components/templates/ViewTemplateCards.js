@@ -6,7 +6,7 @@ import templates from "../../assests/templates.json"
 import Card from "./TemplateCard";
 import styles from "../../styles/TemplateCardStyles";
 
-const ShowTemplateCards = () => {
+const ShowTemplateCards = ({templates}) => {
     
     return (
         <View>
