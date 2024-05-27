@@ -4,6 +4,7 @@ import styles from '../../styles/AdminControlsStyles';
 import { fetchUserDetails } from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../../components/CustomAlert';
+import { logoutUser } from '../../services/FirebaseAuth'; // Import logoutUser function
 
 const AdminControls = ({ navigation }) => {
   const [userData, setUserData] = useState(null);
@@ -32,6 +33,17 @@ const AdminControls = ({ navigation }) => {
 
     getUserDetails();
   }, []);
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      navigation.navigate('Login');
+    } catch (error) {
+      console.error('Error logging out:', error);
+      setAlertMessage('Failed to log out');
+      setAlertVisible(true);
+    }
+  };
 
   if (loading) {
     return (
@@ -78,6 +90,9 @@ const AdminControls = ({ navigation }) => {
         </View>
         <View style={styles.button}>
           <Button title="Send Emails" onPress={() => navigation.navigate('EmailForm')} />
+        </View>
+        <View style={styles.button}>
+          <Button title="Logout" onPress={handleLogout} />
         </View>
       </View>
       <CustomAlert
