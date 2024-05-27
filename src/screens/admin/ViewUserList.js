@@ -7,29 +7,6 @@ import ViewUserListStyles from '../../styles/ViewUserListStyles';
 import { fetchUsers } from '../../services/FirebaseAdmin';
 import CustomAlert from '../../components/CustomAlert';
 
-
-// const users = [
-//   {
-//     email: 'user1@example.com',
-//     name: 'User One',
-//     creationTime: '2023-01-01',
-//     isPTApplication: true,
-//   },
-//   {
-//     email: 'user2@example.com',
-//     name: 'User Two',
-//     creationTime: '2023-02-01',
-//     isPTApplication: false,
-//   },
-//   {
-//     email: 'user3@example.com',
-//     name: 'User Three',
-//     creationTime: '2023-03-01',
-//     isPTApplication: true, // New user who applied for PT
-//   },
-//   // Add more users here
-// ];
-
 const ViewUserList = ({navigation}) => {
   const [filteredUsers, setFilteredUsers] = useState(users);
   const [users, setUsers] = useState([]);
