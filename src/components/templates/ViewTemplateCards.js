@@ -6,8 +6,8 @@ import templates from "../../assests/templates.json"
 import Card from "./TemplateCard";
 import styles from "../../styles/TemplateCardStyles";
 
-const ShowTemplateCards = ({templates}) => {
-    
+const ShowTemplateCards = ({templates, navigation}) => {
+    console.log('TEMPLATES PASSED IN LIST TEMPLATES: ', templates)
     return (
         <View>
         <ScrollView>
@@ -15,7 +15,7 @@ const ShowTemplateCards = ({templates}) => {
             <Card
                 key={index}
                 template={template}
-                //navigation={navigation}
+                navigation={navigation}
                 />
 
         ))}
