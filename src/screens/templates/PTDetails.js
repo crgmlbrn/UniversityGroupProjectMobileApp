@@ -34,7 +34,7 @@ const PTDetails = ({route, navigation}) => {
             <ScrollView contentContainerStyle={styles.drawer}>
                 <Text style={styles.drawerTitle}>Browse Templates</Text>
                 
-                    <ShowTemplateCards navigation={navigation} templates={templates}/>
+                    <ShowTemplateCards navigation={navigation} templates={templates} fromPT={true}/>
                 
                 
                 <Text>This is the end of templates.</Text>
