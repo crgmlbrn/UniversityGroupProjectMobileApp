@@ -24,9 +24,11 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
+    alignItems: 'center',
     width: 300,
   },
   label: {
+    flex: 1,
     color: 'black',
   },
   separator: {
@@ -36,6 +38,8 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   input: {
+    
+    padding: 8,
     height: 40,
     width: '50%',
     borderColor: '#FFA500',
