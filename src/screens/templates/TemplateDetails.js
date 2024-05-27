@@ -3,7 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import ViewExerciseList from '../../components/pastWorkout/ViewExerciseList';
 import styles from '../../styles/TemplateDetailsStyles';
 
-const TemplateDetails = ({ route }) => {
+const TemplateDetails = ({ route, navigation }) => {
     const { template } = route.params;
 
     const handleFollow = () => {
