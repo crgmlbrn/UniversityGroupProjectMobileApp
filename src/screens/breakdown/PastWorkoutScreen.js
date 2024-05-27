@@ -1,22 +1,70 @@
 // Made by Craig and Harvey
 // Purpose: To create a title that says Past Workouts to be viewed by the User
-import React from "react";
-import { Text, View, ScrollView } from "react-native";
-import styles from "../../styles/PastWorkoutsStyles";
-import workouts from "../../assests/workouts.json"
-import PastWorkoutCardList from "../../components/pastWorkout/PastWorkoutCardList";
+import React, {useState, useCallback} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
+import {Text, View, ScrollView} from 'react-native';
+import styles from '../../styles/PastWorkoutsStyles';
+// import workouts from '../../assests/workouts.json';
+import PastWorkoutCardList from '../../components/pastWorkout/PastWorkoutCardList';
+import {fetchWorkouts} from '../../services/FirebaseDB';
+import auth from '@react-native-firebase/auth';
 
 
-const PastWorkoutScreen =({navigation}) => {
-    
+const PastWorkoutScreen = ({navigation}) => {
+  const [workouts, setWorkouts] = useState([]);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      const loadWorkouts = async () => {
+        try {
+          const currentUser = auth().currentUser;
+          if (currentUser) {
+            const fetchedWorkouts = await fetchWorkouts(currentUser.uid);
+            setWorkouts(fetchedWorkouts);
+            console.log(workouts);
+          } else {
+            throw new Error('No user is currently logged in');
+          }
+        } catch (err) {
+          setError(err.message);
+          console.error('Error loading workouts:', err);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      loadWorkouts();
+    }, []),
+  );
+
+  if (loading) {
     return (
-    <View>
-        <ScrollView>
-            <Text style={styles.title}>Past Workouts</Text>
-            <PastWorkoutCardList navigation={navigation} workouts={workouts}/>
-        </ScrollView>
-    </View>
+      <View style={styles.loadingContainer}>
+        <Text>Loading...</Text>
+      </View>
     );
-}
+  }
+
+  if (error) {
+    return (
+      <View style={styles.errorContainer}>
+        <Text>{error}</Text>
+      </View>
+    );
+  }
+
+  return (
+    <View>
+      <ScrollView>
+        <Text style={styles.title}>Past Workouts</Text>
+        <PastWorkoutCardList navigation={navigation} workouts={workouts} />
+      </ScrollView>
+    </View>
+  );
+};
 
 export default PastWorkoutScreen;
