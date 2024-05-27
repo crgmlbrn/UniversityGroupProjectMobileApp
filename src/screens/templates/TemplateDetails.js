@@ -29,9 +29,6 @@ const TemplateDetails = ({ route, navigation }) => {
           }
     };
 
-    const handleLogWorkout = () => {
-        // Handle log workout logic
-    };
 
     return (
         <ScrollView contentContainerStyle={styles.container}>
@@ -45,7 +42,7 @@ const TemplateDetails = ({ route, navigation }) => {
             </TouchableOpacity>
             }
 
-            <TouchableOpacity style={styles.button} onPress={handleLogWorkout}>
+            <TouchableOpacity style={styles.button} onPress={()=> navigation.navigate('LogWorkout', { template })}>
                 <Text style={styles.buttonText}>Log as Workout</Text>
             </TouchableOpacity>
             <CustomAlert
