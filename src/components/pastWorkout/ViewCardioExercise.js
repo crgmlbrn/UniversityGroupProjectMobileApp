@@ -3,12 +3,12 @@ import { View, Text } from "react-native";
 import { Card } from 'react-native-elements';
 import { styles } from '../../styles/PastWorkoutStyles.js';
 
-const ViewWorkoutCardio = ({exercise, num}) => {
+const ViewCardioExercise = ({exercise, num}) => {
     return (
         <Card style={styles.card}>
             <View style={styles.name}>
                 <Text style={styles.number}>{num+1}</Text>
-                <Text style={styles.itemName}>{exercise.name}</Text>
+                <Text style={styles.itemName}>{exercise.title}</Text>
             </View>
             <View style={styles.body}>
                 <View style={styles.bodyRow}>
@@ -16,7 +16,7 @@ const ViewWorkoutCardio = ({exercise, num}) => {
                     <Text style={styles.exerciseText}>Time: {exercise.time} mins</Text>
                 </View>
                 <View style={styles.bodyRow}>
-                    <Text style={styles.exerciseText}>Heart Rate: {exercise.heartRate} bpm</Text>
+                    <Text style={styles.exerciseText}>Heart Rate: {exercise.heartrate} bpm</Text>
                     <Text style={styles.exerciseText}>Calories: {exercise.calories} kcal</Text>
                 </View>
             </View>
@@ -24,4 +24,4 @@ const ViewWorkoutCardio = ({exercise, num}) => {
     )
 }
 
-export default ViewWorkoutCardio;
+export default ViewCardioExercise;

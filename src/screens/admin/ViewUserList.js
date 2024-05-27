@@ -39,8 +39,8 @@ const ViewUserList = ({navigation}) => {
 
   const handleSearch = query => {
     const searchQuery = query.toLowerCase();
-    const filtered = users.filter(user =>
-      user['name'].toLowerCase().includes(searchQuery)
+    const filtered = users.filter((user) =>
+      user['name'].toLowerCase().includes(searchQuery) || (String(user['email'])).includes(searchQuery)
     );
     setTempList(filtered);
   };
@@ -64,18 +64,6 @@ const ViewUserList = ({navigation}) => {
     <View style={ViewUserListStyles.container}>
       <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
       <ScrollView>
-        {/* {filteredUsers.map((user, index) => (
-          <UserCard
-            key={index}
-            user={user}
-            onPress={() =>
-              navigation.navigate('UserDetails', {
-                detail: user,
-                isPTApplication: user.isPTApplication,
-              })
-            }
-          />
-        ))} */}
         {tempList.length > 0 ? (
         tempList.map((user, index) => (
           <UserCard key={index} user={user} navigation={navigation} onPress={() =>

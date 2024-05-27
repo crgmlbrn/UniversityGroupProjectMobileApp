@@ -34,6 +34,7 @@ import AdminControls from './src/screens/admin/AdminControls';
 import UserDetails from './src/screens/admin/UserDetails';
 import ViewUserList from './src/screens/admin/ViewUserList';
 import EmailForm from './src/screens/admin/EmailForm';
+import ViewPTApplication from './src/screens/admin/ViewPTApplication'
 
 
 
@@ -73,7 +74,7 @@ function MainTab() {
 }
 
 function App() {
-  const admin = false;
+  const admin = true;
   console.log('Rendering App, admin:', admin);
   return (
     <NavigationContainer>
@@ -98,6 +99,7 @@ function App() {
             <Stack.Screen name="UserDetails" component={UserDetails} />
             <Stack.Screen name="ViewUserList" component={ViewUserList} />
             <Stack.Screen name="EmailForm" component={EmailForm}/>
+            <Stack.Screen name="ViewPTApplication" component={ViewPTApplication}/>
           </>
         )}
       </Stack.Navigator>

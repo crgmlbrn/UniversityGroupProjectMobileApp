@@ -1,44 +1,42 @@
 import React from "react";
-import { View, Alert, TouchableOpacity} from "react-native";
+import { View, Alert, TouchableOpacity, ScrollView} from "react-native";
 import ResistanceExercise from './restisanceExercise.js';
 import CardioExercise from './cardioExercise.js';
 import { styles } from "../../styles/TrackingStyles.js";
 
 
-const ExerciseList = (props) => {
+const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleBlur}) => {
   const handleRemoveExercise = (index) => {
-      let itemsCopy = [...props.exerciseItems];
+      let itemsCopy = [...exerciseList];
       itemsCopy.splice(index, 1);
-      props.setExerciseItems(itemsCopy)
+      setExerciseList(itemsCopy)
     }
-  
-    const handleDigitOnly = (text) => {
-      const digitOnlyRegex = /^[0-9]*\.?[0-9]*$/;
-  
-      if (!digitOnlyRegex.test(text)) {
-      Alert.alert(
-          'Invalid Input',
-          'Please enter digits only.',
-          [{text: 'OK'}]);
-      }
-  };
+
+  const updateExercise = (index, updatedExercise) => {
+    //Receives updated exercise from child component, and updates the value stored within the exerciseList attribute of workout
+    const newExerciseList = [...exerciseList];
+    newExerciseList[index] = updatedExercise;
+    setExerciseList(newExerciseList);
+};
 
     return (
+      <ScrollView>
         <View style={styles.items}>
             {
-              props.exerciseItems.map((type, index) => {
-                if (type == 'cardio'){
+              exerciseList.map((exercise, index) => {
+                if (exercise.type == 'cardio'){
                   return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }}>
-                    <CardioExercise handleDigitOnly={handleDigitOnly} num={index} />
+                    <CardioExercise num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} errors={errors} setErrors={setErrors} handleBlur={handleBlur}/>
                   </TouchableOpacity>}
                 else {
-                  return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }}>
-                    <ResistanceExercise handleDigitOnly={handleDigitOnly} num={index} />
+                  return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }} >
+                    <ResistanceExercise num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} errors={errors} setErrors={setErrors} handleBlur={handleBlur}/>
                   </TouchableOpacity>
                 }
               })
             }
           </View>
+        </ScrollView>
     )
 }
 
