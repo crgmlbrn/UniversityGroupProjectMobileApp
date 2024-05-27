@@ -28,6 +28,7 @@ const RecordWorkout = ({route, navigation}) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
+  // TODO: change so that it updates when template is received.
   useEffect(() => {
     setTitle(template.title || '');
     setLocation('');
@@ -37,7 +38,7 @@ const RecordWorkout = ({route, navigation}) => {
     setErrors({});
     setAlertVisible(false);
     setAlertMessage('');
-  }, [template]);
+  }, []);
 
 
   const handleAddCardio = () => {
