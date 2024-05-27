@@ -1,10 +1,10 @@
 import { StyleSheet } from "react-native";
-import { rhinestoneGrey, crackedPepper, marineBlue, seaSerpent, skyBlue, lycheeRed } from '../assests/colors.js';
+import { mintGreen, raisinBlack, marineBlue, steelBlue, lavenderBlush, peach } from '../assests/colors.js';
 
 export const styles = StyleSheet.create({
     //styling for exercise components
     name: {
-        backgroundColor: seaSerpent,
+        backgroundColor: steelBlue,
         paddingHorizontal: 10,
         paddingVertical: 10,
         flexDirection: 'row',
@@ -13,14 +13,14 @@ export const styles = StyleSheet.create({
     number: {
         width: 20,
         paddingVertical: 14,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold',
         textAlign: 'center'
     },
     itemName: {
         width: 150,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold'
     },
@@ -28,15 +28,15 @@ export const styles = StyleSheet.create({
         width: 20,
         height: 20,
         borderRadius: 10,
-        backgroundColor: lycheeRed,
-        color: rhinestoneGrey,
+        backgroundColor: peach,
+        color: mintGreen,
         fontSize: 14,
         fontWeight: 'bold',
         textAlign: 'center',
     },
     body: {
         flexDirection: 'column',
-        backgroundColor: skyBlue,
+        backgroundColor: lavenderBlush,
         padding: 10
     },
     bodyRow: {
@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     },
     input: {
         width: 90,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light',
         textAlign: 'center'
@@ -58,11 +58,11 @@ export const styles = StyleSheet.create({
         width: 20,
         height: 20,
         borderRadius: 10,
-        backgroundColor: lycheeRed,
+        backgroundColor: peach,
         zIndex: 1000
     },
     buttonLabel:{
-        color: rhinestoneGrey,
+        color: mintGreen,
         fontSize: 14,
         fontWeight: 'bold',
         textAlign: 'center'
@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
       },
     container: {
         height: '100%',
-        backgroundColor: rhinestoneGrey
+        backgroundColor: mintGreen
       },
     Wrapper: {
         paddingTop: 80,
@@ -85,39 +85,39 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
-        backgroundColor: rhinestoneGrey,
+        backgroundColor: mintGreen,
         paddingVertical: 10
       },
     textInput: {
         width: 320,
         paddingHorizontal: 15,
-        borderColor: crackedPepper,
+        borderColor: raisinBlack,
         borderWidth: 1,
         borderRadius: 5,
         textAlignVertical: 'top',
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold'
     },
     workoutTitle:{
-          backgroundColor: skyBlue,
+          backgroundColor: lavenderBlush,
           paddingHorizontal: 15,
           width: 200,
-          borderColor: crackedPepper,
+          borderColor: raisinBlack,
           borderWidth: 1,
           borderRadius: 5,
-          color: crackedPepper,
+          color: raisinBlack,
           fontSize: 14,
           fontWeight: 'bold'
       },
     workoutLocation:{
-        backgroundColor: skyBlue,
+        backgroundColor: lavenderBlush,
         paddingHorizontal: 15,
         width: 120,
-        borderColor: crackedPepper,
+        borderColor: raisinBlack,
         borderWidth: 1,
         borderRadius: 5,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
       },
@@ -128,19 +128,19 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
-        backgroundColor: rhinestoneGrey,
+        backgroundColor: mintGreen,
         paddingVertical:10
     },
     addButton: {
         width: 80,
         height: 60,
-        backgroundColor: lycheeRed,
+        backgroundColor: peach,
         borderRadius: 30,
         justifyContent: 'center',
         alignItems: 'center'
     },
     type: {
-        color: rhinestoneGrey,
+        color: mintGreen,
         fontSize: 14,
         fontWeight: 'bold'
     },
@@ -151,13 +151,13 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
-        backgroundColor: rhinestoneGrey,
+        backgroundColor: mintGreen,
         paddingVertical: 10
     },
     SaveButton: {
         width: 150,
         height: 60,
-        backgroundColor: lycheeRed,
+        backgroundColor: peach,
         borderRadius: 30,
         justifyContent: 'center',
         alignItems: 'center'
