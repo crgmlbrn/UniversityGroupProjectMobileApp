@@ -20,8 +20,7 @@ const ViewPastWorkout = ({ workout }) => {
                     <Text style={styles.workoutDescription}>{workout["description"]}</Text>
                     <Text style={styles.workoutDetails}>{workout["location"]}</Text>
                 </View>
-
-                    <ViewExerciseList exercises={workout["exercises"]} />
+                    <ViewExerciseList exercises={workout.exerciseList} />
             </View>
         </View>
     );
