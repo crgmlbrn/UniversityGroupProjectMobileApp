@@ -1,3 +1,5 @@
+// Made by Craig
+// Purpose: Create a field to be input as an excercise log to be viewed by the User
 import React from "react";
 import { View } from "react-native";
 import ViewPastWorkout from "../../components/pastWorkout/viewPastWorkout";

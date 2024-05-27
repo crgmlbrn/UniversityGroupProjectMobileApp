@@ -1,3 +1,5 @@
+// Code made by Maulish
+// Purpose: To save, Fetch and Log user details
 import firestore from '@react-native-firebase/firestore';
 import auth from "@react-native-firebase/auth";
 
