@@ -37,14 +37,16 @@ const ViewUserList = ({ navigation }) => {
 
   const handleSearch = (query) => {
     const searchQuery = query.toLowerCase();
-    const filtered = users.filter((user) =>
-      user['name'].toLowerCase().includes(searchQuery)
-    );
+    const filtered = users.filter((user) => {
+      const name = user.name ? user.name.toLowerCase() : '';
+      const email = user.email ? user.email.toLowerCase() : '';
+      return name.includes(searchQuery) || email.includes(searchQuery);
+    });
     setTempList(filtered);
   };
 
   const handleFilter = () => {
-    const filtered = users.filter((user) => user['appliedForPT'] === true);
+    const filtered = users.filter((user) => user.appliedForPT === true);
     setTempList(filtered);
   };
 
@@ -70,7 +72,7 @@ const ViewUserList = ({ navigation }) => {
               onPress={() =>
                 navigation.navigate('UserDetails', {
                   detail: user,
-                  appliedForPT: user['appliedForPT'],
+                  appliedForPT: user.appliedForPT,
                 })
               }
             />

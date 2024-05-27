@@ -22,8 +22,14 @@ const SearchBar = ({ onSearch, onFilter }) => {
                 onChangeText={setQuery}
                 placeholderTextColor="black"
             />
-            <Button title="Search" onPress={handleSearch} />
-            <Button title="Filter PT Applications" onPress={handleFilter} />
+            <View style={styles.buttonContainer}>
+                <View style={styles.button}>
+                    <Button title="Search" onPress={handleSearch} />
+                </View>
+                <View style={styles.button}>
+                    <Button title="Filter PT " onPress={handleFilter} />
+                </View>
+            </View>
         </View>
     );
 };
