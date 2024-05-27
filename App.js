@@ -72,7 +72,7 @@ function MainTab() {
 }
 
 function App() {
-  const admin = false;
+  const admin = true;
   console.log('Rendering App, admin:', admin);
   return (
     <NavigationContainer>

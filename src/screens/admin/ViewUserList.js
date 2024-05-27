@@ -1,20 +1,19 @@
-import React, {useCallback , useState} from 'react';
-import {View, ScrollView, Text} from 'react-native';
-import {useFocusEffect} from '@react-navigation/native'
+import React, { useCallback, useState } from 'react';
+import { View, ScrollView, Text, ActivityIndicator } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import UserCard from '../../components/admin/UserCard';
 import SearchBar from '../../components/admin/SearchBar';
 import ViewUserListStyles from '../../styles/ViewUserListStyles';
 import { fetchUsers } from '../../services/FirebaseAdmin';
 import CustomAlert from '../../components/CustomAlert';
 
-const ViewUserList = ({navigation}) => {
-  const [filteredUsers, setFilteredUsers] = useState(users);
+const ViewUserList = ({ navigation }) => {
+  const [filteredUsers, setFilteredUsers] = useState([]);
   const [users, setUsers] = useState([]);
   const [tempList, setTempList] = useState([]);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
   const [loading, setLoading] = useState(true);
-
 
   useFocusEffect(
     useCallback(() => {
@@ -35,26 +34,24 @@ const ViewUserList = ({navigation}) => {
       handleFetchUsers();
     }, [])
   );
-  
 
-  const handleSearch = query => {
+  const handleSearch = (query) => {
     const searchQuery = query.toLowerCase();
-    const filtered = users.filter(user =>
+    const filtered = users.filter((user) =>
       user['name'].toLowerCase().includes(searchQuery)
     );
     setTempList(filtered);
   };
 
   const handleFilter = () => {
-    console.log("PT BUTTON HANDLER ACTIVATED")
-    const filtered = users.filter(user => user['appliedForPT'] === true);
+    const filtered = users.filter((user) => user['appliedForPT'] === true);
     setTempList(filtered);
-    console.log(tempList);
   };
 
   if (loading) {
     return (
-      <View>
+      <View style={ViewUserListStyles.loadingContainer}>
+        <ActivityIndicator size="large" color="#0000ff" />
         <Text>Loading...</Text>
       </View>
     );
@@ -62,37 +59,30 @@ const ViewUserList = ({navigation}) => {
 
   return (
     <View style={ViewUserListStyles.container}>
-      <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
+      <SearchBar onSearch={handleSearch} onFilter={handleFilter} style={ViewUserListStyles.searchBar} />
       <ScrollView>
-        {/* {filteredUsers.map((user, index) => (
-          <UserCard
-            key={index}
-            user={user}
-            onPress={() =>
-              navigation.navigate('UserDetails', {
-                detail: user,
-                isPTApplication: user.isPTApplication,
-              })
-            }
-          />
-        ))} */}
         {tempList.length > 0 ? (
-        tempList.map((user, index) => (
-          <UserCard key={index} user={user} navigation={navigation} onPress={() =>
-            navigation.navigate('UserDetails', {
-              detail: user,
-              appliedForPT: user['appliedForPT'],
-            })
-          }/>
-        ))
-      ) : (
-        <Text>No users found</Text>
-      )}
+          tempList.map((user, index) => (
+            <UserCard
+              key={index}
+              user={user}
+              navigation={navigation}
+              onPress={() =>
+                navigation.navigate('UserDetails', {
+                  detail: user,
+                  appliedForPT: user['appliedForPT'],
+                })
+              }
+            />
+          ))
+        ) : (
+          <Text>No users found</Text>
+        )}
         <CustomAlert
-        visible={alertVisible}
-        message={alertMessage}
-        onClose={() => setAlertVisible(false)}
-      />
+          visible={alertVisible}
+          message={alertMessage}
+          onClose={() => setAlertVisible(false)}
+        />
       </ScrollView>
     </View>
   );
