@@ -309,3 +309,59 @@ export const fetchWorkouts = async (userId) => {
     throw error;
   }
 };
+
+
+export const fetchTemplates = async (userId) => {
+  try {
+    const templatesSnapshot = await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('templates')
+      .get();
+
+    const templates = [];
+    for (const doc of templatesSnapshot.docs) {
+      const template = { id: doc.id, ...doc.data() };
+
+
+      const exercisesSnapshot = await firestore()
+        .collection('users')
+        .doc(userId)
+        .collection('templates')
+        .doc(template.id)
+        .collection('exercises')
+        .get();
+
+      const exercises = [];
+      for (const exerciseDoc of exercisesSnapshot.docs) {
+        const exercise = { id: exerciseDoc.id, ...exerciseDoc.data() };
+
+
+        if (exercise.type === 'rt') {
+          const setsSnapshot = await firestore()
+            .collection('users')
+            .doc(userId)
+            .collection('templates')
+            .doc(template.id)
+            .collection('exercises')
+            .doc(exercise.id)
+            .collection('sets')
+            .get();
+
+          const sets = setsSnapshot.docs.map(setDoc => ({ id: setDoc.id, ...setDoc.data() }));
+          exercise.sets = sets;
+        }
+
+        exercises.push(exercise);
+      }
+
+      template.exerciseList = exercises;
+      templates.push(template);
+    }
+
+    return templates;
+  } catch (error) {
+    console.error('Error fetching templates:', error);
+    throw error;
+  }
+};
