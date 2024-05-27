@@ -127,7 +127,8 @@ const ChangeUserDetails = ({route, navigation}) => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.innerContainer}>
-        <View style={styles.box}>
+        <View style={styles.row}>
+          <Text style={styles.label}>Email Address</Text>
           <TextInput
             style={styles.input}
             placeholder="Email"
@@ -136,9 +137,11 @@ const ChangeUserDetails = ({route, navigation}) => {
             onBlur={() => handleBlur('email', email)}
             keyboardType="email-address"
           />
-          {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+          <Text></Text>
         </View>
-        <View style={styles.box}>
+        {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+        <View style={styles.row}>
+          <Text style={styles.label}>Weight</Text>
           <TextInput
             style={styles.input}
             placeholder="Weight"
@@ -147,9 +150,12 @@ const ChangeUserDetails = ({route, navigation}) => {
             onBlur={() => handleBlur('weight', weight)}
             keyboardType="numeric"
           />
-          {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
+          <Text style={styles.label}>kg</Text>
+          
         </View>
-        <View style={styles.box}>
+        {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
+        <View style={styles.row}>
+          <Text style={styles.label}>Height</Text>
           <TextInput
             style={styles.input}
             placeholder="Height"
@@ -158,6 +164,7 @@ const ChangeUserDetails = ({route, navigation}) => {
             onBlur={() => handleBlur('height', height)}
             keyboardType="numeric"
           />
+          <Text style={styles.label}>cm</Text>
           {errors.height && <Text style={styles.error}>{errors.height}</Text>}
         </View>
         <View style={styles.box}>

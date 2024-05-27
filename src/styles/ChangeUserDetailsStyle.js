@@ -22,6 +22,13 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     textTransform: 'uppercase',
   },
+  row: {
+    flexDirection: 'row',
+    width: 300,
+  },
+  label: {
+    color: 'black',
+  },
   separator: {
     width: '100%',
     height: 1,
@@ -30,7 +37,7 @@ const styles = StyleSheet.create({
   },
   input: {
     height: 40,
-    width: '100%',
+    width: '50%',
     borderColor: '#FFA500',
     borderWidth: 1,
     borderRadius: 10,
