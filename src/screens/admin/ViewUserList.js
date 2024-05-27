@@ -59,7 +59,7 @@ const ViewUserList = ({ navigation }) => {
 
   return (
     <View style={ViewUserListStyles.container}>
-      <SearchBar onSearch={handleSearch} onFilter={handleFilter} style={ViewUserListStyles.searchBar} />
+      <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
       <ScrollView>
         {tempList.length > 0 ? (
           tempList.map((user, index) => (
