@@ -126,8 +126,10 @@ const ChangeUserDetails = ({route, navigation}) => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <Text style={styles.title}>Change Personal info</Text>
       <View style={styles.innerContainer}>
-        <View style={styles.box}>
+        <View style={styles.row}>
+          <Text style={styles.label}>Email Address </Text>
           <TextInput
             style={styles.input}
             placeholder="Email"
@@ -136,9 +138,10 @@ const ChangeUserDetails = ({route, navigation}) => {
             onBlur={() => handleBlur('email', email)}
             keyboardType="email-address"
           />
-          {errors.email && <Text style={styles.error}>{errors.email}</Text>}
         </View>
-        <View style={styles.box}>
+        {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+        <View style={styles.row}>
+          <Text style={styles.label}>Weight(kg) </Text>
           <TextInput
             style={styles.input}
             placeholder="Weight"
@@ -147,9 +150,10 @@ const ChangeUserDetails = ({route, navigation}) => {
             onBlur={() => handleBlur('weight', weight)}
             keyboardType="numeric"
           />
-          {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
         </View>
-        <View style={styles.box}>
+        {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
+        <View style={styles.row}>
+          <Text style={styles.label}>Height(cm) </Text>
           <TextInput
             style={styles.input}
             placeholder="Height"
@@ -158,9 +162,10 @@ const ChangeUserDetails = ({route, navigation}) => {
             onBlur={() => handleBlur('height', height)}
             keyboardType="numeric"
           />
-          {errors.height && <Text style={styles.error}>{errors.height}</Text>}
         </View>
-        <View style={styles.box}>
+        {errors.height && <Text style={styles.error}>{errors.height}</Text>}
+        <View style={styles.row}>
+          <Text style={styles.label}>Password </Text>
           <TextInput
             style={styles.input}
             placeholder="Password"

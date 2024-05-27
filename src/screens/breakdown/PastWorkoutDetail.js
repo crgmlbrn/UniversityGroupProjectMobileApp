@@ -4,20 +4,21 @@ import React from "react";
 import { View } from "react-native";
 import ViewPastWorkout from "../../components/pastWorkout/viewPastWorkout";
 
-const PastWorkoutDetail = ({workout}) => {
-    const workout2 = {
-        workoutName: 'Chest, Shoulders, Bis',
-        date: '2024-05-21',
-        description: 'An intense workout focusing on chest, shoulders, and biceps.',
+const PastWorkoutDetail = ({route}) => {
+    //const {workout} = route.params;
+    const workout =  {
+        title: 'Biceps only',
+        date: '13/05/2024',
+        description: "Most fun I've had this week",
         location: 'Pure Gym',
-        exercises: [
-            { type: 'cardio', name: 'Treadmill', distance: 10, time: 10, heartRate: 10, calories: 10 },
-            { type: 'resistance', name: 'Bench Press', weights: [24, 24, 22], reps: [8, 8, 10] }
-        ]
+        exerciseList: [
+            {title: 'Bicep curls', type: 'rt', sets: [{weight: '10', reps: '8'}, {weight: '10', reps: '8'}, {weight: '10', reps: '8'}]},
+            {title: 'Running machine', type: 'cardio', distance: '1', time:'15', heartrate: '', calories: ''}
+        ],
     };
 
     return ( <View>
-        <ViewPastWorkout workout={workout2} />
+        <ViewPastWorkout workout={workout} />
     </View>);
 }
 
