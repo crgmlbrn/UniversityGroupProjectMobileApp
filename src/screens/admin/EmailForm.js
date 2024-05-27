@@ -51,7 +51,8 @@ const EmailForm = ({navigation}) => {
     if (Object.keys(newErrors).length === 0) {
       try {
         const users = await fetchUsers();
-        const recipients = users.map(user => ({email: user.email}));
+        const recipients = users.map(user => (user.newsletter === true && {email: user.email}));
+        console.log(recipients);
         await sendEmail(recipients, subject, message);
         setAlertMessage('Email sent successfully to all users');
         setAlertVisible(true);
