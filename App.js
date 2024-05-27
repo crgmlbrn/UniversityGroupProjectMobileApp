@@ -5,28 +5,28 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Image } from 'react-native';
 
 // Import essential screens
-import Breakdown from './src/screens/BreakdownScreen';
+import Breakdown from './src/screens/breakdown/BreakdownScreen';
 import LogWorkout from './src/screens/LogWorkout';
-import TemplateScreen from './src/screens/ViewTemplateScreen';
-import ViewAccount from './src/screens/ViewAccount';
+import TemplateScreen from './src/screens/templates/ViewTemplateScreen';
+import ViewAccount from './src/screens/account/ViewAccount';
 import TemplateDetails from './src/screens/TemplateDetails'; // <-- Import new screen
 
 // Import auth screens
-import LoginScreen from './src/screens/LoginScreen';
+import LoginScreen from './src/screens/auth/LoginScreen';
 import SignUpForm from './src/screens/SignUpForm';
-import UserDetailsForm from './src/screens/UserDetailsForm';
+import UserDetailsForm from './src/screens/auth/UserDetailsForm';
 
 // Import user-related screens
-import PastWorkoutScreen from './src/screens/PastWorkoutScreen';
-import PastWorkoutDetail from './src/screens/PastWorkoutDetail';
-import ViewGoals from './src/screens/ViewGoals';
-import AddGoal from './src/screens/AddGoal';
+import PastWorkoutScreen from './src/screens/breakdown/PastWorkoutScreen';
+import PastWorkoutDetail from './src/screens/breakdown/PastWorkoutDetail';
+import ViewGoals from './src/screens/breakdown/goals/ViewGoals';
+import AddGoal from './src/screens/breakdown/goals/AddGoal';
 import ChangePassword from './src/screens/ChangePasswordForm';
-import ChangeUserDetails from './src/screens/ChangeUserDetails';
-import ViewGoalDetails from './src/screens/ViewGoalDetails';
+import ChangeUserDetails from './src/screens/account/ChangeUserDetails';
+import ViewGoalDetails from './src/screens/breakdown/goals/ViewGoalDetails';
 
 // Import PT-related screens
-import PTFormScreen from './src/screens/PTFormScreen';
+import PTDetailsForm from './src/screens/account/PTDetailsForm';
 import PTDetails from './src/screens/PTDetails';
 
 // Import admin screens
@@ -91,7 +91,7 @@ function App() {
         <Stack.Screen name="AddGoal" component={AddGoal} />
         <Stack.Screen name="ChangePassword" component={ChangePassword} />
         <Stack.Screen name="ChangeUserDetails" component={ChangeUserDetails} />
-        <Stack.Screen name="PTDetailsForm" component={PTFormScreen} />
+        <Stack.Screen name="PTDetailsForm" component={PTDetailsForm} />
         <Stack.Screen name="PTDetails" component={PTDetails} />
         {admin && (
           <>

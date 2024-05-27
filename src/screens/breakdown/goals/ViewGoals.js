@@ -1,0 +1,61 @@
+// Created by Hal 180722370
+//Screen to display a list of goals related to the user, as well as a button that allows them to create a new goal. Will also contain some back end code to retrieve this list of
+//goals from the database
+import {Button, View, Text} from 'react-native';
+import React, {useState, useEffect} from 'react';
+import GoalStyles from '../../../styles/GoalStyles';
+import GoalList from '../../../components/breakdown/goals/GoalList';
+import {fetchGoals} from '../../../services/FirebaseDB';
+import auth from '@react-native-firebase/auth';
+
+const ViewGoals = ({navigation}) => {
+  const [goals, setGoals] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const getGoals = async () => {
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          const userGoals = await fetchGoals(currentUser.uid);
+          setGoals(userGoals);
+          console.log(userGoals);
+        } else {
+          throw new Error('No user is currently logged in');
+        }
+      } catch (error) {
+        console.error('Error fetching goals:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getGoals();
+  }, []);
+
+  if (loading) {
+    return (
+      <View>
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
+
+  return (
+    <View style={GoalStyles.container}>
+      <Text title="Goals" style={GoalStyles.screenHeader} />
+      <Button
+        title="Add new goal"
+        onPress={() => navigation.navigate('AddGoal')}
+        style={GoalStyles.button}
+      />
+      {goals.length > 0 ? (
+        <GoalList goals={goals} navigation={navigation} />
+      ) : (
+        <Text>No goals found</Text>
+      )}
+    </View>
+  );
+};
+
+export default ViewGoals;
