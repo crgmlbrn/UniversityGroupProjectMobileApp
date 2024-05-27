@@ -365,3 +365,38 @@ export const fetchTemplates = async (userId) => {
     throw error;
   }
 };
+
+export const deleteTemplate = async (userId, templateId) => {
+  try {
+
+    const templateRef = firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('templates')
+      .doc(templateId);
+
+
+    const exercisesSnapshot = await templateRef.collection('exercises').get();
+    const exerciseDeletions = exercisesSnapshot.docs.map(async (exerciseDoc) => {
+      const exerciseRef = templateRef.collection('exercises').doc(exerciseDoc.id);
+
+      
+      if (exerciseDoc.data().type === 'rt') {
+        const setsSnapshot = await exerciseRef.collection('sets').get();
+        const setDeletions = setsSnapshot.docs.map(setDoc => setDoc.ref.delete());
+        await Promise.all(setDeletions);
+      }
+
+
+      return exerciseRef.delete();
+    });
+
+    await Promise.all(exerciseDeletions);
+    await templateRef.delete();
+
+    console.log('FROM FIREBASEDB Template deleted successfully');
+  } catch (error) {
+    console.error('Error deleting template:', error);
+    throw error;
+  }
+};
