@@ -49,7 +49,6 @@ const styles = StyleSheet.create({
     },
     button: {
       backgroundColor: '#FFA500',
-      
       paddingVertical: 10,
       alignItems: 'center',
       width: 130,
@@ -58,6 +57,16 @@ const styles = StyleSheet.create({
       marginTop: 30,
       alignSelf: 'center',
   },
+  actbutton: {
+    backgroundColor: '#FEBD79',
+    paddingVertical: 10,
+    alignItems: 'center',
+    width: 130,
+    height: 50,
+    marginHorizontal: 0,
+    marginTop: 30,
+    alignSelf: 'center',
+},
   buttonText: {
     color: 'white',
     fontSize: 18,
