@@ -78,7 +78,7 @@ function App() {
   console.log('Rendering App, admin:', admin);
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'MainTab'} screenOptions={{ headerShown: false }}>
+      <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'Login'} screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="SignUp" component={SignUpForm} />
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm} />
