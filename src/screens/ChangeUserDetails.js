@@ -6,7 +6,7 @@ import styles from "../styles/ChangeUserDetailsStyle"
 import ChangeEmailComponent from "../components/ChangeUserDetailsForm";
 
 
-const ChangeEmail = () => {
+const ChangeUserDetails = () => {
 
 
     return (
@@ -18,4 +18,4 @@ const ChangeEmail = () => {
     )
 };
 
-export default ChangeEmail;
+export default ChangeUserDetails;
