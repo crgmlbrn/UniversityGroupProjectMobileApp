@@ -1,4 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   View,
   TextInput,
@@ -14,15 +15,30 @@ import auth from '@react-native-firebase/auth';
 import {addTemplateToUser, addWorkoutToUser} from '../../services/FirebaseDB';
 import CustomAlert from '../../components/CustomAlert';
 
-const RecordWorkout = () => {
-  const [title, setTitle] = useState('');
+const RecordWorkout = ({route, navigation}) => {
+  const template = route.params?.template || {};
+  console.log("TEMPLATE RECEIVED TO LOG WORKOUT: ", template);
+  
+  const [title, setTitle] = useState(template.title || '');
   const [location, setLocation] = useState('');
-  const [description, setDescription] = useState('');
-  const [exerciseList, setExerciseList] = useState([]);
+  const [description, setDescription] = useState(template.description || '');
+  const [exerciseList, setExerciseList] = useState(template.exerciseList || []);
   const [textHeight, setTextHeight] = useState(40);
   const [errors, setErrors] = useState({});
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
+
+  useEffect(() => {
+    setTitle(template.title || '');
+    setLocation('');
+    setDescription(template.description || '');
+    setExerciseList(template.exerciseList || []);
+    setTextHeight(40);
+    setErrors({});
+    setAlertVisible(false);
+    setAlertMessage('');
+  }, [template]);
+
 
   const handleAddCardio = () => {
     let newExercise = {
