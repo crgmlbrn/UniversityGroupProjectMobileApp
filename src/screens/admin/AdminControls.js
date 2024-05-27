@@ -1,22 +1,70 @@
-import React from 'react';
-import { View, Text, Button } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Button, ActivityIndicator } from 'react-native';
 import styles from '../../styles/AdminControlsStyles';
+import { fetchUserDetails } from '../../services/FirebaseDB';
+import auth from '@react-native-firebase/auth';
+import CustomAlert from '../../components/CustomAlert';
 
-const AdminControls = ({ navigation, admin }) => {
+const AdminControls = ({ navigation }) => {
+  const [userData, setUserData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+
+  useEffect(() => {
+    const getUserDetails = async () => {
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          const userDetails = await fetchUserDetails(currentUser.uid);
+          setUserData(userDetails);
+        } else {
+          setAlertMessage('No user is logged in currently!');
+          setAlertVisible(true);
+          throw new Error('No user is logged in currently!');
+        }
+      } catch (error) {
+        console.error('Error fetching user details:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getUserDetails();
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#0000ff" />
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
+
+  if (!userData) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.title}>Admin Dashboard</Text>
+        <Text>No user data available.</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Admin Dashboard</Text>
       <View style={styles.infoContainer}>
         <Text style={styles.label}>Name:</Text>
-        <Text style={styles.value}>{}</Text>
+        <Text style={styles.value}>{userData.name}</Text>
       </View>
       <View style={styles.infoContainer}>
         <Text style={styles.label}>Email:</Text>
-        <Text style={styles.value}>{}</Text>
+        <Text style={styles.value}>{userData.email}</Text>
       </View>
       <View style={styles.infoContainer}>
         <Text style={styles.label}>Role:</Text>
-        <Text style={styles.value}>{}</Text>
+        <Text style={styles.value}>{userData.role}</Text>
       </View>
       <View style={styles.buttonContainer}>
         <View style={styles.button}>
@@ -32,6 +80,11 @@ const AdminControls = ({ navigation, admin }) => {
           <Button title="Send Emails" onPress={() => navigation.navigate('EmailForm')} />
         </View>
       </View>
+      <CustomAlert
+        visible={alertVisible}
+        message={alertMessage}
+        onClose={() => setAlertVisible(false)}
+      />
     </View>
   );
 };
