@@ -46,6 +46,7 @@ function MainTab() {
   return (
     <Tab.Navigator initialRouteName='Breakdown'
       screenOptions={({ route }) => ({
+        headerShown: false,
         tabBarActiveTintColor: 'orange',
         tabBarInactiveTintColor: 'gray',
         tabBarIcon: ({ focused }) => {
