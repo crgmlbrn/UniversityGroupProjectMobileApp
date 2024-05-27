@@ -28,6 +28,7 @@ import ViewGoalDetails from './src/screens/breakdown/goals/ViewGoalDetails';
 // Import PT-related screens
 import PTDetailsForm from './src/screens/account/PTDetailsForm';
 import PTDetails from './src/screens/templates/PTDetails';
+import PTApplicationScreen from './src/screens/admin/ViewPTApplication';
 
 // Import admin screens
 import AdminControls from './src/screens/admin/AdminControls';
@@ -97,6 +98,7 @@ function App() {
             <Stack.Screen name="UserDetails" component={UserDetails} />
             <Stack.Screen name="ViewUserList" component={ViewUserList} />
             <Stack.Screen name="EmailForm" component={EmailForm}/>
+            <Stack.Screen name="ViewPTApplication" component={PTApplicationScreen} />
           </>
         )}
       </Stack.Navigator>
