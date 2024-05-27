@@ -11,7 +11,7 @@ import {format} from 'date-fns';
 import ExerciseList from './exerciseList';
 import {styles} from '../../styles/TrackingStyles';
 import auth from '@react-native-firebase/auth';
-import {addTemplateToUser} from '../../services/FirebaseDB';
+import {addTemplateToUser, addWorkoutToUser} from '../../services/FirebaseDB';
 import CustomAlert from '../../components/CustomAlert';
 
 const RecordWorkout = () => {
@@ -130,7 +130,7 @@ const RecordWorkout = () => {
     validate(field, value);
   };
 
-  const handleSaveWorkout = () => {
+  const handleSaveWorkout = async () => {
     let newErrors = validate('title', title);
 
     exerciseList.forEach((exercise, index) => {
@@ -147,7 +147,22 @@ const RecordWorkout = () => {
         description,
         exerciseList,
       };
-      console.log(newWorkout);
+
+      try {
+        const currentUser = auth().currentUser;
+        if (currentUser) {
+          await addWorkoutToUser(currentUser.uid, newWorkout);
+          setAlertMessage('Workout added successfully');
+          setAlertVisible(true);
+        } else {
+          setAlertMessage('No user is currently logged in');
+          setAlertVisible(true);
+        }
+      } catch (error) {
+        console.log('Error adding workout:', error);
+        setAlertMessage('Failed to add workout');
+        setAlertVisible(true);
+      }
     } else {
       console.log('Validation errors:', newErrors);
     }
@@ -286,6 +301,7 @@ const RecordWorkout = () => {
         />
       </View>
     </View>
+
   );
 };
 
