@@ -26,7 +26,7 @@ const TemplateDetails = ({ route }) => {
         <ScrollView contentContainerStyle={styles.container}>
             <Text style={styles.title}>{template.title}</Text>
             <Text style={styles.description}>{template.description}</Text>
-            <ViewExerciseList exercises={template.exercises} />
+            <ViewExerciseList exerciseList={template.exerciseList} />
 
 
             <TouchableOpacity style={styles.button} onPress={handleFollow}>
