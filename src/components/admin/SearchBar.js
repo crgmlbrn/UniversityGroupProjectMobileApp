@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, TextInput, Button } from 'react-native';
+import { View, TextInput, Text, TouchableOpacity } from 'react-native';
 import styles from '../../styles/SearchBarStyles';
 
 const SearchBar = ({ onSearch, onFilter }) => {
@@ -23,12 +23,12 @@ const SearchBar = ({ onSearch, onFilter }) => {
                 placeholderTextColor="black"
             />
             <View style={styles.buttonContainer}>
-                <View style={styles.button}>
-                    <Button title="Search" onPress={handleSearch} />
-                </View>
-                <View style={styles.button}>
-                    <Button title="Filter PT " onPress={handleFilter} />
-                </View>
+                <TouchableOpacity style={styles.button} onPress={handleSearch}>
+                    <Text style={styles.buttonText}>Search</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.button} onPress={handleFilter}>
+                    <Text style={styles.buttonText}>Filter PT</Text>
+                </TouchableOpacity>
             </View>
         </View>
     );
