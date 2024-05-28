@@ -29,16 +29,18 @@ const RecordWorkout = ({route, navigation}) => {
   const [alertMessage, setAlertMessage] = useState('');
 
   // TODO: change so that it updates when template is received.
-  useEffect(() => {
-    setTitle(template.title || '');
-    setLocation('');
-    setDescription(template.description || '');
-    setExerciseList(template.exerciseList || []);
-    setTextHeight(40);
-    setErrors({});
-    setAlertVisible(false);
-    setAlertMessage('');
-  }, []);
+  useFocusEffect(
+    useCallback(()=> {
+      setTitle(template.title || '');
+      setLocation('');
+      setDescription(template.description || '');
+      setExerciseList(template.exerciseList || []);
+      setTextHeight(40);
+      setErrors({});
+      setAlertVisible(false);
+      setAlertMessage('');
+    }, [template])
+  )
 
 
   const handleAddCardio = () => {
