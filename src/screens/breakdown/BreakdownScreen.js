@@ -7,6 +7,8 @@ import { useNavigation } from "@react-navigation/native";
 import styles from "../../styles/BreakdownStyles";
 import ActivityBreakdown from "../../components/breakdown/ActivityBreakdown";
 import BreakdownBar from "../../components/breakdown/BreakdownBar";
+import BMIScale from "../../components/breakdown/BMI";
+
 
 const Breakdown = () => {
 
@@ -26,6 +28,7 @@ const Breakdown = () => {
         <Text style={styles.title}>breakdown</Text>
         {ActivityBreakdown()}
         <View style={styles.spacing} />
+        <BMIScale />
         <View style={styles.spacing} />
 
       </ScrollView>
