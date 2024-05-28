@@ -7,6 +7,7 @@ import {
   ScrollView,
   Text,
   Alert,
+  Keyboard
 } from 'react-native';
 import {format} from 'date-fns';
 import ExerciseList from './exerciseList';
@@ -226,6 +227,28 @@ const RecordWorkout = ({route, navigation}) => {
     }
   };
 
+  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        setKeyboardVisible(true);
+      }
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        setKeyboardVisible(false);
+      }
+    );
+
+    return () => {
+      keyboardDidShowListener.remove();
+      keyboardDidHideListener.remove();
+    };
+  }, []);
+
   return (
     <View style={styles.container}>
       <View style={styles.Wrapper}>
@@ -279,46 +302,52 @@ const RecordWorkout = ({route, navigation}) => {
           </Text>
         )}
       </View>
+      <View style={styles.bottomView}>
+        {!isKeyboardVisible && (
+          <View>
+            <View style={styles.addExerciseWrapper}>
+          <TouchableOpacity
+            onPress={() => {
+              handleAddCardio();
+            }}>
+            <View style={styles.addButton}>
+              <Text style={styles.type}>Cardio</Text>
+            </View>
+          </TouchableOpacity>
 
-      <View style={styles.addExerciseWrapper}>
-        <TouchableOpacity
-          onPress={() => {
-            handleAddCardio();
-          }}>
-          <View style={styles.addButton}>
-            <Text style={styles.type}>Cardio</Text>
-          </View>
-        </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              handleAddResistance();
+            }}>
+            <View style={styles.addButton}>
+              <Text style={styles.type}>Resistance</Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+        <View style={styles.SaveWrapper}>
+          <TouchableOpacity onPress={() => handleSaveWorkout()}>
+            <View style={styles.SaveButton}>
+              <Text style={styles.type}>Save Workout</Text>
+            </View>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          onPress={() => {
-            handleAddResistance();
-          }}>
-          <View style={styles.addButton}>
-            <Text style={styles.type}>Resistance</Text>
+          <TouchableOpacity onPress={() => handleSaveTemplate()}>
+            <View style={styles.SaveButton}>
+              <Text style={styles.type}>Save as Template</Text>
+            </View>
+          </TouchableOpacity>
+        </View>
           </View>
-        </TouchableOpacity>
+        )}
       </View>
-      <View style={styles.SaveWrapper}>
-        <TouchableOpacity onPress={() => handleSaveWorkout()}>
-          <View style={styles.SaveButton}>
-            <Text style={styles.type}>Save Workout</Text>
-          </View>
-        </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => handleSaveTemplate()}>
-          <View style={styles.SaveButton}>
-            <Text style={styles.type}>Save as Template</Text>
-          </View>
-        </TouchableOpacity>
-        <CustomAlert
+      <CustomAlert
           visible={alertVisible}
           message={alertMessage}
           onClose={() => {
             setAlertVisible(false);
           }}
         />
-      </View>
     </View>
 
   );

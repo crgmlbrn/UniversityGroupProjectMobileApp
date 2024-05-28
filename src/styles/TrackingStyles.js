@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
         textAlign: 'center'
     },
     spacer: {
-        marginBottom: 51
+        marginBottom: 101
     },
     items: {
         flexDirection: 'column',
@@ -134,8 +134,6 @@ export const styles = StyleSheet.create({
         fontWeight: 'slightly-light'
       },
     addExerciseWrapper: {
-        position: 'absolute',
-        bottom: 50,
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
@@ -157,8 +155,6 @@ export const styles = StyleSheet.create({
         fontWeight: 'bold'
     },
     SaveWrapper: {
-        position: 'absolute',
-        bottom: 0,
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
@@ -174,4 +170,15 @@ export const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center'
     },
+    exerciseCard: {
+        borderRadius: 10,
+        borderColor: peach,
+        borderWidth: 1,
+        backgroundColor: mintGreen
+    },
+    bottomView: {
+        position: 'absolute',
+        bottom: 0,
+        width: '100%',
+    }
 });
