@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, TextInput, Button, StyleSheet } from 'react-native';
+import { View, TextInput, Text, TouchableOpacity } from 'react-native';
+import styles from '../../styles/SearchBarStyles';
 
 const SearchBar = ({ onSearch, onFilter }) => {
     const [query, setQuery] = useState('');
@@ -19,29 +20,18 @@ const SearchBar = ({ onSearch, onFilter }) => {
                 placeholder="Search users..."
                 value={query}
                 onChangeText={setQuery}
-                placeholderTextColor= 'black'
+                placeholderTextColor="black"
             />
-            <Button title="Search" onPress={handleSearch} />
-            <Button title="Filter PT Applications" onPress={handleFilter} />
+            <View style={styles.buttonContainer}>
+                <TouchableOpacity style={styles.button} onPress={handleSearch}>
+                    <Text style={styles.buttonText}>Search</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.button} onPress={handleFilter}>
+                    <Text style={styles.buttonText}>Filter PT</Text>
+                </TouchableOpacity>
+            </View>
         </View>
     );
 };
-
-const styles = StyleSheet.create({
-    container: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 20,
-    },
-    input: {
-        flex: 1,
-        height: 40,
-        borderColor: 'gray',
-        borderWidth: 1,
-        marginRight: 10,
-        paddingLeft: 10,
-        color: 'black',
-    },
-});
 
 export default SearchBar;
