@@ -41,7 +41,7 @@ const ResistanceExercise = (props) => {
         <View style={styles.exerciseCard}>
             <View style={styles.name}>
                 <Text style={styles.number}>{props.num+1}</Text>
-                <TextInput style={styles.itemName} onChangeText={handleNotEmpty} placeholder={'Resistance Exercise Name'} />
+                <TextInput style={styles.itemName} onChangeText={handleNotEmpty} placeholder={'Enter Exercise Name'} />
                 <Text style={styles.minus}>-</Text>
             </View>
             <View style={styles.body}>
