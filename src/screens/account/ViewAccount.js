@@ -1,6 +1,6 @@
-import React, {useState, useCallback} from 'react';
-import {useFocusEffect} from '@react-navigation/native'
-import {View, Text, Button, Switch, ScrollView, TouchableOpacity} from 'react-native';
+import React, { useState, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { View, Text, Switch, ScrollView, TouchableOpacity } from 'react-native';
 import styles from '../../styles/ViewAccountStyles';
 import {
   fetchUserDetails,
@@ -10,39 +10,32 @@ import auth from '@react-native-firebase/auth';
 import { logoutUser } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 
-const ViewAccount = ({navigation}) => {
-  const [showPTForm, setPTForm] = useState('');
-  const [showEmailForm, setEmailForm] = useState('');
-  const [showPassForm, setPassForm] = useState('');
+const ViewAccount = ({ navigation }) => {
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
-
-
   useFocusEffect(
-
     useCallback(() => {
-    const getUserDetails = async () => {
-      try {
-        const currentUser = auth().currentUser;
-        if (currentUser) {
-          const userDetails = await fetchUserDetails(currentUser.uid);
-          setUserData(userDetails);
-
-        } else {
-          setAlertMessage('No user is logged in currently!');
-          setAlertVisible(true);
-          throw new Error('No user is logged in currently!');
+      const getUserDetails = async () => {
+        try {
+          const currentUser = auth().currentUser;
+          if (currentUser) {
+            const userDetails = await fetchUserDetails(currentUser.uid);
+            setUserData(userDetails);
+          } else {
+            setAlertMessage('No user is logged in currently!');
+            setAlertVisible(true);
+            throw new Error('No user is logged in currently!');
+          }
+        } catch (error) {
+          console.error('Error fetching user details:', error);
         }
-      } catch (error) {
-        console.log(2);
-        console.error('Error fetching user details:', error);
-      }
-    };
+      };
 
-    getUserDetails();
-  }, []));
+      getUserDetails();
+    }, [])
+  );
 
   const handleNewsLetterChange = async value => {
     try {
@@ -58,19 +51,16 @@ const ViewAccount = ({navigation}) => {
     }
   };
 
-
   const handleLogout = async () => {
     try {
       await logoutUser();
       navigation.navigate('Login');
-      console.log(auth.currentUser)
     } catch (error) {
       console.error('Error logging out:', error);
       setAlertMessage('Failed to log out');
       setAlertVisible(true);
     }
   };
-
 
   const renderPTApplicationStatus = () => {
     if (userData.role === 'PT') {
@@ -82,8 +72,9 @@ const ViewAccount = ({navigation}) => {
     }
 
     return (
-      <Button style={styles.button} title="Apply to become Personal Trainer" onPress={() => {navigation.navigate("PTDetailsForm")}}/>
-        
+      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("PTDetailsForm")}>
+        <Text style={styles.buttonText}>Apply to become Personal Trainer</Text>
+      </TouchableOpacity>
     );
   };
 
@@ -112,28 +103,23 @@ const ViewAccount = ({navigation}) => {
         Weight: <Text style={styles.detail}>{userData.weight}kg</Text>
       </Text>
       <View style={styles.switchContainer}>
-        <Text style={styles.label}>Tick to recieve Newsletter via email</Text>
+        <Text style={styles.label}>Tick to receive Newsletter via email</Text>
         <Switch
           value={userData.newsletter}
           onValueChange={handleNewsLetterChange}
         />
       </View>
       <View style={styles.separator} />
-      <Button 
-        title="Change your details"
-        style={styles.button}
-        // update on press event handler after change password is generated
-        onPress={() => {navigation.navigate("ChangeUserDetails", {userDetails: userData, userEmail: auth().currentUser.email})}}
-        
-      />
-      <Button 
-        title="Change Password"
-        style={styles.button}
-        // update on press event handler after change password is generated
-        onPress={() => {navigation.navigate("ChangePassword")}}
-      />
+      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangeUserDetails", { userDetails: userData, userEmail: auth().currentUser.email })}>
+        <Text style={styles.buttonText}>Change your details</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangePassword")}>
+        <Text style={styles.buttonText}>Change Password</Text>
+      </TouchableOpacity>
       {renderPTApplicationStatus()}
-      <Button title="Logout" style={styles.button} onPress={handleLogout}/>
+      <TouchableOpacity style={styles.button} onPress={handleLogout}>
+        <Text style={styles.buttonText}>Logout</Text>
+      </TouchableOpacity>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
