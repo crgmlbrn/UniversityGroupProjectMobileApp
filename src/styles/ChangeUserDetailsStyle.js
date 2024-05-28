@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#E3F2FD',
+    backgroundColor: '#4D9DE0',
     paddingVertical: 20,
   },
   innerContainer: {
