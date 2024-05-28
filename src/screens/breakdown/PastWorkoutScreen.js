@@ -5,6 +5,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import {Text, View, ScrollView} from 'react-native';
 import styles from '../../styles/PastWorkoutsStyles';
 // import workouts from '../../assests/workouts.json';
+import BreakdownBar from '../../components/breakdown/BreakdownBar';
 import PastWorkoutCardList from '../../components/pastWorkout/PastWorkoutCardList';
 import {fetchWorkouts} from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
@@ -58,7 +59,7 @@ const PastWorkoutScreen = ({navigation}) => {
   }
 
   return (
-    <View>
+    <View styles={styles.container}>
         <BreakdownBar navigation={navigation}/>
         <ScrollView>
             <Text style={styles.title}>Past Workouts</Text>
