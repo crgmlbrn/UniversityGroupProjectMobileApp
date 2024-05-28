@@ -171,11 +171,11 @@ const ChangeUserDetails = ({route, navigation}) => {
             placeholder="Password"
             value={password}
             onChangeText={setPassword}
-            onBlur={() => handleBlur('height', height)}
+            onBlur={() => handleBlur('password', password)}
             secureTextEntry
           />
-          {errors.password && <Text style={styles.error}>{errors.password}</Text>}
         </View>
+        {errors.password && <Text style={styles.error}>{errors.password}</Text>}
         <Button title="Submit" onPress={handleSubmit} />
       </View>
       <CustomAlert

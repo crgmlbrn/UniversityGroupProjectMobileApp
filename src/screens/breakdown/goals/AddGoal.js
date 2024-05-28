@@ -5,9 +5,7 @@ import GoalForm from "../../../components/breakdown/goals/GoalForm";
 
 const AddGoal = ({navigation}) =>{
     return(
-        <View>
-            <GoalForm navigation={navigation}/>
-        </View>
+        < GoalForm navigation={navigation}/>
     );
 }
 export default AddGoal;

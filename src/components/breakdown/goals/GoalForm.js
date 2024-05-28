@@ -128,8 +128,9 @@ const GoalForm = ({navigation}) => {
   };
 
   return (
+    
     <View style={GoalStyles.container}>
-      <View style={GoalStyles.innerContainer}>
+      
         <Text style={GoalStyles.cardTitle}>Input Form</Text>
 
         <Text style={GoalStyles.label}>Title:</Text>
@@ -208,7 +209,7 @@ const GoalForm = ({navigation}) => {
           <Text style={GoalStyles.buttonText}>Submit</Text>
         </TouchableOpacity>
       </View>
-    </View>
+      
   );
 };
 
