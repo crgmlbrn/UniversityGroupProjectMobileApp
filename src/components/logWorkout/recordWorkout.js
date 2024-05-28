@@ -209,21 +209,6 @@ const RecordWorkout = () => {
 
   return (
     <View style={styles.container}>
-<<<<<<< HEAD
-        <View style={styles.Wrapper}>
-            
-            <View style={styles.sectionTitle}>
-            <TextInput style={styles.workoutTitle} onChangeText={handleNotEmpty} placeholder={'Enter Workout Title'} />
-            <TextInput style={styles.workoutLocation} placeholder={'Enter Location'} />
-            </View>
-            {/* <ScalableTextInput placeholder={'Enter Workout Description'}/> */}
-
-            <ScrollView>
-            <ExerciseList exerciseItems={exerciseItems} setExerciseItems={setExerciseItems}/>
-            <View style={styles.spacer} />
-            </ScrollView>
-
-=======
       <View style={styles.Wrapper}>
         <View style={styles.sectionTitle}>
           <TextInput
@@ -237,12 +222,11 @@ const RecordWorkout = () => {
             onChangeText={setLocation}
             placeholder={'Enter Location'}
           />
->>>>>>> 5744184c2d3384471e2815632a652912d7d2fe92
         </View>
         {errors.title && <Text style={styles.error}>{errors.title}</Text>}
         <TextInput
           style={[
-            styles.textInput,
+            styles.workoutDescription,
             {height: Math.min(Math.max(40, textHeight), 160)},
           ]}
           placeholder={'Enter Workout Description'}
