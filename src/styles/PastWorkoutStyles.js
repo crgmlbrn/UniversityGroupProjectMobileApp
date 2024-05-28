@@ -1,13 +1,19 @@
 import { StyleSheet } from "react-native";
-import { rhinestoneGrey, crackedPepper, marineBlue, seaSerpent, skyBlue, lycheeRed } from '../assests/colors.js';
+import { raisinBlack,
+  steelBlue,
+  celestialBlue,
+  iceBlue,
+  mintGreen,
+  lavenderBlush,
+  sandyBrown,
+  peach } from '../assests/colors.js';
 
 export const styles = StyleSheet.create({
     container: {
         height: '100%',
-        backgroundColor: rhinestoneGrey,
+        backgroundColor: lavenderBlush,
       },
     sectionTitle: {
-        marginTop: 80,
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
@@ -21,19 +27,19 @@ export const styles = StyleSheet.create({
       },
   workoutName:{
           width: 200,
-          color: crackedPepper,
+          color: raisinBlack,
           fontSize: 14,
           fontWeight: 'bold'
       },
   workoutDescription:{
       width: 200,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
       },  
   workoutDetails:{
         width: 100,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
       },
@@ -43,7 +49,7 @@ export const styles = StyleSheet.create({
       paddingVertical: 10
     },
   name: {
-      backgroundColor: seaSerpent,
+      backgroundColor: iceBlue,
       paddingHorizontal: 10,
       paddingVertical: 10,
       flexDirection: 'row',
@@ -51,20 +57,20 @@ export const styles = StyleSheet.create({
   },
   number: {
       width: 20,
-      color: crackedPepper,
+      color: raisinBlack,
       fontSize: 14,
       fontWeight: 'bold',
       textAlign: 'center'
   },
   itemName: {
       width: 300,
-      color: crackedPepper,
+      color: raisinBlack,
       fontSize: 14,
       fontWeight: 'bold'
   },
   body: {
       flexDirection: 'column',
-      backgroundColor: skyBlue,
+      backgroundColor: mintGreen,
       padding: 10
   },
   bodyRow: {
@@ -72,7 +78,7 @@ export const styles = StyleSheet.create({
       justifyContent: 'space-evenly'
   },
   exerciseText: {
-      color: crackedPepper,
+      color: raisinBlack,
       fontSize: 14,
       fontWeight: 'slightly-light',
       textAlign: 'center'
