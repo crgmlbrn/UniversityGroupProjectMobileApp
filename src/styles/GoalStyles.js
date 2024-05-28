@@ -76,7 +76,7 @@ const GoalStyles = StyleSheet.create({
         flexGrow: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#E3F2FD',
+        backgroundColor: '#F5E6E8',
         paddingVertical: 20,
       },
       innerContainer: {
