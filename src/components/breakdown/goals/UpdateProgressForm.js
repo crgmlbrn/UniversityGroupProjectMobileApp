@@ -7,7 +7,7 @@ import auth from '@react-native-firebase/auth';
 import {updateGoalProgress} from '../../../services/FirebaseDB';
 import CustomAlert from '../../CustomAlert';
 
-const UpdateProgressForm = ({setRenderForm, goal}) => {
+const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
   const [newProgress, setNewProgress] = useState('');
   const [errors, setErrors] = useState({});
   const [alertVisible, setAlertVisible] = useState(false);
@@ -47,10 +47,10 @@ const UpdateProgressForm = ({setRenderForm, goal}) => {
         const currentUser = auth().currentUser;
         if (currentUser) {
           await updateGoalProgress(currentUser.uid, goal.id, newProgress);
-          setRenderForm(false);
           setAlertMessage('Progress updated successfully');
           setAlertVisible(true);
-          console.log(goal);
+          //setRenderForm(false);
+          console.log('HERE SUBMITTING', goal);
         } else {
           throw new Error('No user is currently logged in');
         }
@@ -85,7 +85,13 @@ const UpdateProgressForm = ({setRenderForm, goal}) => {
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
-        onClose={() => setAlertVisible(false)}
+        onClose={() => {
+          setAlertVisible(false);
+          if(alertMessage === 'Progress updated successfully'){
+            navigation.navigate("ViewGoals");
+          }
+        }
+        }
       />
     </ScrollView>
   );

@@ -9,7 +9,7 @@ import auth from '@react-native-firebase/auth';
 import {deleteGoal} from '../../../services/FirebaseDB';
 import CustomAlert from '../../CustomAlert';
 
-const GoalDetails = ({goal}) => {
+const GoalDetails = ({goal, navigation}) => {
   const [renderForm, setRenderForm] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
   const [alertVisible, setAlertVisible] = useState(false);
@@ -82,12 +82,18 @@ const GoalDetails = ({goal}) => {
         </TouchableOpacity>
 
         {renderForm && (
-          <UpdateProgressForm setRenderForm={setRenderForm} goal={goal} />
+          <UpdateProgressForm setRenderForm={setRenderForm} goal={goal} navigation={navigation} />
         )}
         <CustomAlert
           visible={alertVisible}
           message={alertMessage}
-          onClose={() => setAlertVisible(false)}
+          onClose={() => {
+            setAlertVisible(false);
+            if(alertMessage === 'Goal deleted successfully'){
+              navigation.navigate("ViewGoals");
+            }
+          }
+        }
         />
       </View>
     </ScrollView>

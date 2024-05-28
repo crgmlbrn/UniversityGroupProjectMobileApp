@@ -9,7 +9,12 @@ import styles from '../../../styles/GoalStyles';
 const Goal = ({ goal, navigation }) => {
   return (
     <TouchableWithoutFeedback onPress={() => 
-    navigation.navigate('ViewGoalDetails', {goal: goal})}>
+    navigation.navigate(
+      'ViewGoalDetails',
+      { goal: goal },
+    )
+    }>
+      
       <Card containerStyle={styles.card}>
         <Text style={styles.cardTitle}>{goal.title}</Text>
         <Text style={styles.cardSubtitle}>Deadline: {goal.endDate}</Text>
