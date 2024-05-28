@@ -7,9 +7,13 @@ import { styles } from "../../styles/TrackingStyles.js";
 
 const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleBlur}) => {
   const handleRemoveExercise = (index) => {
+    console.log('Deleting: ', exerciseList[index]);
       let itemsCopy = [...exerciseList];
       itemsCopy.splice(index, 1);
+      console.log('exerciseList: before', exerciseList)
       setExerciseList(itemsCopy)
+      console.log('exerciseList: after', exerciseList)
+      
     }
 
   const updateExercise = (index, updatedExercise) => {
@@ -25,14 +29,29 @@ const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleB
             {
               exerciseList.map((exercise, index) => {
                 if (exercise.type == 'cardio'){
-                  return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }}>
-                    <CardioExercise num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} errors={errors} setErrors={setErrors} handleBlur={handleBlur}/>
-                  </TouchableOpacity>}
-                else {
-                  return <TouchableOpacity key={index} onPress={() => handleRemoveExercise(index)} style={{ marginBottom: 10 }} >
-                    <ResistanceExercise num={index} exercise={exercise} updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} errors={errors} setErrors={setErrors} handleBlur={handleBlur}/>
-                  </TouchableOpacity>
+                  return <View style = {{marginBottom: 10}}>
+                    <CardioExercise 
+                      num={index} 
+                      exercise={exercise}
+                      handleRemoveExercise = {() => handleRemoveExercise(index)}
+                      updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} 
+                      errors={errors} 
+                      setErrors={setErrors}
+                      />
+                  </View>
                 }
+                else {
+                  return <View style = {{marginBottom: 10}}>
+                    <ResistanceExercise 
+                      num={index} 
+                      exercise={exercise} 
+                      updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} 
+                      handleRemoveExercise = {() => handleRemoveExercise(index)}
+                      errors={errors} 
+                      setErrors={setErrors} 
+                      />
+                  </View>
+                  }
               })
             }
           </View>

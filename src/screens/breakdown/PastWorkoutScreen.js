@@ -59,10 +59,11 @@ const PastWorkoutScreen = ({navigation}) => {
 
   return (
     <View>
-      <ScrollView>
-        <Text style={styles.title}>Past Workouts</Text>
-        <PastWorkoutCardList navigation={navigation} workouts={workouts} />
-      </ScrollView>
+        <BreakdownBar navigation={navigation}/>
+        <ScrollView>
+            <Text style={styles.title}>Past Workouts</Text>
+            <PastWorkoutCardList navigation={navigation} workouts={workouts}/>
+        </ScrollView>
     </View>
   );
 };

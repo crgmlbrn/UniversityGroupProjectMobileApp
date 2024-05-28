@@ -10,7 +10,7 @@ const ViewResistanceExercise = ({ exercise, num }) => {
     const reps = exercise.sets.map(set => set.reps);
 
     return (
-        <Card style={styles.card}>
+        <View style={styles.exerciseCard}>
             <View style={styles.name}>
                 <Text style={styles.number}>{num + 1}</Text>
                 <Text style={styles.itemName}>{exercise.title}</Text>
@@ -19,7 +19,7 @@ const ViewResistanceExercise = ({ exercise, num }) => {
                 <Text style={styles.exerciseText}>Weights: {weights.join(', ')} kg</Text>
                 <Text style={styles.exerciseText}>Reps: {reps.join(', ')}</Text>
             </View>
-        </Card>
+        </View>
     );
 }
 

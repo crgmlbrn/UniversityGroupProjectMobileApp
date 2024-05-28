@@ -245,7 +245,7 @@ const RecordWorkout = ({route, navigation}) => {
         {errors.title && <Text style={styles.error}>{errors.title}</Text>}
         <TextInput
           style={[
-            styles.textInput,
+            styles.workoutDescription,
             {height: Math.min(Math.max(40, textHeight), 160)},
           ]}
           placeholder={'Enter Workout Description'}

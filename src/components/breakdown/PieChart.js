@@ -11,23 +11,26 @@ const PieChartComp = ({data}) => {
 
   const series = data[8] || [];
   const labels = data[7] || [];
-  const colors = ['#76D7EA', '#4BC7CF', '#29A4AE', '#25E0DE', '#29D7AA'];
+  const colors = ['#FEA557', '#FEBD79', '#FFD59A', '#FFEDBC', '#FFFADB'];
     return (
-      <View>
+      <View style={{marginBottom: 0}}>
         <PieChart 
-          widthAndHeight={250} 
+          widthAndHeight={300} 
           series={series} 
           sliceColor={colors.slice(0, series.length)}
           //sliceLabels={data[7]} 
           coverRadius={0.15}
-          coverFill={'#FFF'}
+          coverFill={'#F5E6E8'}
         />
 
+      <View style={{}}>
         {labels.map((label, index) => (
-            <Text key={index} style={{ color: colors[index % colors.length] }}>
-                    {label}
-            </Text>
+          <View key={index} style={{ flexDirection: 'row', alignItems: 'center', }}>
+            <Text style={{ color: colors[index % colors.length], fontSize: 60, marginBottom: -50 }}>•</Text>
+            <Text style={{color: '#302829', marginBottom: -50 }}>{label}</Text>
+          </View>
          ))} 
+         </View>
       </View>
     );
   };

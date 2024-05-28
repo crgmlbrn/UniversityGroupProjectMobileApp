@@ -1,13 +1,22 @@
 import { StyleSheet } from "react-native";
-import { rhinestoneGrey, crackedPepper, marineBlue, seaSerpent, skyBlue, lycheeRed } from '../assests/colors.js';
+import { raisinBlack,
+  steelBlue,
+  celestialBlue,
+  iceBlue,
+  mintGreen,
+  lavenderBlush,
+  sandyBrown,
+  peach } from '../assests/colors.js';
 
 export const styles = StyleSheet.create({
     container: {
         height: '100%',
-        backgroundColor: rhinestoneGrey,
+        backgroundColor: lavenderBlush,
+      },
+    Wrapper: {
+        paddingHorizontal: 20
       },
     sectionTitle: {
-        marginTop: 80,
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
@@ -21,19 +30,19 @@ export const styles = StyleSheet.create({
       },
   workoutName:{
           width: 200,
-          color: crackedPepper,
+          color: raisinBlack,
           fontSize: 14,
           fontWeight: 'bold'
       },
   workoutDescription:{
       width: 200,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
       },  
   workoutDetails:{
         width: 100,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
       },
@@ -43,7 +52,9 @@ export const styles = StyleSheet.create({
       paddingVertical: 10
     },
   name: {
-      backgroundColor: seaSerpent,
+      backgroundColor: celestialBlue,
+      borderTopLeftRadius: 10,
+      borderTopRightRadius: 10,
       paddingHorizontal: 10,
       paddingVertical: 10,
       flexDirection: 'row',
@@ -51,20 +62,19 @@ export const styles = StyleSheet.create({
   },
   number: {
       width: 20,
-      color: crackedPepper,
+      color: raisinBlack,
       fontSize: 14,
       fontWeight: 'bold',
       textAlign: 'center'
   },
   itemName: {
       width: 300,
-      color: crackedPepper,
+      color: raisinBlack,
       fontSize: 14,
       fontWeight: 'bold'
   },
   body: {
       flexDirection: 'column',
-      backgroundColor: skyBlue,
       padding: 10
   },
   bodyRow: {
@@ -72,17 +82,15 @@ export const styles = StyleSheet.create({
       justifyContent: 'space-evenly'
   },
   exerciseText: {
-      color: crackedPepper,
+      color: raisinBlack,
       fontSize: 14,
       fontWeight: 'slightly-light',
       textAlign: 'center'
   },
-  card: {
-    marginBottom: 15,
-    elevation: 5, // for Android
-    shadowColor: '#000', // for iOS
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-  },
+  exerciseCard: {
+    borderRadius: 10,
+    borderColor: peach,
+    borderWidth: 1,
+    backgroundColor: mintGreen
+}
 });
