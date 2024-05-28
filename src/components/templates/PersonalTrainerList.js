@@ -1,4 +1,5 @@
-import React, {useState, useEffect} from 'react';
+import React, {useState, useCallback} from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { Text, ScrollView, View, StyleSheet } from 'react-native';
 import PersonalTrainer from './PersonalTrainerCard';
 import styles from '../../styles/PTListStyles';
@@ -10,21 +11,24 @@ const PersonalTrainerList = ({navigation}) => {
   const [loading, setLoading] = useState(true);
 
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const trainerList = await fetchPersonalTrainers();
-        setTrainers(trainerList);
-      } catch (error) {
-        console.error('Error fetching personal trainers:', error);
-        Alert.alert('Error', 'Failed to fetch personal trainers');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, []);
+  useFocusEffect(
+    useCallback(()=> {
+      const fetchData = async () => {
+        try {
+          const trainerList = await fetchPersonalTrainers();
+          setTrainers(trainerList);
+          console.log(trainerList);
+        } catch (error) {
+          console.error('Error fetching personal trainers:', error);
+          Alert.alert('Error', 'Failed to fetch personal trainers');
+        } finally {
+          setLoading(false);
+        }
+      };
+  
+      fetchData();
+    }, [])
+  );
 
   if (loading) {
     return (

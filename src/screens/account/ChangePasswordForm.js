@@ -157,7 +157,9 @@ const ChangePassword = ({navigation}) => {
         <CustomAlert
           visible={alertVisible}
           message={alertMessage}
-          onClose={() => setAlertVisible(false)}
+          onClose={() => {setAlertVisible(false); 
+            if (alertMessage === 'Password updated successfully'){navigation.navigate('ViewAccount')}}
+          }
         />
       </View>
     </ScrollView>

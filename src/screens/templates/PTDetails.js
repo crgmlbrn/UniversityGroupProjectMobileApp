@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import { Card } from 'react-native-elements';
 import styles from '../../styles/PTDetailsStyles';
+import ShowTemplateCards from '../../components/templates/ViewTemplateCards';
+import { te } from 'date-fns/locale';
 
 // Mock personal trainer object for testing
 // const mockTrainer = {
@@ -12,8 +14,10 @@ import styles from '../../styles/PTDetailsStyles';
 //     description: 'John is a certified personal trainer specializing in strength training and bodybuilding. He has helped numerous clients achieve their fitness goals through personalized workout plans and nutrition advice.',
 // };
 
-const PTDetails = ({route}) => {
-    const {trainer} = route.params;
+const PTDetails = ({route, navigation}) => {
+    const {trainer, templates} = route.params;
+    console.log("TEMPLATES RECEIVED AND PASSED BY PT DETAILS", templates);
+
     return (
         <ScrollView>
             <ScrollView contentContainerStyle={styles.container}>
@@ -29,11 +33,10 @@ const PTDetails = ({route}) => {
 
             <ScrollView contentContainerStyle={styles.drawer}>
                 <Text style={styles.drawerTitle}>Browse Templates</Text>
-                {Array.from({ length: trainer.templates }).map((_, index) => (
-                    <Card containerStyle={styles.card} key={index}>
-                        <Text style={styles.cardTitle}>Template {index + 1}</Text>
-                    </Card>
-                ))}
+                
+                    <ShowTemplateCards navigation={navigation} templates={templates} fromPT={true}/>
+                
+                
                 <Text>This is the end of templates.</Text>
             </ScrollView>
         </ScrollView>
