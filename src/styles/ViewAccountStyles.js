@@ -31,15 +31,17 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     borderColor: peach,
     borderWidth: 1,
+    marginVertical: 10,
   },
   label: {
     fontSize: 18,
     color: raisinBlack,
-    marginBottom: 10,
+    marginBottom: 5,
   },
-  value: {
+  detail: {
     fontWeight: 'bold',
     color: raisinBlack,
+    marginBottom: 15,
   },
   switchContainer: {
     flexDirection: 'row',
@@ -52,7 +54,7 @@ const styles = StyleSheet.create({
     backgroundColor: peach,
     marginVertical: 10,
   },
-  loading: {
+  loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
@@ -87,7 +89,13 @@ const styles = StyleSheet.create({
   },
   changePassButton: {
     color: sandyBrown,
-  }
+  },
+  form: {
+    marginBottom: 20,
+  },
+  formField: {
+    marginBottom: 15,
+  },
 });
 
 export default styles;
