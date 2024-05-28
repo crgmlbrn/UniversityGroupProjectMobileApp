@@ -2,18 +2,19 @@
 //Screen to display a list of goals related to the user, as well as a button that allows them to create a new goal. Will also contain some back end code to retrieve this list of
 //goals from the database
 import {Button, View, Text} from 'react-native';
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import GoalStyles from '../../../styles/GoalStyles';
 import GoalList from '../../../components/breakdown/goals/GoalList';
 import {fetchGoals} from '../../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
 import BreakdownBar from '../../../components/breakdown/BreakdownBar';
+import { useFocusEffect } from '@react-navigation/native';
 
 const ViewGoals = ({navigation}) => {
   const [goals, setGoals] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     const getGoals = async () => {
       try {
         const currentUser = auth().currentUser;
@@ -32,7 +33,11 @@ const ViewGoals = ({navigation}) => {
     };
 
     getGoals();
-  }, []);
+  }, [])
+)
+  
+
+  
 
   if (loading) {
     return (
