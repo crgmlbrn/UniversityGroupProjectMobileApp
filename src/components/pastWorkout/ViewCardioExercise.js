@@ -5,7 +5,7 @@ import { styles } from '../../styles/PastWorkoutStyles.js';
 
 const ViewCardioExercise = ({exercise, num}) => {
     return (
-        <Card style={styles.card}>
+        <View style={styles.exerciseCard}>
             <View style={styles.name}>
                 <Text style={styles.number}>{num+1}</Text>
                 <Text style={styles.itemName}>{exercise.title}</Text>
@@ -20,7 +20,7 @@ const ViewCardioExercise = ({exercise, num}) => {
                     <Text style={styles.exerciseText}>Calories: {exercise.calories} kcal</Text>
                 </View>
             </View>
-        </Card>
+        </View>
     )
 }
 

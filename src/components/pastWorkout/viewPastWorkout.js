@@ -11,7 +11,7 @@ const ViewPastWorkout = ({ workout }) => {
     }
     return (
         <View style={styles.container}>
-            <View style={styles.wrapper}>
+            <View style={styles.Wrapper}>
                 <View style={styles.sectionTitle}>
                     <Text style={styles.workoutName}>{workout.workoutName}</Text>
                     <Text style={styles.workoutDetails}>{workout["date"]}</Text>

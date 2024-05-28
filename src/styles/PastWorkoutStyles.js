@@ -13,6 +13,9 @@ export const styles = StyleSheet.create({
         height: '100%',
         backgroundColor: lavenderBlush,
       },
+    Wrapper: {
+        paddingHorizontal: 20
+      },
     sectionTitle: {
         width: '100%',
         flexDirection: 'row',
@@ -49,7 +52,9 @@ export const styles = StyleSheet.create({
       paddingVertical: 10
     },
   name: {
-      backgroundColor: iceBlue,
+      backgroundColor: celestialBlue,
+      borderTopLeftRadius: 10,
+      borderTopRightRadius: 10,
       paddingHorizontal: 10,
       paddingVertical: 10,
       flexDirection: 'row',
@@ -70,7 +75,6 @@ export const styles = StyleSheet.create({
   },
   body: {
       flexDirection: 'column',
-      backgroundColor: mintGreen,
       padding: 10
   },
   bodyRow: {
@@ -83,12 +87,10 @@ export const styles = StyleSheet.create({
       fontWeight: 'slightly-light',
       textAlign: 'center'
   },
-  card: {
-    marginBottom: 15,
-    elevation: 5, // for Android
-    shadowColor: '#000', // for iOS
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-  },
+  exerciseCard: {
+    borderRadius: 10,
+    borderColor: peach,
+    borderWidth: 1,
+    backgroundColor: mintGreen
+}
 });
