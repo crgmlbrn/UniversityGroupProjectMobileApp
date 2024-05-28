@@ -1,7 +1,7 @@
 // Made by Oliver 
 // Purpose: To create a navigation panel for all the other screens
 import React, { useState, useEffect } from 'react';
-import { View, Text, Button, ActivityIndicator } from 'react-native';
+import { View, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
 import styles from '../../styles/AdminControlsStyles';
 import { fetchUserDetails } from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
@@ -81,21 +81,21 @@ const AdminControls = ({ navigation }) => {
         <Text style={styles.value}>{userData.role}</Text>
       </View>
       <View style={styles.buttonContainer}>
-        <View style={styles.button}>
-          <Button title="View User List" onPress={() => navigation.navigate('ViewUserList')} />
-        </View>
-        <View style={styles.button}>
-          <Button title="Add New Admin" onPress={() => navigation.navigate('SignUp', { isAdminSignup: true })} />
-        </View>
-        <View style={styles.button}>
-          <Button title="Change Password" onPress={() => navigation.navigate('ChangePassword')} />
-        </View>
-        <View style={styles.button}>
-          <Button title="Send Emails" onPress={() => navigation.navigate('EmailForm')} />
-        </View>
-        <View style={styles.button}>
-          <Button title="Logout" onPress={handleLogout} />
-        </View>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('ViewUserList')}>
+          <Text style={styles.buttonText}>View User List</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('SignUp', { isAdminSignup: true })}>
+          <Text style={styles.buttonText}>Add New Admin</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('ChangePassword')}>
+          <Text style={styles.buttonText}>Change Password</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('EmailForm')}>
+          <Text style={styles.buttonText}>Send Emails</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={handleLogout}>
+          <Text style={styles.buttonText}>Logout</Text>
+        </TouchableOpacity>
       </View>
       <CustomAlert
         visible={alertVisible}

@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react';
-import { View, ScrollView, Text, ActivityIndicator } from 'react-native';
+import { View, ScrollView, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import UserCard from '../../components/admin/UserCard';
 import SearchBar from '../../components/admin/SearchBar';
-import ViewUserListStyles from '../../styles/ViewUserListStyles';
+import styles from '../../styles/ViewUserListStyles';
 import { fetchUsers } from '../../services/FirebaseAdmin';
 import CustomAlert from '../../components/CustomAlert';
 
@@ -52,7 +52,7 @@ const ViewUserList = ({ navigation }) => {
 
   if (loading) {
     return (
-      <View style={ViewUserListStyles.loadingContainer}>
+      <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color="#0000ff" />
         <Text>Loading...</Text>
       </View>
@@ -60,7 +60,7 @@ const ViewUserList = ({ navigation }) => {
   }
 
   return (
-    <View style={ViewUserListStyles.container}>
+    <View style={styles.container}>
       <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
       <ScrollView>
         {tempList.length > 0 ? (
