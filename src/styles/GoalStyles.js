@@ -92,12 +92,12 @@ const GoalStyles = StyleSheet.create({
       },
       input: {
         height: 40,  // Height for input boxes
-        width: '85%',  // Width for input boxes
+        width: '99%',  // Width for input boxes
         borderColor: '#FFA500', // Orange Outline for input boxes
         borderWidth: 1,  // Width of outline for input boxes
         borderRadius: 10, // Curve of corners for input boxes
         marginBottom: 10,  // Spacing between forms
-        paddingHorizontal: 100, // Placement of grey text in input boxes
+        paddingHorizontal: 80, // Placement of grey text in input boxes
         backgroundColor: 'white', // White background for input boxes
         
       },
