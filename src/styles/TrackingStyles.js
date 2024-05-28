@@ -1,26 +1,35 @@
 import { StyleSheet } from "react-native";
-import { rhinestoneGrey, crackedPepper, marineBlue, seaSerpent, skyBlue, lycheeRed } from '../assests/colors.js';
+import { raisinBlack,
+    steelBlue,
+    celestialBlue,
+    iceBlue,
+    mintGreen,
+    lavenderBlush,
+    sandyBrown,
+    peach } from '../assests/colors.js';
 
 export const styles = StyleSheet.create({
     //styling for exercise components
     name: {
-        backgroundColor: seaSerpent,
+        backgroundColor: celestialBlue,
         paddingHorizontal: 10,
         paddingVertical: 10,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
         flexDirection: 'row',
         justifyContent: 'space-between'
     },
     number: {
         width: 20,
         paddingVertical: 14,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold',
         textAlign: 'center'
     },
     itemName: {
         width: 150,
-        color: crackedPepper,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold'
     },
@@ -28,15 +37,14 @@ export const styles = StyleSheet.create({
         width: 20,
         height: 20,
         borderRadius: 10,
-        backgroundColor: lycheeRed,
-        color: rhinestoneGrey,
+        backgroundColor: sandyBrown,
+        color: lavenderBlush,
         fontSize: 14,
         fontWeight: 'bold',
         textAlign: 'center',
     },
     body: {
         flexDirection: 'column',
-        backgroundColor: skyBlue,
         padding: 10
     },
     bodyRow: {
@@ -46,7 +54,8 @@ export const styles = StyleSheet.create({
     },
     input: {
         width: 90,
-        color: crackedPepper,
+        color: raisinBlack,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light',
         textAlign: 'center'
@@ -58,26 +67,29 @@ export const styles = StyleSheet.create({
         width: 20,
         height: 20,
         borderRadius: 10,
-        backgroundColor: lycheeRed,
+        backgroundColor: sandyBrown,
         zIndex: 1000
     },
     buttonLabel:{
-        color: rhinestoneGrey,
+        color: lavenderBlush,
         fontSize: 14,
         fontWeight: 'bold',
         textAlign: 'center'
     },
+    spacer: {
+        marginBottom: 101
+    },
     items: {
         flexDirection: 'column',
         justifyContent: 'space-between',
-        paddingVertical: 10
+        paddingVertical: 10,
+        marginBottom: 110
       },
     container: {
         height: '100%',
-        backgroundColor: rhinestoneGrey
+        backgroundColor: lavenderBlush
       },
     Wrapper: {
-        paddingTop: 80,
         paddingHorizontal: 20
       },
     sectionTitle: {
@@ -85,81 +97,88 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
-        backgroundColor: rhinestoneGrey,
+        backgroundColor: lavenderBlush,
         paddingVertical: 10
       },
-    textInput: {
-        width: 320,
-        paddingHorizontal: 15,
-        borderColor: crackedPepper,
-        borderWidth: 1,
-        borderRadius: 5,
-        textAlignVertical: 'top',
-        color: crackedPepper,
-        fontSize: 14,
-        fontWeight: 'bold'
-    },
     workoutTitle:{
-          backgroundColor: skyBlue,
+          backgroundColor: mintGreen,
           paddingHorizontal: 15,
           width: 200,
-          borderColor: crackedPepper,
+          borderColor: peach,
           borderWidth: 1,
           borderRadius: 5,
-          color: crackedPepper,
-          fontSize: 14,
+          color: raisinBlack,
+          fontSize: 18,
           fontWeight: 'bold'
       },
     workoutLocation:{
-        backgroundColor: skyBlue,
+        backgroundColor: mintGreen,
         paddingHorizontal: 15,
         width: 120,
-        borderColor: crackedPepper,
+        borderColor: peach,
         borderWidth: 1,
         borderRadius: 5,
-        color: crackedPepper,
+        color: raisinBlack,
+        fontSize: 14,
+        fontWeight: 'slightly-light'
+      },
+      workoutDescription:{
+        backgroundColor: mintGreen,
+        paddingHorizontal: 15,
+        width: '100%',
+        borderColor: peach,
+        borderWidth: 1,
+        borderRadius: 5,
+        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
       },
     addExerciseWrapper: {
-        position: 'absolute',
-        bottom: 70,
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
-        backgroundColor: rhinestoneGrey,
+        backgroundColor: lavenderBlush,
         paddingVertical:10
     },
     addButton: {
         width: 80,
-        height: 60,
-        backgroundColor: lycheeRed,
+        height: 40,
+        backgroundColor: sandyBrown,
         borderRadius: 30,
         justifyContent: 'center',
         alignItems: 'center'
     },
     type: {
-        color: rhinestoneGrey,
+        color: lavenderBlush,
         fontSize: 14,
         fontWeight: 'bold'
     },
     SaveWrapper: {
-        position: 'absolute',
-        bottom: 0,
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-around',
         alignItems: 'center',
-        backgroundColor: rhinestoneGrey,
+        backgroundColor: lavenderBlush,
         paddingVertical: 10
     },
     SaveButton: {
         width: 150,
-        height: 60,
-        backgroundColor: lycheeRed,
+        height: 40,
+        backgroundColor: sandyBrown,
         borderRadius: 30,
         justifyContent: 'center',
         alignItems: 'center'
+    },
+    exerciseCard: {
+        borderRadius: 10,
+        borderColor: peach,
+        borderWidth: 1,
+        backgroundColor: mintGreen
+    },
+    bottomView: {
+        position: 'absolute',
+        bottom: 0,
+        width: '100%',
     }
 });

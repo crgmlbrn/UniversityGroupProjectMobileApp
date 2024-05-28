@@ -1,27 +1,33 @@
 import { StyleSheet } from "react-native";
+import { lavenderBlush, mintGreen, raisinBlack, peach } from "../assests/colors";
 
 const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        height: '100%',
+        backgroundColor: lavenderBlush,
+    },
     scrollContainer: {
         flexGrow: 1,
         //padding: 20,
         paddingHorizontal: 10,
         paddingBottom: 20,
-        backgroundColor: '#F5F5F5',
+        backgroundColor: lavenderBlush,
       },
       title: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#534F4E',
+        color: raisinBlack,
         textAlign: 'center',
         marginBottom: 20,
         textTransform: 'uppercase',
   
     },
     card: {
-        backgroundColor: '#ADD8E6',
+        backgroundColor: mintGreen,
         borderRadius: 10,
         borderWidth: 1.5,
-        borderColor: 'orange',
+        borderColor: peach,
         padding: 15,
         marginBottom: 15,
         elevation: 5, // for Android
@@ -32,13 +38,13 @@ const styles = StyleSheet.create({
   
       },
     name: {
-        color: '#000',
+        color: raisinBlack,
         fontSize: 20,
         fontWeight: 'bold',
     },
     description: {
         fontSize: 14,
-        color: '#333',
+        color: raisinBlack,
         marginBottom: 5,
     },
     

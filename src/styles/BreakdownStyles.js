@@ -1,17 +1,18 @@
 import { StyleSheet } from "react-native";
+import colors from "../assests/colors";
 
 const styles = StyleSheet.create({
     scrollContainer:{
         flexGrow: 1,
         padding: 20,
-        backgroundColor: '#F5F5F5',
+        backgroundColor: '#F5E6E8',
       },
       title: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#534F4E',
+        color: '#302829',
         textAlign: 'center',
-        marginBottom: 20,
+        marginBottom: 0,
         textTransform: 'uppercase',
   
     },
@@ -19,6 +20,7 @@ const styles = StyleSheet.create({
       flex: 1,
       justifyContent: 'center',
       alignItems: 'center',
+      backgroundColor: '#F5E6E8',
     },
     optionsContainer: {
       flexDirection: 'row',
@@ -43,8 +45,46 @@ const styles = StyleSheet.create({
       alignItems: 'center',
     },
     spacing: {
-      marginBottom: 150, 
+      marginBottom: 50, 
     },
+    button: {
+      backgroundColor: '#FFA500',
+      paddingVertical: 0,
+      alignItems: 'center',
+      width: '33%',
+      height: '100%',
+      marginHorizontal: 0,
+      
+      alignSelf: 'center',
+  },
+  actbutton: {
+    backgroundColor: '#FEBD79',
+    paddingVertical: 0,
+    alignItems: 'center',
+    width: '34%',
+    height: '100%',
+    marginHorizontal: 0,
+    marginTop: 0,
+    alignSelf: 'center',
+},
+  buttonText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginTop: 10,
+},
+topbar: {
+  flexDirection: 'row',
+  width: '100%',
+  backgroundColor: '#FFA500',
+  alignItems: 'center',
+  paddingVertical: 0, 
+  marginBottom: 15,
+  height: 50
+  
+   
+   
+}
   });
 
 export default styles;
