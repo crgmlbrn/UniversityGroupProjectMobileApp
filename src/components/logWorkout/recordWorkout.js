@@ -57,6 +57,7 @@ const RecordWorkout = () => {
 
             <ScrollView>
             <ExerciseList exerciseItems={exerciseItems} setExerciseItems={setExerciseItems}/>
+            <View style={styles.spacer} />
             </ScrollView>
 
         </View>

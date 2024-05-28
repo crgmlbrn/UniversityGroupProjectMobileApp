@@ -14,7 +14,7 @@ const CardioExercise = (props) => {
     };
 
     return (
-        <View>
+        <View style={styles.exerciseCard}>
             <View style={styles.name}>
                 <Text style={styles.number}>{props.num + 1}</Text>
                 <TextInput style={styles.itemName} onChangeText={handleNotEmpty} placeholder={'Cardio Exercise'} />
