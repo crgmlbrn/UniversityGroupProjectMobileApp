@@ -55,6 +55,7 @@ const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleB
               })
             }
           </View>
+          <View style={styles.spacer} />
         </ScrollView>
     )
 }
