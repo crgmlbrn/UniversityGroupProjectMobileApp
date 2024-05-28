@@ -49,7 +49,8 @@ const GoalStyles = StyleSheet.create({
     detail: {
         fontSize: 14,
         color: '#302829',
-        marginBottom: 5,
+        marginBottom: 0,
+
     },
     title: { // 'Your Goals' title
       fontSize: 24,
@@ -91,15 +92,19 @@ const GoalStyles = StyleSheet.create({
         
       },
       input: {
-        height: 40,  // Height for input boxes
-        width: '99%',  // Width for input boxes
-        borderColor: '#FFA500', // Orange Outline for input boxes
-        borderWidth: 1,  // Width of outline for input boxes
-        borderRadius: 10, // Curve of corners for input boxes
-        marginBottom: 10,  // Spacing between forms
-        paddingHorizontal: 80, // Placement of grey text in input boxes
-        backgroundColor: 'white', // White background for input boxes
-        
+        padding: 2,
+        height: 40,
+        width: '60%',
+        borderColor: '#FFA500',
+        borderWidth: 1,
+        borderRadius: 10,
+        marginBottom: 10,
+        paddingHorizontal: 50,
+        backgroundColor: 'white',
+        color: 'black',
+      },
+      progressInput:{
+        fontSize: 10,
       },
       inputError: {
         borderColor: 'red',
