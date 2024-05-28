@@ -100,18 +100,7 @@ function App() {
   const [isKeyboardVisible, setKeyBoardVisible] = useState(false);
 
   useEffect(() => {
-/*     const KeyboardShowListener = Keyboard.addListener(
-      'keyboarddidshow',
-      () => {
-        setKeyBoardVisible(true);
-      }
-    );
-    const keyboardHideListener = Keyboard.addListener(
-      'keyboarddidhide',
-      () => {
-        setKeyBoardVisible(false);
-      }
-    ); */
+
     const showListener = Keyboard.addListener('keyboardDidShow', () => setKeyBoardVisible(true));
     const hideListener = Keyboard.addListener('keyboardDidHide', () => setKeyBoardVisible(false));
 
