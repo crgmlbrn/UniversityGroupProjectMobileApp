@@ -79,10 +79,10 @@ function MainTab() {
         }
       })}
     >
-      <Tab.Screen name="BreakdownMain" component={BreakdownStack} />
-      <Tab.Screen name="LogWorkout" component={LogWorkout} />
-      <Tab.Screen name="FindTemplates" component={TemplateScreen} />
-      <Tab.Screen name="ViewAccount" component={ViewAccount} />
+      <Tab.Screen name="BreakdownMain" component={BreakdownStack} options={{title: 'Breakdown'}}/>
+      <Tab.Screen name="LogWorkout" component={LogWorkout} options={{title: 'Log Workout'}}/>
+      <Tab.Screen name="FindTemplates" component={TemplateScreen} options={{title: 'Find Templates'}}/>
+      <Tab.Screen name="ViewAccount" component={ViewAccount} options={{title: 'View Account'}}/>
     </Tab.Navigator>
   );
 }
