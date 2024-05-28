@@ -11,8 +11,11 @@ import { raisinBlack,
 export const styles = StyleSheet.create({
     //styling for exercise components
     name: {
+        backgroundColor: celestialBlue,
         paddingHorizontal: 10,
         paddingVertical: 10,
+        borderTopLeftRadius: 10,
+        borderTopRightRadius: 10,
         flexDirection: 'row',
         justifyContent: 'space-between'
     },
@@ -20,14 +23,12 @@ export const styles = StyleSheet.create({
         width: 20,
         paddingVertical: 14,
         color: raisinBlack,
-        color: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold',
         textAlign: 'center'
     },
     itemName: {
         width: 150,
-        color: raisinBlack,
         color: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold'
@@ -43,10 +44,7 @@ export const styles = StyleSheet.create({
         textAlign: 'center',
     },
     body: {
-        borderBottomLeftRadius: 10,
-        borderBottomRightRadius: 10,
         flexDirection: 'column',
-        backgroundColor: mintGreen,
         padding: 10
     },
     bodyRow: {
@@ -102,19 +100,6 @@ export const styles = StyleSheet.create({
         backgroundColor: lavenderBlush,
         paddingVertical: 10
       },
-    textInput: {
-        width: 320,
-        paddingHorizontal: 15,
-        borderColor: raisinBlack,
-        borderColor: raisinBlack,
-        borderWidth: 1,
-        borderRadius: 5,
-        textAlignVertical: 'top',
-        color: raisinBlack,
-        color: raisinBlack,
-        fontSize: 14,
-        fontWeight: 'bold'
-    },
     workoutTitle:{
           backgroundColor: mintGreen,
           paddingHorizontal: 15,
@@ -123,8 +108,7 @@ export const styles = StyleSheet.create({
           borderWidth: 1,
           borderRadius: 5,
           color: raisinBlack,
-          color: raisinBlack,
-          fontSize: 14,
+          fontSize: 18,
           fontWeight: 'bold'
       },
     workoutLocation:{
@@ -135,6 +119,16 @@ export const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 5,
         color: raisinBlack,
+        fontSize: 14,
+        fontWeight: 'slightly-light'
+      },
+      workoutDescription:{
+        backgroundColor: mintGreen,
+        paddingHorizontal: 15,
+        width: '100%',
+        borderColor: peach,
+        borderWidth: 1,
+        borderRadius: 5,
         color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
@@ -180,10 +174,4 @@ export const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center'
     },
-    exerciseCard: {
-        borderRadius: 10,
-        borderColor: peach,
-        borderWidth: 1,
-        backgroundColor: celestialBlue
-    }
 });
