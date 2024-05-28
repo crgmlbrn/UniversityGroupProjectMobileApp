@@ -22,3 +22,5 @@ const ViewResistanceExercise = ({ exercise, num }) => {
         </View>
     );
 }
+
+export default ViewResistanceExercise;

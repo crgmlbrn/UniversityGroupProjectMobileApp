@@ -4,9 +4,9 @@ import React from "react";
 import { View, Text } from "react-native";
 import RecordWorkout from "../../components/logWorkout/recordWorkout";
 
-const LogWorkout = () => {
+const LogWorkout = ({route, navigation}) => {
     return ( <View>
-        <RecordWorkout />
+        <RecordWorkout navigation={navigation} route={route}/>
     </View>);
 }
 

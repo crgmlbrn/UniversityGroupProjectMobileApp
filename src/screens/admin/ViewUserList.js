@@ -39,9 +39,11 @@ const ViewUserList = ({navigation}) => {
 
   const handleSearch = query => {
     const searchQuery = query.toLowerCase();
-    const filtered = users.filter((user) =>
-      user['name'].toLowerCase().includes(searchQuery) || (String(user['email'])).includes(searchQuery)
-    );
+    const filtered = users.filter((user) => {
+      const nameExists = user.name ? user.name.toLowerCase().includes(searchQuery) : false;
+      const emailExists = user.email ? user.email.toLowerCase().includes(searchQuery) : false;
+      return nameExists || emailExists;
+    });
     setTempList(filtered);
   };
 
