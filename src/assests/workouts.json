@@ -1,74 +1,67 @@
-
 [
     {
-        "workoutName": "Chest and Shoulders",
-        "date": { "day": 5, "month": 4, "year": 2024 },
+        "title": "Chest and Shoulders",
+        "date": "05/04/2024",
         "description": "This chest and shoulders workout builds strength and definition with a mix of bench presses, shoulder presses, and fly movements. It's balanced for effective upper body development and suitable for all fitness levels.",
         "location": "Newcastle University Sports Centre",
-        "exercises": [{ "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}, { "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}, { "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}, { "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}, { "type": "resistance", "workoutName": "Bench Press", "weights": [24, 24, 22], "reps": [8, 8, 10]}]
+        "exerciseList": [
+            { "title": "Bench Press", "type": "rt", "sets": [{ "weight": "24", "reps": "8" }, { "weight": "24", "reps": "8" }, { "weight": "22", "reps": "10" }] },
+            { "title": "Shoulder Press", "type": "rt", "sets": [{ "weight": "16", "reps": "10" }, { "weight": "16", "reps": "10" }, { "weight": "14", "reps": "12" }] },
+            { "title": "Fly Movements", "type": "rt", "sets": [{ "weight": "12", "reps": "12" }, { "weight": "12", "reps": "12" }, { "weight": "10", "reps": "15" }] }
+        ]
     },
     {
-        "workoutName": "Leg Day Blast",
-        "date": { "day": 7, "month": 4, "year": 2024 },
-        "description": "A comprehensive leg workout targeting quads, hamstrings, glutes, and calves for strength and endurance.",
+        "title": "10km Run",
+        "date": "25/04/2024",
+        "description": "A challenging 10km run to build endurance and stamina.",
         "location": "Newcastle University Sports Centre",
-        "exercises": ["Squats", "Leg Press", "Lunges", "Hamstring Curls", "Calf Raises"]
+        "exerciseList": [
+            { "title": "10km Run", "type": "cardio", "distance": "10", "time": "50", "heartrate": "150", "calories": "600" }
+        ]
     },
     {
-        "workoutName": "Back and Biceps",
-        "date": { "day": 9, "month": 4, "year": 2024 },
-        "description": "Strengthen and define your back and biceps with this focused routine, featuring rows, pull-ups, and curls.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Deadlifts", "Bent Over Rows", "Lat Pulldowns", "Bicep Curls", "Hammer Curls"]
+        "title": "5km Swim",
+        "date": "27/04/2024",
+        "description": "A 5km swim to improve cardiovascular fitness and muscle endurance.",
+        "location": "Newcastle University Pool",
+        "exerciseList": [
+            { "title": "5km Swim", "type": "cardio", "distance": "5", "time": "90", "heartrate": "140", "calories": "800" }
+        ]
     },
     {
-        "workoutName": "Core Workout",
-        "date": { "day": 11, "month": 4, "year": 2024 },
-        "description": "A targeted core workout to build strength and stability in your abs and lower back.",
+        "title": "30km Cycling",
+        "date": "29/04/2024",
+        "description": "A 30km cycling session to build leg strength and cardiovascular endurance.",
         "location": "Newcastle University Sports Centre",
-        "exercises": ["Planks", "Russian Twists", "Leg Raises", "Bicycle Crunches", "Mountain Climbers"]
+        "exerciseList": [
+            { "title": "30km Cycling", "type": "cardio", "distance": "30", "time": "90", "heartrate": "130", "calories": "1000" }
+        ]
     },
     {
-        "workoutName": "Full Body HIIT",
-        "date": { "day": 13, "month": 4, "year": 2024 },
-        "description": "A high-intensity interval training session to boost cardiovascular fitness and burn calories.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Burpees", "Jump Squats", "Push-Ups", "High Knees", "Kettlebell Swings"]
+        "title": "15km Hike",
+        "date": "01/05/2024",
+        "description": "A 15km hike to improve endurance and enjoy the outdoors.",
+        "location": "Newcastle National Park",
+        "exerciseList": [
+            { "title": "15km Hike", "type": "cardio", "distance": "15", "time": "180", "heartrate": "120", "calories": "900" }
+        ]
     },
     {
-        "workoutName": "Upper Body Strength",
-        "date": { "day": 15, "month": 4, "year": 2024 },
-        "description": "An upper body workout focusing on building strength in the chest, back, and arms.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Pull-Ups", "Bench Press", "Dumbbell Rows", "Overhead Press", "Tricep Dips"]
+        "title": "10km Rowing",
+        "date": "03/05/2024",
+        "description": "A 10km rowing session to enhance full-body endurance and strength.",
+        "location": "Newcastle University Lake",
+        "exerciseList": [
+            { "title": "10km Rowing", "type": "cardio", "distance": "10", "time": "60", "heartrate": "145", "calories": "700" }
+        ]
     },
     {
-        "workoutName": "Lower Body Power",
-        "date": { "day": 17, "month": 4, "year": 2024 },
-        "description": "A workout designed to increase power and strength in the lower body, focusing on explosive movements.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Box Jumps", "Bulgarian Split Squats", "Deadlifts", "Leg Extensions", "Calf Raises"]
-    },
-    {
-        "workoutName": "Yoga Flexibility",
-        "date": { "day": 19, "month": 4, "year": 2024 },
-        "description": "A yoga session aimed at improving flexibility, balance, and relaxation.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Downward Dog", "Warrior II", "Triangle Pose", "Seated Forward Bend", "Child's Pose"]
-    },
-    {
-        "workoutName": "Cardio Burn",
-        "date": { "day": 21, "month": 4, "year": 2024 },
-        "description": "A high-intensity cardio workout designed to burn calories and improve cardiovascular fitness.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Jumping Jacks", "Mountain Climbers", "Burpees", "High Knees", "Sprint Intervals"]
-    },
-    {
-        "workoutName": "Mobility and Stretching",
-        "date": { "day": 23, "month": 4, "year": 2024 },
-        "description": "A session focused on improving overall mobility and flexibility through dynamic and static stretching.",
-        "location": "Newcastle University Sports Centre",
-        "exercises": ["Hip Circles", "Hamstring Stretch", "Quad Stretch", "Shoulder Stretch", "Cat-Cow Stretch"]
+        "title": "20km Cross-Country Skiing",
+        "date": "05/05/2024",
+        "description": "A 20km cross-country skiing workout to improve endurance and overall strength.",
+        "location": "Newcastle Ski Resort",
+        "exerciseList": [
+            { "title": "20km Cross-Country Skiing", "type": "cardio", "distance": "20", "time": "120", "heartrate": "135", "calories": "1100" }
+        ]
     }
-
 ]

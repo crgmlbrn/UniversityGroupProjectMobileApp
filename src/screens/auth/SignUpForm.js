@@ -1,3 +1,5 @@
+// Made by Maulish and Ollie
+// Purpose: To create a Sign Up Form for the user to be able to enter the details to make their account
 import React, {useState, useEffect} from 'react';
 import {
   View,
