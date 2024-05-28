@@ -4,7 +4,7 @@ import { styles } from '../../styles/TrackingStyles.js';
 
 
 
-const ResistanceExercise = ({exercise, num, updateExercise, errors, setErrors}) => {
+const ResistanceExercise = ({exercise, num, updateExercise, errors, setErrors, handleRemoveExercise}) => {
     const [localErrors, setLocalErrors] = useState({});
     const handleChange = (field, value) => {
         //As in CardioExercise, used to change a field of an exercise (in this case only title)
@@ -89,7 +89,9 @@ const ResistanceExercise = ({exercise, num, updateExercise, errors, setErrors}) 
             <View style={styles.name}>
                 <Text style={styles.number}>{num+1}</Text>
                 <TextInput style={styles.itemName} onChangeText={(text) => handleChange('title', text)} value={exercise.title} placeholder={'Resistance Exercise Name'} onBlur={() => handleBlur('exerciseTitle', exercise.title)} />
-                <Text style={styles.minus}>-</Text>
+                <TouchableOpacity onPress={handleRemoveExercise} style={styles.minus}>
+                  <Text style={styles.buttonLabel}>-</Text>
+                </TouchableOpacity>
             </View>
             <View style={styles.body}>
                 <View style={styles.bodyRow}>

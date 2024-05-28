@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { View, Text, Alert, TextInput } from "react-native";
+import { View, Text, Alert, TextInput, TouchableOpacity } from "react-native";
 import { styles } from '../../styles/TrackingStyles.js';
 
-const CardioExercise = ({exercise, num, updateExercise, errors, setErrors}) => {
+const CardioExercise = ({exercise, num, updateExercise, errors, setErrors, handleRemoveExercise}) => {
     const [localErrors, setLocalErrors] = useState({});
 
     const handleChange = (field, value) => {
@@ -76,7 +76,9 @@ const CardioExercise = ({exercise, num, updateExercise, errors, setErrors}) => {
             <View style={styles.name}>
                 <Text style={styles.number}>{num + 1}</Text>
                 <TextInput style={styles.itemName}  onChangeText={(text) => handleChange('title', text)} placeholder={'Cardio Exercise'}  value={exercise.title} onBlur={() => handleBlur('exerciseTitle', exercise.title)}/>
-                <Text style={styles.minus}>-</Text>
+                <TouchableOpacity onPress={handleRemoveExercise} style={styles.minus}>
+                  <Text style={styles.buttonLabel}>-</Text>
+                </TouchableOpacity>
             </View>
             <View style={styles.body}>
                 <View style={styles.bodyRow}>
