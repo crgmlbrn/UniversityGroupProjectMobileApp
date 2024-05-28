@@ -40,7 +40,7 @@ const RecordWorkout = ({route, navigation}) => {
       setErrors({});
       setAlertVisible(false);
       setAlertMessage('');
-    }, [template])
+    }, [template.title])
   )
 
 
