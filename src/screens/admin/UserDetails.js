@@ -1,3 +1,5 @@
+// Made by Maulish
+// Purpose: To create 
 import  React, {useState, useEffect} from 'react';
 import { View, Text, Button, CheckBox } from 'react-native';
 import styles from '../../styles/UserDetailsStyles';

@@ -1,7 +1,7 @@
 import React from "react";
-import { View, Text, ScrollView } from "react-native";
+import { View, Text } from "react-native";
 import { styles } from "../../styles/PastWorkoutStyles";
-import PastWorkoutExercises from "./PastWorkoutExercises";
+import ViewExerciseList from "./ViewExerciseList";
 
 const ViewPastWorkout = ({ workout }) => {
     console.log('Workout prop:', workout);
@@ -21,9 +21,7 @@ const ViewPastWorkout = ({ workout }) => {
                     <Text style={styles.workoutDetails}>{workout["location"]}</Text>
                 </View>
 
-                <ScrollView>
-                    <PastWorkoutExercises exercises={workout["exercises"]} />
-                </ScrollView>
+                    <ViewExerciseList exercises={workout.exerciseList} />
             </View>
         </View>
     );

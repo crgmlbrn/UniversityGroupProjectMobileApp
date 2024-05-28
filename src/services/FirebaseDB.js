@@ -1,9 +1,14 @@
+// Code made by Maulish
+// Purpose: To save, Fetch and Log user details
 import firestore from '@react-native-firebase/firestore';
-import auth from "@react-native-firebase/auth";
+import auth from '@react-native-firebase/auth';
 
 export const saveDetailsToDB = async (userId, userDetails) => {
   try {
-    await firestore().collection('users').doc(userId).set(userDetails, { merge: true });
+    await firestore()
+      .collection('users')
+      .doc(userId)
+      .set(userDetails, {merge: true});
     console.log(`User details saved successfully ${userDetails}`);
   } catch (error) {
     console.error('Error saving user details:', error);
@@ -11,7 +16,7 @@ export const saveDetailsToDB = async (userId, userDetails) => {
   }
 };
 
-export const fetchUserDetails = async (userId) => {
+export const fetchUserDetails = async userId => {
   try {
     const userDoc = await firestore().collection('users').doc(userId).get();
     if (userDoc.exists) {
@@ -27,16 +32,16 @@ export const fetchUserDetails = async (userId) => {
 
 export const updateNewsletterPreference = async (userId, preference) => {
   try {
-    await firestore().collection('users').doc(userId).update({ newsletter: preference });
+    await firestore()
+      .collection('users')
+      .doc(userId)
+      .update({newsletter: preference});
     console.log('Newsletter preference updated successfully');
   } catch (error) {
     console.error('Error updating newsletter preference:', error);
     throw error;
   }
 };
-
-
-
 
 export const updateUserDetails = async (userId, userDetails) => {
   try {
@@ -60,7 +65,11 @@ export const updateUserDetails = async (userId, userDetails) => {
 
 export const addGoal = async (userId, goal) => {
   try {
-    await firestore().collection('users').doc(userId).collection('goals').add(goal);
+    await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('goals')
+      .add(goal);
     console.log('Goal added successfully');
   } catch (error) {
     console.error('Error adding goal:', error);
@@ -68,10 +77,14 @@ export const addGoal = async (userId, goal) => {
   }
 };
 
-export const fetchGoals = async (userId) => {
+export const fetchGoals = async userId => {
   try {
-    const goalsSnapshot = await firestore().collection('users').doc(userId).collection('goals').get();
-    const goals = goalsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    const goalsSnapshot = await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('goals')
+      .get();
+    const goals = goalsSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()}));
     return goals;
   } catch (error) {
     console.error('Error fetching goals:', error);
@@ -81,9 +94,14 @@ export const fetchGoals = async (userId) => {
 
 export const updateGoalProgress = async (userId, goalId, newProgress) => {
   try {
-    await firestore().collection('users').doc(userId).collection('goals').doc(goalId).update({
-      progress: newProgress
-    });
+    await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('goals')
+      .doc(goalId)
+      .update({
+        progress: newProgress,
+      });
     console.log('Goal progress updated successfully');
   } catch (error) {
     console.error('Error updating goal progress:', error);
@@ -93,7 +111,12 @@ export const updateGoalProgress = async (userId, goalId, newProgress) => {
 
 export const deleteGoal = async (userId, goalId) => {
   try {
-    await firestore().collection('users').doc(userId).collection('goals').doc(goalId).delete();
+    await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('goals')
+      .doc(goalId)
+      .delete();
     console.log('Goal deleted successfully');
   } catch (error) {
     console.error('Error deleting goal:', error);
@@ -103,7 +126,10 @@ export const deleteGoal = async (userId, goalId) => {
 
 export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
   try {
-    await firestore().collection('users').doc(userId).set(trainerDetails, { merge: true });
+    await firestore()
+      .collection('users')
+      .doc(userId)
+      .set(trainerDetails, {merge: true});
     console.log('Personal trainer details saved successfully');
   } catch (error) {
     console.error('Error saving personal trainer details:', error);
@@ -113,8 +139,14 @@ export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
 
 export const fetchPersonalTrainers = async () => {
   try {
-    const trainersSnapshot = await firestore().collection('users').where('role', '==', 'PT').get();
-    const trainers = trainersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    const trainersSnapshot = await firestore()
+      .collection('users')
+      .where('role', '==', 'PT')
+      .get();
+    const trainers = trainersSnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
     return trainers;
   } catch (error) {
     console.error('Error fetching personal trainers:', error);
@@ -122,11 +154,11 @@ export const fetchPersonalTrainers = async () => {
   }
 };
 
-export const approvePTApplication = async (userId) => {
+export const approvePTApplication = async userId => {
   try {
     await firestore().collection('users').doc(userId).update({
       role: 'PT',
-      appliedForPT: false
+      appliedForPT: false,
     });
     console.log('PT application approved successfully');
   } catch (error) {
@@ -135,13 +167,13 @@ export const approvePTApplication = async (userId) => {
   }
 };
 
-export const rejectPTApplication = async (userId) => {
+export const rejectPTApplication = async userId => {
   try {
     await firestore().collection('users').doc(userId).update({
       appliedForPT: false,
       description: firestore.FieldValue.delete(),
       speciality: firestore.FieldValue.delete(),
-      location: firestore.FieldValue.delete()
+      location: firestore.FieldValue.delete(),
     });
     console.log('PT application rejected and fields deleted successfully');
   } catch (error) {
@@ -150,5 +182,80 @@ export const rejectPTApplication = async (userId) => {
   }
 };
 
+export const addTemplateToUser = async (userId, newTemplate) => {
+  try {
+    const templateRef = await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('templates')
+      .add({
+        title: newTemplate.title,
+        description: newTemplate.description,
+      });
+
+    const exercisePromises = newTemplate.exerciseList.map(async exercise => {
+      const exerciseRef = await templateRef.collection('exercises').add({
+        title: exercise.title,
+        type: exercise.type,
+
+        ...exercise,
+      });
+
+      if (exercise.type === 'rt') {
+        const setPromises = exercise.sets.map(async set => {
+          await exerciseRef.collection('sets').add(set);
+        });
+        await Promise.all(setPromises);
+      }
+    });
+
+    await Promise.all(exercisePromises);
+
+    console.log('Template added successfully');
+  } catch (error) {
+    console.error('Error adding template:', error);
+    throw error;
+  }
+};
 
 
+
+export const addWorkoutToUser = async (userId, newWorkout) => {
+  try {
+
+    const workoutRef = await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('workouts')
+      .add({
+        title: newWorkout.title,
+        location: newWorkout.location,
+        date: newWorkout.date,
+        description: newWorkout.description,
+      });
+
+
+    const exercisePromises = newWorkout.exerciseList.map(async (exercise) => {
+      const exerciseRef = await workoutRef.collection('exercises').add({
+        title: exercise.title,
+        type: exercise.type,
+
+        ...exercise,
+      });
+
+      if (exercise.type === 'rt') {
+        const setPromises = exercise.sets.map(async (set) => {
+          await exerciseRef.collection('sets').add(set);
+        });
+        await Promise.all(setPromises);
+      }
+    });
+
+    await Promise.all(exercisePromises);
+
+    console.log('Workout added successfully');
+  } catch (error) {
+    console.error('Error adding workout:', error);
+    throw error;
+  }
+};

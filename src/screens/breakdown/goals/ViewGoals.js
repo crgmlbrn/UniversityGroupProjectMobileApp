@@ -7,6 +7,7 @@ import GoalStyles from '../../../styles/GoalStyles';
 import GoalList from '../../../components/breakdown/goals/GoalList';
 import {fetchGoals} from '../../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
+import BreakdownBar from '../../../components/breakdown/BreakdownBar';
 
 const ViewGoals = ({navigation}) => {
   const [goals, setGoals] = useState([]);
@@ -42,7 +43,10 @@ const ViewGoals = ({navigation}) => {
   }
 
   return (
+    <View>
+      <BreakdownBar navigation={navigation}/>
     <View style={GoalStyles.container}>
+      
       <Text title="Goals" style={GoalStyles.screenHeader} />
       <Button
         title="Add new goal"
@@ -54,6 +58,7 @@ const ViewGoals = ({navigation}) => {
       ) : (
         <Text>No goals found</Text>
       )}
+    </View>
     </View>
   );
 };

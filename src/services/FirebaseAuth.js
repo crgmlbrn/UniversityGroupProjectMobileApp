@@ -1,3 +1,5 @@
+// Code made by Maulish
+// Purpose: To create an authentication system with Firebase
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
 
