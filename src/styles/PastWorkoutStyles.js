@@ -22,16 +22,10 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-around',
         alignItems: 'center',
       },
-    decription: {
-        width: '100%',
-        flexDirection: 'row',
-        justifyContent:'space-around',
-        alignItems: 'center'
-      },
   workoutName:{
           width: 200,
           color: raisinBlack,
-          fontSize: 14,
+          fontSize: 20,
           fontWeight: 'bold'
       },
   workoutDescription:{
