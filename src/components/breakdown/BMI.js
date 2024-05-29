@@ -58,7 +58,7 @@ const BMIScale = () => {
         range = "You are overweight.";
         indication = '#FFBF00';
     } else {
-        range = "You are obsese!";
+        range = "You are obese!";
         indication = 'red';
     }
     return (
