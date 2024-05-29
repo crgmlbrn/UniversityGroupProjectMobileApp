@@ -9,15 +9,19 @@ import {
 import auth from '@react-native-firebase/auth';
 import { logoutUser } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
+import Loading from '../../components/loading';
 
 const ViewAccount = ({ navigation }) => {
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
+  
+
   useFocusEffect(
     useCallback(() => {
       const getUserDetails = async () => {
+        console.log('fetching details')
         try {
           const currentUser = auth().currentUser;
           if (currentUser) {
@@ -37,12 +41,13 @@ const ViewAccount = ({ navigation }) => {
     }, [])
   );
 
-  const handleNewsLetterChange = async value => {
+
+  const handleNewsLetterChange = async (value) => {
     try {
       const currentUser = auth().currentUser;
       if (currentUser) {
         await updateNewsletterPreference(currentUser.uid, value);
-        await getUserDetails();
+        setUserData((prevData) => ({ ...prevData, newsletter: value }));
       } else {
         console.log('No user is currently logged in');
       }
@@ -67,9 +72,11 @@ const ViewAccount = ({ navigation }) => {
       return null;
     }
 
-    if (userData.ptApplicationStatus === 'under_review') {
+
+
+    if (userData.appliedForPT === true) {
       return <Text>Your application to become a personal trainer is under review.</Text>;
-    }
+    } 
 
     return (
       <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("PTDetailsForm")}>
@@ -80,9 +87,7 @@ const ViewAccount = ({ navigation }) => {
 
   if (!userData) {
     return (
-      <View style={styles.loadingContainer}>
-        <Text>Loading...</Text>
-      </View>
+      <Loading />
     );
   }
 

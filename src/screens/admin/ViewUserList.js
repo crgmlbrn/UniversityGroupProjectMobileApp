@@ -6,6 +6,7 @@ import SearchBar from '../../components/admin/SearchBar';
 import styles from '../../styles/ViewUserListStyles';
 import { fetchUsers } from '../../services/FirebaseAdmin';
 import CustomAlert from '../../components/CustomAlert';
+import Loading from '../../components/loading';
 
 const ViewUserList = ({ navigation }) => {
   const [filteredUsers, setFilteredUsers] = useState([]);
@@ -52,10 +53,7 @@ const ViewUserList = ({ navigation }) => {
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0000ff" />
-        <Text>Loading...</Text>
-      </View>
+      <Loading />
     );
   }
 
