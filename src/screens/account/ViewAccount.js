@@ -15,9 +15,12 @@ const ViewAccount = ({ navigation }) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
+  
+
   useFocusEffect(
     useCallback(() => {
       const getUserDetails = async () => {
+        console.log('fetching details')
         try {
           const currentUser = auth().currentUser;
           if (currentUser) {
@@ -37,12 +40,14 @@ const ViewAccount = ({ navigation }) => {
     }, [])
   );
 
-  const handleNewsLetterChange = async value => {
+
+  // TODO: broken, fix this
+  const handleNewsLetterChange = async (value) => {
     try {
       const currentUser = auth().currentUser;
       if (currentUser) {
         await updateNewsletterPreference(currentUser.uid, value);
-        await getUserDetails();
+        setUserData((prevData) => ({ ...prevData, newsletter: value }));
       } else {
         console.log('No user is currently logged in');
       }
@@ -69,7 +74,7 @@ const ViewAccount = ({ navigation }) => {
 
     if (userData.ptApplicationStatus === 'under_review') {
       return <Text>Your application to become a personal trainer is under review.</Text>;
-    }
+    } z
 
     return (
       <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("PTDetailsForm")}>
