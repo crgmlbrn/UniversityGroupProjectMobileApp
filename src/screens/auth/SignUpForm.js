@@ -6,7 +6,6 @@ import { signUpWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/SignUpFormStyles';
 import validate from '../../services/SignUpValidate';
-import auth from '@react-native-firebase/auth';
 import Loading from '../../components/loading';
 
 const SignUpForm = ({ navigation, route }) => {
@@ -52,16 +51,16 @@ const SignUpForm = ({ navigation, route }) => {
     }
   };
 
-  if (loading) {
-    return (
-      <Loading />
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <Loading />
+  //   );
+  // }
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.innerContainer}>
-        <Text style={styles.title}>
+      <View style={styles.innerContainer} >
+        <Text style={styles.title} testID='signUpTitle'>
           {isAdminSignup ? 'Register New Admin' : 'Sign Up'}
         </Text>
         <View style={styles.separator} />
@@ -71,8 +70,9 @@ const SignUpForm = ({ navigation, route }) => {
           onChangeText={setEmail}
           onBlur={() => handleBlur('email', email)}
           style={[styles.input, errors.email && styles.inputError]}
+          testID='emailInput'
         />
-        {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+        {errors.email && <Text style={styles.error} testID='emailError'>{errors.email}</Text>}
         <TextInput
           placeholder="Password"
           value={password}
@@ -80,10 +80,11 @@ const SignUpForm = ({ navigation, route }) => {
           onBlur={() => handleBlur('password', password)}
           style={[styles.input, errors.password && styles.inputError]}
           secureTextEntry
+          testID='passwordInput'
         />
-        {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-          <Text style={styles.buttonText}>
+        {errors.password && <Text style={styles.error} testID='passwordError'>{errors.password}</Text>}
+        <TouchableOpacity style={styles.button} onPress={handleSubmit} testID='signUpButton'>
+          <Text style={styles.buttonText} testID='signUpButtonLabel'>
             {isAdminSignup ? 'Add Admin Details' : 'Continue'}
           </Text>
         </TouchableOpacity>
@@ -91,6 +92,7 @@ const SignUpForm = ({ navigation, route }) => {
         <CustomAlert
           visible={alertVisible}
           message={alertMessage}
+          testId={'alert'}
           onClose={() => {
             setAlertVisible(false);
             if (alertMessage === 'User registered successfully') {
