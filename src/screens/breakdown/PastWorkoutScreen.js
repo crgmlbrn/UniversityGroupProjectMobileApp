@@ -6,7 +6,8 @@ import {Text, View, ScrollView} from 'react-native';
 import styles from '../../styles/PastWorkoutsStyles';
 // import workouts from '../../assests/workouts.json';
 import BreakdownBar from '../../components/breakdown/BreakdownBar';
-import PastWorkoutCardList from '../../components/pastWorkout/PastWorkoutCardList';
+// import PastWorkoutCardList from '../../components/pastWorkout/PastWorkoutCardList';
+import PastWorkoutCard from '../../components/pastWorkout/PastWorkoutCard';
 import {fetchWorkouts} from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
 import Loading from '../../components/loading';
@@ -62,7 +63,14 @@ const PastWorkoutScreen = ({navigation}) => {
         <BreakdownBar navigation={navigation}/>
         <ScrollView>
             <Text style={styles.title}>Past Workouts</Text>
-            <PastWorkoutCardList navigation={navigation} workouts={workouts}/>
+            {workouts.map((workout, index) => (
+            <PastWorkoutCard
+                key={index}
+                workout={workout}
+                navigation={navigation}
+                />
+
+        ))}
         </ScrollView>
     </View>
   );
