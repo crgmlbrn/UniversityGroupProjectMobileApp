@@ -45,25 +45,24 @@ const BMIScale = () => {
 
     if (BMI <= 18.5) {
         range = "You are severely underweight!"
-        indication = 'red';
+        indication = '#ff6961';
     } else if (BMI <= 20) {
         range = "You are underweight.";
-        indication = '#FFBF00';
+        indication = '#ffb347';
     } else if (BMI <= 25) {
         range = "You are a healthy weight for your height!";
-        indication = 'green';
+        indication = '#77dd77';
     } else if (BMI <= 30) {
         range = "You are overweight.";
-        indication = '#FFBF00';
+        indication = '#ffb347';
     } else {
         range = "You are obese!";
-        indication = 'red';
+        indication = '#ff6961';
     }
     return (
         <View style={[styles.BMICard, {backgroundColor: indication}]}>
             <Text style={styles.bmitext}>Your BMI is {BMI}.</Text>
             <Text style={styles.bmitext}>{range}</Text>
-            <Text style={styles.bmitext}>A healthy weight for your height is {healthyWeight}kg.</Text>
         </View>
     )
 }

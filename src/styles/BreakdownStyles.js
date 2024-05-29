@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import colors from "../assests/colors";
+import {raisinBlack} from "../assests/colors";
 
 const styles = StyleSheet.create({
   scrollContainer: {
@@ -90,8 +90,8 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     alignItems: 'center',
     width: '95%',
-    
-    
+    borderWidth: 1,    
+    borderColor: raisinBlack
   },
   bmitext: {
     color: '#302829',
