@@ -15,6 +15,13 @@ const styles = StyleSheet.create({
     height: '100%',
     backgroundColor: lavenderBlush,
   },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginVertical: 20,
+    textAlign: 'center',
+    color: raisinBlack,
+  },
   scrollContainer: {
         flexGrow: 1,
         padding: 20,

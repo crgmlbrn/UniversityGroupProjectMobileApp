@@ -68,8 +68,10 @@ const TemplateScreen = ({navigation}) => {
         />
       </View> */}
       <View style={styles.topbar}>
+      
       <TouchableOpacity style={showCards===true ? styles.actbutton : styles.button} onPress={() => setShowCards(true)}>
         <Text style={styles.buttonText}>Templates</Text>
+        
       </TouchableOpacity>
       <TouchableOpacity style={showCards===false ? styles.actbutton : styles.button} onPress={() => setShowCards(false)}>
         <Text style={styles.buttonText}>Find Personal Trainers</Text>
@@ -79,7 +81,9 @@ const TemplateScreen = ({navigation}) => {
         <ShowTemplateCards navigation={navigation} templates={templates} fromPT={false} />
       ) : (
         <PersonalTrainerList navigation={navigation} />
+        
       )}
+      
     </View>
   );
 };
