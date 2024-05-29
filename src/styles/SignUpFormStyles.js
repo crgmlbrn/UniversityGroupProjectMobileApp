@@ -37,12 +37,12 @@ const styles = StyleSheet.create({
     input: {
         height: 40,
         width: '100%',
-        borderColor: sandyBrown,
+        borderColor: peach,
         borderWidth: 1,
-        borderRadius: 25,
+        borderRadius: 5,
         marginBottom: 10,
         paddingHorizontal: 10,
-        backgroundColor: 'white',
+        backgroundColor: mintGreen,
         color: raisinBlack,
     },
     inputError: {
@@ -56,6 +56,7 @@ const styles = StyleSheet.create({
     button: {
         backgroundColor: sandyBrown,
         borderRadius: 25,
+        borderWidth: 1,
         borderColor: raisinBlack,
         paddingVertical: 10,
         paddingHorizontal: 20,
