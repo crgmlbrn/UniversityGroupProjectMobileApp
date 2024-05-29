@@ -132,4 +132,129 @@ describe('LoginScreen tests', ()=>{
             expect(queryByTestId('emailError')).toBeNull();
             });
         });
+
+    it('validates password field without input', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(passwordInput, '');
+        fireEvent.press(loginButton);
+
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password is required');
+            });
+        });
+
+    it('validates password field with invalid input 5 characters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(passwordInput, 'inval');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must be at least 6 characters');
+            });
+        });
+
+    it('validates password field with invalid input equal to 6 characters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(passwordInput, 'invali');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one uppercase letter');
+            });
+        });
+
+    it('validates password field with invalid input no lowercase letters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(passwordInput, 'INVALID-PASSWORD1');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one lowercase letter');
+            });
+        });
+
+    it('validates password field with invalid input no numbers', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(passwordInput, 'Invalid-password');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one number');
+            });
+        });
+        
+    it('validates password field with invalid input no special characters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(passwordInput, 'invalidPassword1');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one special character');
+            });
+        });
+
+    it('validates password field with invalid input no uppercase letters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(passwordInput, 'invalid-password1');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one uppercase letter');
+            });
+        });
+    it('validates password field with valid input', async () => {
+        const { getByPlaceholderText, getByTestId, getByText, queryByTestId } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(passwordInput, 'Valid!Password1');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            expect(queryByTestId('passwordError')).toBeNull();
+            });
+        });
 });
