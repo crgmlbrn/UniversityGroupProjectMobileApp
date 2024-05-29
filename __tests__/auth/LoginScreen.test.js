@@ -277,7 +277,8 @@ describe('LoginScreen tests', ()=>{
         signInWithEmailAndPassword.mockResolvedValue({
             user: { email: 'validEmail@validAddress.com' }
         });
-        const { getByTestId } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        const navigateMock = jest.fn();
+        const { getByTestId } = render(<LoginScreen navigation={{ navigate: navigateMock }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const emailInput = getByTestId('emailInput'); 
@@ -299,6 +300,10 @@ describe('LoginScreen tests', ()=>{
             expect(alertButton).toBeTruthy();
             expect(alertButtonLabel).toBeTruthy();
             expect(alertButtonLabel.props.children).toBe('OK');
+
+            fireEvent.press(alertButton);
+
+            expect(navigateMock).toHaveBeenCalledWith('MainTab');
             });
     });
 
@@ -306,7 +311,8 @@ describe('LoginScreen tests', ()=>{
         const errorMessage = "Invalid credentials";
         signInWithEmailAndPassword.mockRejectedValue(new Error(errorMessage));
 
-        const { getByTestId } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        const navigateMock = jest.fn();
+        const { getByTestId } = render(<LoginScreen navigation={{ navigate: navigateMock }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const emailInput = getByTestId('emailInput'); 
@@ -328,6 +334,9 @@ describe('LoginScreen tests', ()=>{
             expect(alertButton).toBeTruthy();
             expect(alertButtonLabel).toBeTruthy();
             expect(alertButtonLabel.props.children).toBe('OK');
+            fireEvent.press(alertButton);
+
+            expect(navigateMock).not.toHaveBeenCalledWith('MainTab');
             });
     });
 });
