@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
     width: '33%',
     height: '100%',
     marginHorizontal: 0,
+    marginVeritcal: 20,
     alignSelf: 'center',
   },
   actbutton: {
@@ -63,23 +64,20 @@ const styles = StyleSheet.create({
     width: '34%',
     height: '100%',
     marginHorizontal: 0,
-    marginTop: 0,
+    marginVeritcal: 20,
     alignSelf: 'center',
   },
   buttonText: {
     color: 'white',
     fontSize: 18,
     fontWeight: 'bold',
-    marginTop: 10,
+    marginVertical: 10,
   },
   topbar: {
     flexDirection: 'row',
     width: '100%',
     backgroundColor: '#FFA500',
     alignItems: 'center',
-    paddingVertical: 0,
-    marginBottom: 15,
-    height: 50
   },
   loadingContainer: {
     flex: 1,
