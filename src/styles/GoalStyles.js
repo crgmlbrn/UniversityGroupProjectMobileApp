@@ -1,6 +1,14 @@
 // Created by Hal 180722370
 // Stylesheet that contains all of the styles for the relevant goal screens and components
 import { StyleSheet } from 'react-native';
+import {
+  raisinBlack,
+  sandyBrown,
+  lavenderBlush,
+  mintGreen,
+  peach,
+  celestialBlue
+} from '../assests/colors';
 
 const GoalStyles = StyleSheet.create({
     container: {
@@ -127,16 +135,18 @@ const GoalStyles = StyleSheet.create({
         alignSelf: 'flex-start',
       },
       button: { // Submit button for input form
-        backgroundColor: '#FFA500', // Orange submit button
+        backgroundColor: sandyBrown, // Orange submit button
         borderRadius: 10,
         paddingVertical: 10,
         paddingHorizontal: 20,
         marginTop: 50,
         alignSelf: 'center',
+        borderWidth: 1,
+        borderColor: raisinBlack
 
       },
       buttonText: { // Font size for input button
-        color: 'white',
+        color: lavenderBlush,
         fontSize: 18,
         fontWeight: 'bold',
       },
