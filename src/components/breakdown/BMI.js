@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native'
 import { fetchUserDetails, } from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
-import styles from '../../styles/ViewAccountStyles';
+import styles from '../../styles/BreakdownStyles';
 
 
 const BMIScale = () => {
@@ -41,29 +41,31 @@ const BMIScale = () => {
         );
     }
     const BMI = ((userData.weight) / (userData.height * userData.height) * 10000).toFixed(2);
+    const healthyWeight = ((25 * userData.height *userData.height)/10000).toFixed(0);
     let range;
     let indication;
 
-    if (BMI <= 15) {
+    if (BMI <= 18.5) {
         range = "You are severely underweight!"
         indication = 'red';
-    } else if (BMI <= 18.5) {
+    } else if (BMI <= 20) {
         range = "You are underweight.";
-        indication = 'amber';
+        indication = '#FFBF00';
     } else if (BMI <= 25) {
         range = "You are a healthy weight for your height!";
         indication = 'green';
     } else if (BMI <= 30) {
-        range = "you are overweight.";
-        indication = 'amber';
+        range = "You are overweight.";
+        indication = '#FFBF00';
     } else {
-        range = "You are a fat fuck!";
+        range = "You are obsese!";
         indication = 'red';
     }
     return (
-        <View style={{ borderRadius: 10, borderColor: '#FAC6A0', borderWidth: 1, backgroundColor: indication }}>
-            <Text style={{color: '#000'}}>Your BMI is {BMI}</Text>
-            <Text style={{color: '#000'}}>{range}</Text>
+        <View style={[styles.BMICard, {backgroundColor: indication}]}>
+            <Text style={styles.bmitext}>Your BMI is {BMI}.</Text>
+            <Text style={styles.bmitext}>{range}</Text>
+            <Text style={styles.bmitext}>A healthy weight for your height is {healthyWeight}kg.</Text>
         </View>
     )
 }
