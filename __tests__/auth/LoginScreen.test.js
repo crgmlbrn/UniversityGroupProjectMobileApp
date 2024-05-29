@@ -1,12 +1,14 @@
 import React from 'react';
 import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import LoginScreen from '../../src/screens/auth/LoginScreen';
+import { signInWithEmailAndPassword } from '../../src/services/FirebaseAuth';
 
 jest.mock('../../src/services/FirebaseAuth', () => ({
     signInWithEmailAndPassword: jest.fn(),
-  }));
+}));
 
 describe('LoginScreen tests', ()=>{
+
     it('renders correctly', () => {
         const { getByPlaceholderText, getByTestId, queryByTestId } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
         
@@ -258,13 +260,42 @@ describe('LoginScreen tests', ()=>{
             });
         });
 
-        it('navigates to SignUp screen on pressing the signUpButton', () => {
-            const navigateMock = jest.fn();
-            const { getByTestId } = render(<LoginScreen navigation={{ navigate: navigateMock }} />);
-            
-            const signUpButton = getByTestId('signUpButton');
-            fireEvent.press(signUpButton);
-    
-            expect(navigateMock).toHaveBeenCalledWith('SignUp');
+    it('navigates to SignUp screen on pressing the signUpButton', () => {
+        const navigateMock = jest.fn();
+        const { getByTestId } = render(<LoginScreen navigation={{ navigate: navigateMock }} />);
+        
+        const signUpButton = getByTestId('signUpButton');
+        fireEvent.press(signUpButton);
+
+        expect(navigateMock).toHaveBeenCalledWith('SignUp');
+    });
+
+    it('renders an alert object on submitting valid credentials', async () => {
+        signInWithEmailAndPassword.mockResolvedValue({
+            user: { email: 'validEmail@validAddress.com' }
         });
+        const { getByTestId } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const emailInput = getByTestId('emailInput'); 
+        const loginButton = getByTestId('loginButton');
+
+        fireEvent.changeText(passwordInput, 'Valid!Password1');
+        fireEvent.changeText(emailInput, 'validEmail@validAddress.com');
+        fireEvent.press(loginButton);
+
+        await waitFor(() => {
+            const alert = getByTestId('alert');
+            const alertLabel = getByTestId('alertLabel');
+            const alertButton = getByTestId('alertButton');
+            const alertButtonLabel = getByTestId('alertButtonLabel');
+
+            expect(alert).toBeTruthy();
+            expect(alertLabel).toBeTruthy();
+            expect(alertLabel.props.children).toBe('User signed in successfully');
+            expect(alertButton).toBeTruthy();
+            expect(alertButtonLabel).toBeTruthy();
+            expect(alertButtonLabel.props.children).toBe('OK');
+            });
+    });
 });

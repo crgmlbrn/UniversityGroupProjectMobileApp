@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import Modal from 'react-native-modal';
 import styles from '../styles/CustomAlertStyles';
 
-const CustomAlert = ({ visible, message, onClose }) => {
+const CustomAlert = ({ visible, message, onClose, testId }) => {
   return (
     <Modal
       isVisible={visible}
@@ -13,10 +13,10 @@ const CustomAlert = ({ visible, message, onClose }) => {
       onBackButtonPress={onClose}
       style={styles.modal}
     >
-      <View style={styles.alertContainer}>
-        <Text style={styles.alertMessage}>{message}</Text>
-        <TouchableOpacity style={styles.button} onPress={onClose}>
-          <Text style={styles.buttonText}>OK</Text>
+      <View style={styles.alertContainer} testID={testId}>
+        <Text style={styles.alertMessage} testID={`${testId}Label`}>{message}</Text>
+        <TouchableOpacity style={styles.button} onPress={onClose} testID={`${testId}Button`}>
+          <Text style={styles.buttonText} testID={`${testId}ButtonLabel`}>OK</Text>
         </TouchableOpacity>
       </View>
     </Modal>

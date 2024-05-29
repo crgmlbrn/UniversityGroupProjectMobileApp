@@ -121,13 +121,13 @@ const LoginScreen = ({ navigation }) => {
                 <CustomAlert
                     visible={alertVisible}
                     message={alertMessage}
+                    testId={'alert'}
                     onClose={() => {
                         setAlertVisible(false);
                         if (alertMessage === 'User signed in successfully') {
                             navigation.navigate("MainTab");
                         }
                     }}
-                    testID='alert'
                 />
             </View>
         </ScrollView>
