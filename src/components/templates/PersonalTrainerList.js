@@ -4,6 +4,7 @@ import { Text, ScrollView, View, StyleSheet } from 'react-native';
 import PersonalTrainer from './PersonalTrainerCard';
 import styles from '../../styles/PTListStyles';
 import { fetchPersonalTrainers } from '../../services/FirebaseDB';
+import Loading from '../loading';
 
 
 const PersonalTrainerList = ({navigation}) => {
@@ -32,9 +33,7 @@ const PersonalTrainerList = ({navigation}) => {
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
-        <Text>Loading...</Text>
-      </View>
+      <Loading />
     );
   }
 
