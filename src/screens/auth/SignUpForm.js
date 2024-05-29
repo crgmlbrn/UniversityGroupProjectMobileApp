@@ -7,7 +7,6 @@ import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/SignUpFormStyles';
 import validate from '../../services/SignUpValidate';
 import auth from '@react-native-firebase/auth';
-import Loading from '../../components/loading';
 
 const SignUpForm = ({ navigation, route }) => {
   const { isAdminSignup } = route.params || { isAdminSignup: false };
