@@ -31,15 +31,17 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     borderColor: peach,
     borderWidth: 1,
+    marginVertical: 10,
   },
   label: {
     fontSize: 18,
     color: raisinBlack,
-    marginBottom: 10,
+    marginBottom: 5,
   },
-  value: {
+  detail: {
     fontWeight: 'bold',
     color: raisinBlack,
+    marginBottom: 15,
   },
   switchContainer: {
     flexDirection: 'row',
@@ -52,12 +54,34 @@ const styles = StyleSheet.create({
     backgroundColor: peach,
     marginVertical: 10,
   },
-  loading: {
+  loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     fontSize: 18,
     color: raisinBlack,
+  },
+  button: {
+    backgroundColor: sandyBrown,
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 25,
+    borderColor: raisinBlack,
+    borderWidth: 1,
+    shadowColor: raisinBlack,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+    marginTop: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: lavenderBlush,
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
   },
   logoutButton: {
     color: sandyBrown,
@@ -65,7 +89,13 @@ const styles = StyleSheet.create({
   },
   changePassButton: {
     color: sandyBrown,
-  }
+  },
+  form: {
+    marginBottom: 20,
+  },
+  formField: {
+    marginBottom: 15,
+  },
 });
 
 export default styles;

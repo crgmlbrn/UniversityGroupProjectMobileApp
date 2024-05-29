@@ -49,33 +49,39 @@ const styles = StyleSheet.create({
     },
     button: {
       backgroundColor: '#FFA500',
-      paddingVertical: 10,
+      paddingVertical: 0,
       alignItems: 'center',
-      width: 130,
-      height: 50,
+      width: '33%',
+      height: '100%',
       marginHorizontal: 0,
-      marginTop: 30,
+      
       alignSelf: 'center',
   },
   actbutton: {
     backgroundColor: '#FEBD79',
-    paddingVertical: 10,
+    paddingVertical: 0,
     alignItems: 'center',
-    width: 130,
-    height: 50,
+    width: '34%',
+    height: '100%',
     marginHorizontal: 0,
-    marginTop: 30,
+    marginTop: 0,
     alignSelf: 'center',
 },
   buttonText: {
     color: 'white',
     fontSize: 18,
     fontWeight: 'bold',
+    marginTop: 10,
 },
 topbar: {
   flexDirection: 'row',
   width: '100%',
   backgroundColor: '#FFA500',
+  alignItems: 'center',
+  paddingVertical: 0, 
+  marginBottom: 15,
+  height: 50
+  
    
    
 }

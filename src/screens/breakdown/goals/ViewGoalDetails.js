@@ -3,11 +3,11 @@
 import { View } from "react-native";
 import GoalDetails from "../../../components/breakdown/goals/GoalDetails";
 
-const ViewGoalDetails = ({route}) =>{
+const ViewGoalDetails = ({route, navigation}) =>{
     const {goal} = route.params;
     return(
         <View>
-            <GoalDetails goal={goal}/>
+            <GoalDetails goal={goal} navigation={navigation}/>
         </View>
     );
 }

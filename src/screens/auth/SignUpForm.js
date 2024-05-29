@@ -1,54 +1,22 @@
 // Made by Maulish and Ollie
 // Purpose: To create a Sign Up Form for the user to be able to enter the details to make their account
-import React, {useState, useEffect} from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ScrollView,
-} from 'react-native';
-import {signUpWithEmailAndPassword} from '../../services/FirebaseAuth';
-import {fetchUserDetails} from '../../services/FirebaseDB';
+import React, { useState, useEffect } from 'react';
+import { View, Text, TextInput, TouchableOpacity, ScrollView } from 'react-native';
+import { signUpWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/SignUpFormStyles';
 import validate from '../../services/SignUpValidate';
 import auth from '@react-native-firebase/auth';
 import Loading from '../../components/loading';
 
-const SignUpForm = ({navigation}) => {
+const SignUpForm = ({ navigation, route }) => {
+  const { isAdminSignup } = route.params || { isAdminSignup: false };
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
-  const [role, setRole] = useState('user');
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const checkUserRole = async () => {
-      try {
-        const currentUser = auth().currentUser;
-        if (currentUser) {
-          const userDetails = await fetchUserDetails(currentUser.uid);
-          if (userDetails.role === 'admin') {
-            setIsAdmin(true);
-            setRole('admin');
-          }
-        } else {
-          return;
-        }
-      } catch (error) {
-        console.error('Error checking user role:', error);
-        Alert.alert('Error', 'Failed to check user role');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    checkUserRole();
-  }, []);
+  const [role, setRole] = useState(isAdminSignup ? 'admin' : 'user');
 
   const handleBlur = (field, value) => {
     validate(errors, setErrors, field, value);
@@ -65,7 +33,7 @@ const SignUpForm = ({navigation}) => {
         const userCredential = await signUpWithEmailAndPassword(
           email,
           password,
-          role,
+          role
         );
         if (userCredential) {
           console.log('User registered successfully:', userCredential);
@@ -94,9 +62,9 @@ const SignUpForm = ({navigation}) => {
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
         <Text style={styles.title}>
-          {isAdmin ? 'Register New Admin' : 'Sign Up'}
+          {isAdminSignup ? 'Register New Admin' : 'Sign Up'}
         </Text>
-        <View style={styles.separator}/>
+        <View style={styles.separator} />
         <TextInput
           placeholder="Email"
           value={email}
@@ -116,7 +84,7 @@ const SignUpForm = ({navigation}) => {
         {errors.password && <Text style={styles.error}>{errors.password}</Text>}
         <TouchableOpacity style={styles.button} onPress={handleSubmit}>
           <Text style={styles.buttonText}>
-            {isAdmin ? 'Add Admin Details' : 'Continue'}
+            {isAdminSignup ? 'Add Admin Details' : 'Continue'}
           </Text>
         </TouchableOpacity>
 
@@ -126,7 +94,7 @@ const SignUpForm = ({navigation}) => {
           onClose={() => {
             setAlertVisible(false);
             if (alertMessage === 'User registered successfully') {
-              navigation.navigate('UserDetailsForm');
+              navigation.navigate(isAdminSignup ? 'AdminControls' : 'UserDetailsForm');
             }
           }}
         />

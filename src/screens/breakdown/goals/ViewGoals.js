@@ -2,7 +2,8 @@
 //Screen to display a list of goals related to the user, as well as a button that allows them to create a new goal. Will also contain some back end code to retrieve this list of
 //goals from the database
 import {Button, View, Text} from 'react-native';
-import React, {useState, useEffect} from 'react';
+import React, {useState, useCallback} from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import GoalStyles from '../../../styles/GoalStyles';
 import GoalList from '../../../components/breakdown/goals/GoalList';
 import {fetchGoals} from '../../../services/FirebaseDB';
@@ -14,27 +15,28 @@ const ViewGoals = ({navigation}) => {
   const [goals, setGoals] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const getGoals = async () => {
-      try {
-        const currentUser = auth().currentUser;
-        if (currentUser) {
-          const userGoals = await fetchGoals(currentUser.uid);
-          setGoals(userGoals);
-          console.log(userGoals);
-        } else {
-          throw new Error('No user is currently logged in');
+  useFocusEffect(
+    useCallback(() => {
+      const getGoals = async () => {
+        try {
+          const currentUser = auth().currentUser;
+          if (currentUser) {
+            const userGoals = await fetchGoals(currentUser.uid);
+            setGoals(userGoals);
+          } else {
+            throw new Error('No user is currently logged in');
+          }
+        } catch (error) {
+          console.error('Error fetching goals:', error);
+        } finally {
+          setLoading(false);
         }
-      } catch (error) {
-        console.error('Error fetching goals:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
+      };
 
-    getGoals();
-  }, []);
-
+      getGoals();
+    }, [])
+  );
+  
   if (loading) {
     return (
       <Loading />

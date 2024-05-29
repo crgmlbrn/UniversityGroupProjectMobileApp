@@ -1,8 +1,8 @@
-import * as React from 'react';
+import React, {useState, useEffect} from 'react';
+import { Text, Image, View, Keyboard } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Image } from 'react-native';
 
 // Import essential screens
 import Breakdown from './src/screens/breakdown/BreakdownScreen';
@@ -28,6 +28,7 @@ import ViewGoalDetails from './src/screens/breakdown/goals/ViewGoalDetails';
 // Import PT-related screens
 import PTDetailsForm from './src/screens/account/PTDetailsForm';
 import PTDetails from './src/screens/templates/PTDetails';
+import PTApplicationScreen from './src/screens/admin/ViewPTApplication';
 
 // Import admin screens
 import AdminControls from './src/screens/admin/AdminControls';
@@ -55,11 +56,12 @@ function BreakdownStack() {
   );
 }
 
-function MainTab() {
+function MainTab({ isKeyboardVisible}) {
   return (
     <Tab.Navigator initialRouteName='Breakdown'
       screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarStyle: { display: isKeyboardVisible ? 'none' : 'flex' },
         tabBarActiveTintColor: 'orange',
         tabBarInactiveTintColor: 'gray',
         tabBarIcon: ({ focused }) => {
@@ -76,7 +78,12 @@ function MainTab() {
           }
 
           return <Image source={iconName} style={{ width: 24, height: 24 }} />;
-        }
+        },
+        tabBarLabel: ({ focused, color }) => (
+          <Text style={{ fontWeight: focused ? 'bold' : 'normal', color, fontSize: 12 }}>
+            {route.name}
+          </Text>
+        ),
       })}
     >
       <Tab.Screen name="BreakdownMain" component={BreakdownStack} options={{title: 'Breakdown'}}/>
@@ -90,13 +97,29 @@ function MainTab() {
 function App() {
   const admin = false;
   console.log('Rendering App, admin:', admin);
+
+  const [isKeyboardVisible, setKeyBoardVisible] = useState(false);
+
+  useEffect(() => {
+
+    const showListener = Keyboard.addListener('keyboardDidShow', () => setKeyBoardVisible(true));
+    const hideListener = Keyboard.addListener('keyboardDidHide', () => setKeyBoardVisible(false));
+
+    return () => {
+      showListener.remove();
+      hideListener.remove();
+    }
+  }, []);
+
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName={admin ? 'AdminControls' : 'Login'} screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="SignUp" component={SignUpForm} />
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm} />
-        <Stack.Screen name="MainTab" component={MainTab} />
+        <Stack.Screen name="MainTab" >
+        {props => <MainTab {...props} isKeyboardVisible={isKeyboardVisible} />}
+        </Stack.Screen>
         <Stack.Screen name="PastWorkoutScreen" component={PastWorkoutScreen} />
         <Stack.Screen name="PastWorkoutDetails" component={PastWorkoutDetail} />
         <Stack.Screen name="ViewGoals" component={ViewGoals} />
@@ -117,6 +140,7 @@ function App() {
           </>
         )}
       </Stack.Navigator>
+      
     </NavigationContainer>
   );
 }
