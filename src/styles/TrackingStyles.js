@@ -37,6 +37,8 @@ export const styles = StyleSheet.create({
         width: 20,
         height: 20,
         borderRadius: 10,
+        borderColor: raisinBlack,
+        borderWidth : 1,
         backgroundColor: sandyBrown,
         color: lavenderBlush,
         fontSize: 14,
@@ -68,6 +70,10 @@ export const styles = StyleSheet.create({
         height: 20,
         borderRadius: 10,
         backgroundColor: sandyBrown,
+        borderColor: raisinBlack,
+        justifyContent: 'center',
+        alignContent: 'center',
+        borderWidth : 1,
         zIndex: 1000
     },
     buttonLabel:{
@@ -145,6 +151,8 @@ export const styles = StyleSheet.create({
         width: 80,
         height: 40,
         backgroundColor: sandyBrown,
+        borderColor: raisinBlack,
+        borderWidth : 1,
         borderRadius: 30,
         justifyContent: 'center',
         alignItems: 'center'
@@ -166,13 +174,15 @@ export const styles = StyleSheet.create({
         width: 150,
         height: 40,
         backgroundColor: sandyBrown,
+        borderColor: raisinBlack,
+        borderWidth : 1,
         borderRadius: 30,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     exerciseCard: {
         borderRadius: 10,
-        borderColor: peach,
+        borderColor: raisinBlack,
         borderWidth: 1,
         backgroundColor: mintGreen
     },
