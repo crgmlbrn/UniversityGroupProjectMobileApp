@@ -52,12 +52,6 @@ const SignUpForm = ({ navigation, route }) => {
     }
   };
 
-  if (loading) {
-    return (
-      <Loading />
-    );
-  }
-
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
