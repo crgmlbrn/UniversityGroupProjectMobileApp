@@ -257,4 +257,14 @@ describe('LoginScreen tests', ()=>{
             expect(queryByTestId('passwordError')).toBeNull();
             });
         });
+
+        it('navigates to SignUp screen on pressing the signUpButton', () => {
+            const navigateMock = jest.fn();
+            const { getByTestId } = render(<LoginScreen navigation={{ navigate: navigateMock }} />);
+            
+            const signUpButton = getByTestId('signUpButton');
+            fireEvent.press(signUpButton);
+    
+            expect(navigateMock).toHaveBeenCalledWith('SignUp');
+        });
 });
