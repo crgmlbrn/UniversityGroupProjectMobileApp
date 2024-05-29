@@ -20,7 +20,6 @@ const ShowTemplateCards = ({templates, fromPT, navigation}) => {
                     />
 
             ))}
-            <View style={styles.spacing} />
             </ScrollView>
         </View>
     )
