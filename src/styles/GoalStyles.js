@@ -17,6 +17,7 @@ const GoalStyles = StyleSheet.create({
       alignItems: 'center',
       backgroundColor: '#F5E6E8',
       paddingVertical: 20,
+      height: '100%'
     },
     card: {
         backgroundColor: '#4D9DE0',
