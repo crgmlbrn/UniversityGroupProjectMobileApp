@@ -181,7 +181,10 @@ const RecordWorkout = ({route, navigation}) => {
 
     setErrors(newErrors);
 
-    if (Object.keys(newErrors).length === 0) {
+    if (
+      Object.keys(newErrors).length === 0 &&
+      Object.keys(exerciseList).length > 0
+    ) {
       const newWorkout = {
         title,
         location,
