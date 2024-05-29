@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
         width: '100%',
         borderColor: peach,
         borderWidth: 1,
-        borderRadius: 5,
+        borderRadius: 25,
         marginBottom: 10,
         paddingHorizontal: 10,
         backgroundColor: mintGreen,
