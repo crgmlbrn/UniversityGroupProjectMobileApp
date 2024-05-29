@@ -89,7 +89,7 @@ const LoginScreen = ({ navigation }) => {
     return (
         <ScrollView contentContainerStyle={styles.container}>
             <View style={styles.innerContainer}>
-                <Text style={styles.title}>Login</Text>
+                <Text style={styles.title} testID='loginTitle'>Login</Text>
                 <View style={styles.separator} />
                 <TextInput
                     placeholder="Email"
@@ -97,8 +97,9 @@ const LoginScreen = ({ navigation }) => {
                     onChangeText={setEmail}
                     onBlur={() => handleBlur('email', email)}
                     style={[styles.input, errors.email && styles.inputError]}
+                    testID='emailInput'
                 />
-                {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+                {errors.email && <Text style={styles.error} testID='emailError'>{errors.email}</Text>}
                 <TextInput
                     placeholder="Password"
                     value={password}
@@ -106,14 +107,15 @@ const LoginScreen = ({ navigation }) => {
                     onBlur={() => handleBlur('password', password)}
                     style={[styles.input, errors.password && styles.inputError]}
                     secureTextEntry
+                    testID='passwordInput'
                 />
-                {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-                <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-                    <Text style={styles.buttonText}>Login</Text>
+                {errors.password && <Text style={styles.error} testID='passwordError'>{errors.password}</Text>}
+                <TouchableOpacity style={styles.button} onPress={handleSubmit} testID='loginButton'>
+                    <Text style={styles.buttonText} testID='loginButtonLabel'>Login</Text>
                 </TouchableOpacity>
-                <Text style={styles.signupText}>Don't have an account?</Text>
-                <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('SignUp')}>
-                    <Text style={styles.buttonText}>Sign Up</Text>
+                <Text style={styles.signupText} testID='signUpPrompt'>Don't have an account?</Text>
+                <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('SignUp')} testID='signUpButton'>
+                    <Text style={styles.buttonText} testID='signUpButtonLabel'>Sign Up</Text>
                 </TouchableOpacity>
 
                 <CustomAlert
@@ -125,6 +127,7 @@ const LoginScreen = ({ navigation }) => {
                             navigation.navigate("MainTab");
                         }
                     }}
+                    testID='alert'
                 />
             </View>
         </ScrollView>
