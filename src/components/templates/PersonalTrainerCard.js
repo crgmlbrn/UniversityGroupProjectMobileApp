@@ -54,7 +54,6 @@ const PersonalTrainer = ({ navigation,  trainer }) => {
   
   return (
     <View>
-      <Text>Test</Text>
       {trainer ? (
         <TouchableOpacity onPress={()=> {navigation.navigate('PTDetails', {trainer, templates})}}>
     <Card  containerStyle={styles.card}>
