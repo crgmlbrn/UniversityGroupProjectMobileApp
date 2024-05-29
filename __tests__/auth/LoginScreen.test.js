@@ -8,12 +8,14 @@ jest.mock('../../src/services/FirebaseAuth', () => ({
 
 describe('LoginScreen tests', ()=>{
     it('renders correctly', () => {
-        const { getByPlaceholderText, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        const { getByPlaceholderText, getByText, getAllByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
         
         expect(getByPlaceholderText('Email')).toBeTruthy();
         expect(getByPlaceholderText('Password')).toBeTruthy();
-        //expect(getByText('Login')).toBeTruthy();
         expect(getByText("Don't have an account?")).toBeTruthy();
         expect(getByText('Sign Up')).toBeTruthy();
+
+        const loginElements = getAllByText('Login');
+        expect(loginElements).toHaveLength(2);
       });
 });
