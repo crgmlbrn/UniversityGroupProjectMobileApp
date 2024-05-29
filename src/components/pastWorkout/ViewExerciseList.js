@@ -14,9 +14,13 @@ const ViewExerciseList = ({ exercises }) => {
             {exerciseKeys.map((key, index) => {
                 const exercise = exercises[key];
                 if (exercise.type === 'cardio') {
-                    return <ViewCardioExercise key={key} exercise={exercise} num={index} />;
+                    return <View  key={key} style = {{marginBottom: 10}}>
+                        <ViewCardioExercise key={key} exercise={exercise} num={index} />
+                    </View>;
                 } else if (exercise.type === 'rt') {
-                    return <ViewResistanceExercise key={key} exercise={exercise} num={index} />;
+                    return <View  key={key} style = {{marginBottom: 10}}>
+                    <ViewResistanceExercise key={key} exercise={exercise} num={index} />
+                </View>;<ViewResistanceExercise key={key} exercise={exercise} num={index} />;
                 } else {
                     return <Text key={key}>Unknown exercise type</Text>;
                 }
