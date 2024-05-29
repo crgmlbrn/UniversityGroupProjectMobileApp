@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
         backgroundColor: sandyBrown,
         paddingVertical: 10,
         paddingHorizontal: 20,
+        width: 200, // Set a fixed width for all buttons
         borderRadius: 25,
         borderColor: raisinBlack,
         borderWidth: 1,
