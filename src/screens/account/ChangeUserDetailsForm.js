@@ -1,7 +1,7 @@
 // Made by Didrik
 // Purpose: To create a Component to be used in the Change User Details Function of the app.
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
+import { SafeAreaView, TextInput, View, Text, Button, StyleSheet, TouchableOpacity } from 'react-native';
 import styles from "../../styles/ChangeUserDetailsStyle";
 import { updateUserDetails } from '../../services/FirebaseDB';
 import { reauthenticateUser } from '../../services/FirebaseAuth';
@@ -82,10 +82,10 @@ const ChangeUserDetails = ({route, navigation}) => {
   
     const handleSubmit = async () => {
       const newErrors = {
-         ...validate('email', email),
-         ...validate('weight', weight),
-         ...validate('height', height),
-         ...validate('password', password),
+        ...validate('email', email),
+        ...validate('weight', weight),
+        ...validate('height', height),
+        ...validate('password', password),
       };
 
       if (Object.keys(newErrors).length === 0){
@@ -175,8 +175,11 @@ const ChangeUserDetails = ({route, navigation}) => {
           />
         </View>
         {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-        <Button title="Submit" onPress={handleSubmit} />
+        
       </View>
+      <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+          <Text style={styles.buttonText}>Change User Details</Text>
+      </TouchableOpacity>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}

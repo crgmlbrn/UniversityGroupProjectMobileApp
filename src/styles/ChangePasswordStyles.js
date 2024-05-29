@@ -9,11 +9,11 @@ import {
 } from '../assests/colors';
 
 const styles = StyleSheet.create({
-    container: {
+    container: { 
         flexGrow: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: lavenderBlush,
+        backgroundColor: '#F5E6E8',
         paddingVertical: 20,
     },
     innerContainer: {
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: raisinBlack,
+        color: '#534F4E',
         textAlign: 'center',
         marginBottom: 20,
         textTransform: 'uppercase',
@@ -31,19 +31,19 @@ const styles = StyleSheet.create({
     separator: {
         width: '100%',
         height: 1,
-        backgroundColor: raisinBlack,
+        backgroundColor: '#534F4E',
         marginBottom: 20,
     },
     input: {
         height: 40,
         width: '100%',
-        borderColor: sandyBrown,
+        borderColor: '#FFA500',
         borderWidth: 1,
-        borderRadius: 25,
+        borderRadius: 10,
         marginBottom: 10,
         paddingHorizontal: 10,
         backgroundColor: 'white',
-        color: raisinBlack,
+        color: '#000'
     },
     inputError: {
         borderColor: 'red',
@@ -54,24 +54,15 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-start',
     },
     button: {
-        backgroundColor: sandyBrown,
-        borderRadius: 25,
-        borderColor: raisinBlack,
-        borderWidth: 1,
+        backgroundColor: '#FFA500',
+        borderRadius: 10,
         paddingVertical: 10,
         paddingHorizontal: 20,
         marginTop: 30,
         alignSelf: 'center',
-        justifyContent: 'center',
-        alignItems: 'center',
-        shadowColor: raisinBlack,
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.25,
-        shadowRadius: 3.84,
-        elevation: 5,
     },
     buttonText: {
-        color: lavenderBlush,
+        color: 'white',
         fontSize: 18,
         fontWeight: 'bold',
     },
