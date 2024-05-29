@@ -1,13 +1,21 @@
 // Made by Didrik
 // Purpose: To create a stylesheet for the change email function to be used in the app. 
 import { StyleSheet } from 'react-native';
+import {
+  raisinBlack,
+  sandyBrown,
+  lavenderBlush,
+  mintGreen,
+  peach,
+  celestialBlue
+} from '../assests/colors.js';
 
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F5E6E8',
+    backgroundColor: lavenderBlush,
     paddingVertical: 20,
   },
   innerContainer: {
@@ -17,7 +25,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#534F4E',
+    color: raisinBlack,
     textAlign: 'center',
     marginBottom: 20,
     textTransform: 'uppercase',
@@ -34,7 +42,7 @@ const styles = StyleSheet.create({
   separator: {
     width: '100%',
     height: 1,
-    backgroundColor: '#534F4E',
+    backgroundColor: raisinBlack,
     marginBottom: 20,
   },
   input: {
@@ -42,13 +50,13 @@ const styles = StyleSheet.create({
     padding: 8,
     height: 40,
     width: '50%',
-    borderColor: '#FFA500',
+    borderColor: peach,
     borderWidth: 1,
     borderRadius: 10,
     marginBottom: 10,
     paddingHorizontal: 10,
-    backgroundColor: 'white',
-    color: 'black',
+    backgroundColor: mintGreen,
+    color: raisinBlack,
   },
   inputError: {
     borderColor: 'red',
@@ -59,15 +67,17 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   button: {
-    backgroundColor: '#FFA500',
+    backgroundColor: sandyBrown,
     borderRadius: 10,
+    borderColor: raisinBlack,
+    borderWidth: 1,
     paddingVertical: 10,
     paddingHorizontal: 20,
     marginTop: 30,
     alignSelf: 'center',
   },
   buttonText: {
-    color: 'white',
+    color: lavenderBlush,
     fontSize: 18,
     fontWeight: 'bold',
   },

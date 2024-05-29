@@ -6,7 +6,7 @@ import {
   mintGreen,
   peach,
   celestialBlue
-} from '../assests/colors';
+} from '../assests/colors.js';
 
 const styles = StyleSheet.create({
   container: {
@@ -86,11 +86,11 @@ const styles = StyleSheet.create({
   },
   input: {
     height: 40,
-    borderColor: raisinBlack,
+    borderColor: peach,
     borderWidth: 1,
     paddingLeft: 10,
     color: 'black',
-    backgroundColor: '#fff',
+    backgroundColor: mintGreen,
     borderRadius: 5,
     marginBottom: 10,
     width: '100%',
