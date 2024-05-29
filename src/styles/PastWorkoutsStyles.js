@@ -13,40 +13,49 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10,
         paddingBottom: 20,
         backgroundColor: lavenderBlush,
-      },
-      title: {
+    },
+    title: {
         fontSize: 24,
         fontWeight: 'bold',
         color: raisinBlack,
         textAlign: 'center',
         marginBottom: 20,
         textTransform: 'uppercase',
-  
     },
     card: {
         backgroundColor: mintGreen,
-        borderRadius: 10,
+        borderRadius: 25,
         borderWidth: 1.5,
         borderColor: peach,
         padding: 15,
         marginBottom: 15,
-        elevation: 5, // for Android
-        shadowColor: '#000', // for iOS
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.3,
-        shadowRadius: 4,
-  
-      },
+    },
+    row: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
     name: {
         color: raisinBlack,
         fontSize: 20,
         fontWeight: 'bold',
     },
+    date: {
+        color: raisinBlack,
+        fontSize: 16,
+        fontWeight: 'bold',
+    },
+    descriptionContainer: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginTop: 10,
+    },
     description: {
-        fontSize: 14,
+        fontSize: 18,
         color: raisinBlack,
         marginBottom: 5,
+        textAlign: 'center',
     },
-    
 });
+
 export default styles;
