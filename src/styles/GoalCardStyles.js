@@ -4,11 +4,12 @@ import {
     celestialBlue,
     lavenderBlush,
     sandyBrown,
+    mintGreen,
 } from '../assests/colors';
 
-const GoalStyles = StyleSheet.create({
+const GoalCardStyles = StyleSheet.create({
     card: {
-        backgroundColor: celestialBlue,
+        backgroundColor: mintGreen,
         borderRadius: 25,
         borderWidth: 1.5,
         borderColor: raisinBlack,
@@ -19,6 +20,8 @@ const GoalStyles = StyleSheet.create({
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.3,
         shadowRadius: 4,
+        width: '90%', // Made the card wider
+        alignSelf: 'center', // Center the card horizontally
     },
     cardTitle: { // Title for the goal card
         fontSize: 18,
@@ -37,7 +40,7 @@ const GoalStyles = StyleSheet.create({
         marginVertical: 10,
     },
     pbar: {
-        width: '100%',
+        width: '200%',
         height: 20,
     },
     detail: {
@@ -47,4 +50,4 @@ const GoalStyles = StyleSheet.create({
     },
 });
 
-export default GoalStyles;
+export default GoalCardStyles;
