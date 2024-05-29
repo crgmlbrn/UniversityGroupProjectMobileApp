@@ -1,10 +1,8 @@
-// Created by Hal 180722370
-//Component that shows key details of a goal object to the user, can be tapped on to navigate to another page that shows a detailed breakdown of the chosen goal
 import React from 'react';
 import { Text, TouchableWithoutFeedback } from 'react-native';
 import { Card, Divider } from 'react-native-elements';
 import ProgressBar from 'react-native-progress-bar-horizontal';
-import styles from '../../../styles/GoalStyles';
+import styles from '../../../styles/GoalCardStyles';
 
 const Goal = ({ goal, navigation }) => {
   return (

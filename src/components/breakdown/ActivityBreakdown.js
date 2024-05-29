@@ -11,10 +11,8 @@ const ActivityBreakdown = () => {
     return (
         <ScrollView contentContainerStyle={styles.scrollContainer}>
         <PieChartComp data={data} />
-       
         <View style={styles.spacing} /> 
         <Table data={data} />
-        
         </ScrollView>
     );
 };

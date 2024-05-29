@@ -87,8 +87,9 @@ const styles = StyleSheet.create({
     color: '#302829',
   },
   BMICard: {
-    borderRadius: 10,
-    alignItems: 'center'
+    borderRadius: 25,
+    alignItems: 'center',
+    width: '95%',
     
     
   },

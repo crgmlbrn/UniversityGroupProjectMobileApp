@@ -17,7 +17,6 @@ const BMIScale = () => {
                     if (currentUser) {
                         const userDetails = await fetchUserDetails(currentUser.uid);
                         setUserData(userDetails);
-
                     } else {
                         setAlertMessage('No user is logged in currently!');
                         setAlertVisible(true);
@@ -28,7 +27,6 @@ const BMIScale = () => {
                     console.error('Error fetching user details:', error);
                 }
             };
-
             getUserDetails();
         }, []));
 
