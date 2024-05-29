@@ -1,5 +1,15 @@
-//Created by Hal 180722370
-//Serves as form for users to input the goals. Depending on the type of the goal, different inputs may be necessary, so subcomponents were introduced. All inputs are validated.
+/**
+ * File: GoalForm.js
+ * Description: This file contains the GoalForm component, which serves as a form for users to input goals. Different inputs are required based on the type of goal, and all inputs are validated.
+ * Author: Hal 180722370
+ * 
+ * Component: GoalForm
+ * @param {object} navigation - Navigation object to handle navigation between screens
+ * @returns {JSX.Element} The rendered GoalForm component
+ */
+
+
+
 import React, {useState} from 'react';
 import {View, Text, TextInput, TouchableOpacity, Alert} from 'react-native';
 import {Picker} from '@react-native-picker/picker';
