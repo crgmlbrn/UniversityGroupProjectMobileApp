@@ -44,7 +44,7 @@ const PersonalTrainerList = ({navigation}) => {
         {trainers.map((trainer, index) => (
           <PersonalTrainer key={index} trainer={trainer} navigation={navigation}/>
         ))}
-        <Text style={styles.footerMessage}>These is the end of the personal trainers list</Text>
+        <View style={styles.spacer} />
       </ScrollView>
     </View>
   );

@@ -25,12 +25,8 @@ const styles = StyleSheet.create({
       flexGrow : 1,
       padding: 20
     },
-    footerMessage: {
-      textAlign: 'center',
-      fontSize: 16,
+    spacer: {
       marginBottom: 120,
-      marginTop: 20,
-      color: raisinBlack,
     },
   });
 
