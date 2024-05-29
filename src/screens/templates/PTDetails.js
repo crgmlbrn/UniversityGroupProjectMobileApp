@@ -19,25 +19,23 @@ const PTDetails = ({route, navigation}) => {
     console.log("TEMPLATES RECEIVED AND PASSED BY PT DETAILS", templates);
 
     return (
-        <ScrollView>
-            <ScrollView contentContainerStyle={styles.container}>
+        <ScrollView contentContainerStyle={styles.container}>
+            <ScrollView>
                 <Text style={styles.title}>{trainer.name}</Text>
                 <View style={styles.separator} />
-                <View style={styles.detailContainer}>
-                    <Text style={styles.label}>Location: <Text style={styles.detail}>{trainer.location}</Text></Text>
-                    <Text style={styles.label}>Speciality: <Text style={styles.detail}>{trainer.speciality}</Text></Text>
-                    {/* <Text style={styles.label}>Number of Templates: <Text style={styles.detail}>{trainer.templates}</Text></Text> */}
-                    <Text style={styles.label}>Description: <Text style={styles.detail}>{trainer.description}</Text></Text>
-                </View>
+                <Text style={styles.label}>Location: <Text style={styles.detail}>{trainer.location}</Text></Text>
+                <Text style={styles.label}>Speciality: <Text style={styles.detail}>{trainer.speciality}</Text></Text>
+                {/* <Text style={styles.label}>Number of Templates: <Text style={styles.detail}>{trainer.templates}</Text></Text> */}
+                <Text style={styles.label}>Description: <Text style={styles.detail}>{trainer.description}</Text></Text>
             </ScrollView>
-
+            <View style={styles.separator} />
             <ScrollView contentContainerStyle={styles.drawer}>
                 <Text style={styles.drawerTitle}>Browse Templates</Text>
                 
                     <ShowTemplateCards navigation={navigation} templates={templates} fromPT={true}/>
                 
                 
-                <Text>This is the end of templates.</Text>
+                <View styles={styles.spacer} />
             </ScrollView>
         </ScrollView>
     );

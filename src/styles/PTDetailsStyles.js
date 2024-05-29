@@ -1,15 +1,24 @@
 import { StyleSheet} from "react-native";
+import {
+  raisinBlack,
+  sandyBrown,
+  lavenderBlush,
+  mintGreen,
+  peach,
+  celestialBlue
+} from '../assests/colors.js';
 
 const styles = StyleSheet.create({
     container: {
-      flexGrow: 1,
-      padding: 20,
-      backgroundColor: '#F5F5F5',
+      height: '100%',
+      paddingHorizontal: 15,
+      paddingTop: 5,
+      backgroundColor: lavenderBlush,
     },
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#534F4E',
+        color: raisinBlack,
         textAlign: 'center',
         marginBottom: 20,
         textTransform: 'uppercase',
@@ -17,15 +26,12 @@ const styles = StyleSheet.create({
     separator: {
         width: '100%',
         height: 1,
-        backgroundColor: '#534F4E',
+        backgroundColor: raisinBlack,
         marginBottom: 20,
-    },
-    detailContainer: {
-      marginBottom: 20,
     },
     label: {
       fontSize: 16,
-      color: '#333',
+      color: raisinBlack,
       fontWeight: 'bold',
       marginBottom: 10,
     },
@@ -34,20 +40,20 @@ const styles = StyleSheet.create({
     },
     drawer: {
       width: '100%',
-      backgroundColor: '#E3F2FD',
+      backgroundColor: lavenderBlush,
       padding: 20,
-      borderRadius: 40,
       alignItems: 'center',
     },
     drawerTitle: {
       fontSize: 18,
       fontWeight: 'bold',
       marginBottom: 10,
+      color:raisinBlack
     },
     card: {
       width: '90%',
       borderRadius: 10,
-      borderColor: '#FFA500',
+      borderColor: lavenderBlush,
       padding: 15,
       marginBottom: 10,
       alignItems: 'center',
@@ -55,9 +61,12 @@ const styles = StyleSheet.create({
     cardTitle: {
       fontSize: 18,
       fontWeight: 'bold',
-      color: '#333',
+      color: raisinBlack,
       textAlign: 'center',
     },
+    spacer: {
+      marginBottom: 200
+    }
   });
 
   
