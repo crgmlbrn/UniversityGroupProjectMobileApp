@@ -32,9 +32,9 @@ const RecordWorkout = ({route, navigation}) => {
   // TODO: change so that it updates when template is received.
   useFocusEffect(
     useCallback(()=> {
-      setTitle(template.title || '');
+      setTitle(template['title'] || '');
       setLocation('');
-      setDescription(template.description || '');
+      setDescription(template['description'] || '');
       setExerciseList(template.exerciseList || []);
       setTextHeight(40);
       setErrors({});
@@ -42,6 +42,28 @@ const RecordWorkout = ({route, navigation}) => {
       setAlertMessage('');
     }, [template.title])
   )
+
+  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        setKeyboardVisible(true);
+      }
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        setKeyboardVisible(false);
+      }
+    );
+
+    return () => {
+      keyboardDidShowListener.remove();
+      keyboardDidHideListener.remove();
+    };
+  }, []);
 
 
   const handleAddCardio = () => {
@@ -227,27 +249,7 @@ const RecordWorkout = ({route, navigation}) => {
     }
   };
 
-  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
 
-  useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
-      () => {
-        setKeyboardVisible(true);
-      }
-    );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      () => {
-        setKeyboardVisible(false);
-      }
-    );
-
-    return () => {
-      keyboardDidShowListener.remove();
-      keyboardDidHideListener.remove();
-    };
-  }, []);
 
   return (
     <View style={styles.container}>

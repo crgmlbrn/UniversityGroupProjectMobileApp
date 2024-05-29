@@ -1,11 +1,13 @@
 // Made by Maulish and Ollie
 // Purpose: To create a Sign Up Form for the user to be able to enter the details to make their account
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView } from 'react-native';
 import { signUpWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/SignUpFormStyles';
 import validate from '../../services/SignUpValidate';
+import auth from '@react-native-firebase/auth';
+import Loading from '../../components/loading';
 
 const SignUpForm = ({ navigation, route }) => {
   const { isAdminSignup } = route.params || { isAdminSignup: false };
@@ -28,11 +30,7 @@ const SignUpForm = ({ navigation, route }) => {
 
     if (Object.keys(newErrors).length === 0) {
       try {
-        const userCredential = await signUpWithEmailAndPassword(
-          email,
-          password,
-          role
-        );
+        const userCredential = await signUpWithEmailAndPassword(email, password, role);
         if (userCredential) {
           console.log('User registered successfully:', userCredential);
           setAlertMessage('User registered successfully');

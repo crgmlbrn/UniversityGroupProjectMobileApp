@@ -9,6 +9,7 @@ import BreakdownBar from '../../components/breakdown/BreakdownBar';
 import PastWorkoutCardList from '../../components/pastWorkout/PastWorkoutCardList';
 import {fetchWorkouts} from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
+import Loading from '../../components/loading';
 
 
 const PastWorkoutScreen = ({navigation}) => {
@@ -44,9 +45,7 @@ const PastWorkoutScreen = ({navigation}) => {
 
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
-        <Text>Loading...</Text>
-      </View>
+      <Loading />
     );
   }
 
