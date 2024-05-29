@@ -12,7 +12,6 @@ const styles = StyleSheet.create({
     container: {
       height: '100%',
       paddingHorizontal: 15,
-      paddingTop: 5,
       backgroundColor: lavenderBlush,
     },
     title: {
@@ -20,28 +19,26 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         color: raisinBlack,
         textAlign: 'center',
-        marginBottom: 20,
         textTransform: 'uppercase',
     },
     separator: {
         width: '100%',
         height: 1,
         backgroundColor: raisinBlack,
-        marginBottom: 20,
+        marginVertical: 20,
     },
     label: {
       fontSize: 16,
       color: raisinBlack,
       fontWeight: 'bold',
-      marginBottom: 10,
     },
     detail: {
       fontWeight: 'normal',
+      color: raisinBlack,
     },
     drawer: {
       width: '100%',
       backgroundColor: lavenderBlush,
-      padding: 20,
       alignItems: 'center',
     },
     drawerTitle: {
