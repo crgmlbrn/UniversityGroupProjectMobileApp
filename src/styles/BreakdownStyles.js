@@ -79,7 +79,6 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFA500',
     alignItems: 'center',
     paddingVertical: 0,
-    marginBottom: 15,
     height: 50
   },
   loadingContainer: {
