@@ -1,7 +1,7 @@
 // Created by Hal 180722370
 //Screen to display a list of goals related to the user, as well as a button that allows them to create a new goal. Will also contain some back end code to retrieve this list of
 //goals from the database
-import {Button, View, Text} from 'react-native';
+import {Button, View, Text, TouchableOpacity} from 'react-native';
 import React, {useState, useCallback} from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import GoalStyles from '../../../styles/GoalStyles';
@@ -49,11 +49,12 @@ const ViewGoals = ({navigation}) => {
     <View style={GoalStyles.container}>
       
       <Text title="Goals" style={GoalStyles.screenHeader} />
-      <Button
-        title="Add new goal"
-        onPress={() => navigation.navigate('AddGoal')}
-        style={GoalStyles.button}
-      />
+      
+
+      <TouchableOpacity style={GoalStyles.button} onPress={() => navigation.navigate('AddGoal')}>
+          <Text style={GoalStyles.buttonText}>ADD NEW GOAL</Text>
+      </TouchableOpacity>
+
       {goals.length > 0 ? (
         <GoalList goals={goals} navigation={navigation} />
       ) : (
