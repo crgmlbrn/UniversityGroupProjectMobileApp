@@ -14,7 +14,6 @@ const Goal = ({ goal, navigation }) => {
       { goal: goal },
     )
     }>
-      
       <Card containerStyle={styles.card}>
         <Text style={styles.cardTitle}>{goal.title}</Text>
         <Text style={styles.cardSubtitle}>Deadline: {goal.endDate}</Text>
