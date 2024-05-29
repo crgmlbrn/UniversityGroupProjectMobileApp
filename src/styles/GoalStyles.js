@@ -12,10 +12,11 @@ import {
 
 const GoalStyles = StyleSheet.create({
     container: {
-        flex: 1,
-        justifyContent: 'center',
-        padding: 20,
-        height: '100%',
+      flexGrow: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: '#F5E6E8',
+      paddingVertical: 20,
     },
     card: {
         backgroundColor: '#4D9DE0',
@@ -81,16 +82,11 @@ const GoalStyles = StyleSheet.create({
     row: {
         flexDirection: 'row'
     },
-    container: {
-        flexGrow: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#F5E6E8',
-        paddingVertical: 20,
-      },
       innerContainer: {
         width: '80%',  // Width of input boxes
         alignItems: 'center',
+        justifyContent: 'space-between',
+        flexDirection: 'row'
       },
       separator: {
         width: '100%',

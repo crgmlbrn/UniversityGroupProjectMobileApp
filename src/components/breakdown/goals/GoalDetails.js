@@ -33,7 +33,7 @@ const GoalDetails = ({goal, navigation}) => {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.innerContainer}>
+      <View>
         <Text style={styles.title}>Goal Details</Text>
 
         <View style={styles.innerContainer}>
@@ -63,7 +63,7 @@ const GoalDetails = ({goal, navigation}) => {
           </Text>
         </View>
 
-        <View style={styles.innerContainer}>
+        <View>
           <Text style={styles.title}>Progress</Text>
           <ProgressBar
             style={styles.pbar}
