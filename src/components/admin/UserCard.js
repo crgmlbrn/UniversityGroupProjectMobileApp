@@ -1,9 +1,20 @@
+/**
+ * File: UserCard.js
+ * Description: This file contains the UserCard component, which displays user information in a card format and navigates to user details on press.
+ * Author: Oliver Wilde
+ * 
+ * Component: UserCard
+ * @param {object} user - User object containing user information
+ * @param {object} navigation - Navigation object to handle navigation between screens
+ * @returns {JSX.Element} The rendered UserCard component
+ */
+
+
 import React from 'react';
 import {View, Text, TouchableOpacity } from 'react-native';
 import { userCardStyles } from '../../styles/userCardStyles';
 
 const UserCard = ({user, navigation}) => {
-
 
   return (
     <TouchableOpacity
