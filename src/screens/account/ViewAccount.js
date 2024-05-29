@@ -41,7 +41,6 @@ const ViewAccount = ({ navigation }) => {
   );
 
 
-  // TODO: broken, fix this
   const handleNewsLetterChange = async (value) => {
     try {
       const currentUser = auth().currentUser;
@@ -72,9 +71,11 @@ const ViewAccount = ({ navigation }) => {
       return null;
     }
 
-    if (userData.ptApplicationStatus === 'under_review') {
+
+
+    if (userData.appliedForPT === true) {
       return <Text>Your application to become a personal trainer is under review.</Text>;
-    } z
+    } 
 
     return (
       <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("PTDetailsForm")}>
