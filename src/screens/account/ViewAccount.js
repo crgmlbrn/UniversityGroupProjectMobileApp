@@ -9,6 +9,7 @@ import {
 import auth from '@react-native-firebase/auth';
 import { logoutUser } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
+import Loading from '../../components/loading';
 
 const ViewAccount = ({ navigation }) => {
   const [userData, setUserData] = useState(null);
@@ -86,9 +87,7 @@ const ViewAccount = ({ navigation }) => {
 
   if (!userData) {
     return (
-      <View style={styles.loadingContainer}>
-        <Text>Loading...</Text>
-      </View>
+      <Loading />
     );
   }
 

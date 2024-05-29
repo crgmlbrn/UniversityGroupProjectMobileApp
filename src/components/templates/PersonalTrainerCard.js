@@ -5,6 +5,7 @@ import { Card, Divider } from 'react-native-elements';
 import styles from '../../styles/PTCardStyles';
 import { useNavigation } from '@react-navigation/native';
 import { fetchTemplates } from '../../services/FirebaseDB';
+import Loading from '../loading';
 
 const PersonalTrainer = ({ navigation,  trainer }) => {
   const [loading, setLoading] = useState(true);
@@ -39,9 +40,7 @@ const PersonalTrainer = ({ navigation,  trainer }) => {
   
   if (loading) {
     return (
-      <View style={styles.loadingContainer}>
-        <Text>Loading...</Text>
-      </View>
+      <Loading />
     );
   }
 
