@@ -1,12 +1,13 @@
-import React, {useState} from 'react';
-import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
+import React from 'react';
+import {View, Text, TouchableOpacity } from 'react-native';
+import { userCardStyles } from '../../styles/userCardStyles';
 
 const UserCard = ({user, navigation}) => {
 
 
   return (
     <TouchableOpacity
-      style={styles.card}
+      style={userCardStyles.card}
       onPress={() =>
         navigation.navigate('UserDetails', {
           user: user,
@@ -14,57 +15,11 @@ const UserCard = ({user, navigation}) => {
         })
       }>
       <View>
-        <Text style={styles.email}>{user.email}</Text>
-        <Text style={styles.name}>{user.name}</Text>
+        <Text style={userCardStyles.email}>{user.email}</Text>
+        <Text style={userCardStyles.name}>{user.name}</Text>
       </View>
     </TouchableOpacity>
   );
 };
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 10,
-    padding: 15,
-    marginVertical: 10,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.8,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  email: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: 'black',
-  },
-  name: {
-    fontSize: 14,
-    color: 'black',
-  },
-  creationTime: {
-    fontSize: 12,
-    color: 'grey',
-  },
-  expandedSection: {
-    marginTop: 10,
-  },
-  detailsHeader: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    marginBottom: 5,
-    color: 'black',
-  },
-  detail: {
-    fontSize: 14,
-    marginVertical: 2,
-    color: 'black',
-  },
-  delete: {
-    fontSize: 14,
-    color: 'red',
-    marginTop: 10,
-  },
-});
 
 export default UserCard;
