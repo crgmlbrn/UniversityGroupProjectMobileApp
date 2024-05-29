@@ -8,6 +8,9 @@ jest.mock('../../src/services/FirebaseAuth', () => ({
 }));
 
 describe('LoginScreen tests', ()=>{
+    beforeEach(() => {
+        jest.clearAllMocks(); // Clear any previous mock calls
+    });
 
     it('renders correctly', () => {
         const { getByPlaceholderText, getByTestId, queryByTestId } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
@@ -293,6 +296,35 @@ describe('LoginScreen tests', ()=>{
             expect(alert).toBeTruthy();
             expect(alertLabel).toBeTruthy();
             expect(alertLabel.props.children).toBe('User signed in successfully');
+            expect(alertButton).toBeTruthy();
+            expect(alertButtonLabel).toBeTruthy();
+            expect(alertButtonLabel.props.children).toBe('OK');
+            });
+    });
+
+    it('renders an alert object on error from dbfunction', async () => {
+        const errorMessage = "Invalid credentials";
+        signInWithEmailAndPassword.mockRejectedValue(new Error(errorMessage));
+
+        const { getByTestId } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const emailInput = getByTestId('emailInput'); 
+        const loginButton = getByTestId('loginButton');
+
+        fireEvent.changeText(passwordInput, 'Valid!Password1');
+        fireEvent.changeText(emailInput, 'validEmail@validAddress.com');
+        fireEvent.press(loginButton);
+
+        await waitFor(() => {
+            const alert = getByTestId('alert');
+            const alertLabel = getByTestId('alertLabel');
+            const alertButton = getByTestId('alertButton');
+            const alertButtonLabel = getByTestId('alertButtonLabel');
+
+            expect(alert).toBeTruthy();
+            expect(alertLabel).toBeTruthy();
+            expect(alertLabel.props.children).toBe(`${errorMessage}`);
             expect(alertButton).toBeTruthy();
             expect(alertButtonLabel).toBeTruthy();
             expect(alertButtonLabel.props.children).toBe('OK');
