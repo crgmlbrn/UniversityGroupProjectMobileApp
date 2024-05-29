@@ -9,19 +9,19 @@ import styles from "../../styles/TemplateCardStyles";
 const ShowTemplateCards = ({templates, fromPT, navigation}) => {
     console.log('TEMPLATES PASSED IN LIST TEMPLATES: ', templates)
     return (
-        <View>
-        <ScrollView>
-        {templates.map((template, index) => (
-            <Card
-                key={index}
-                template={template}
-                navigation={navigation}
-                fromPT={fromPT}
-                />
+        <View style={styles.container}>
+            <ScrollView style={styles.scrollContainer}>
+            {templates.map((template, index) => (
+                <Card
+                    key={index}
+                    template={template}
+                    navigation={navigation}
+                    fromPT={fromPT}
+                    />
 
-        ))}
-        <Text style={styles.spacing} />
-        </ScrollView>
+            ))}
+            <View style={styles.spacing} />
+            </ScrollView>
         </View>
     )
 };
