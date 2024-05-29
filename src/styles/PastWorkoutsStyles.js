@@ -3,16 +3,15 @@ import { lavenderBlush, mintGreen, raisinBlack, peach } from "../assests/colors"
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         height: '100%',
         backgroundColor: lavenderBlush,
+        alignItems: 'center',
     },
     scrollContainer: {
         flexGrow: 1,
-        //padding: 20,
+        width: '90%',
         paddingHorizontal: 10,
         paddingBottom: 20,
-        backgroundColor: lavenderBlush,
     },
     title: {
         fontSize: 24,

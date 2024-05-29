@@ -59,9 +59,9 @@ const PastWorkoutScreen = ({navigation}) => {
   }
 
   return (
-    <View styles={styles.container}>
+    <View style={styles.container}>
         <BreakdownBar navigation={navigation}/>
-        <ScrollView>
+        <ScrollView style={styles.scrollContainer}>
             <Text style={styles.title}>Past Workouts</Text>
             {workouts.map((workout, index) => (
             <PastWorkoutCard
