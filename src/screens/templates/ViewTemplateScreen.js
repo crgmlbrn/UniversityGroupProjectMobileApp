@@ -76,9 +76,12 @@ const TemplateScreen = ({navigation}) => {
       <TouchableOpacity style={showCards===false ? styles.actbutton : styles.button} onPress={() => setShowCards(false)}>
         <Text style={styles.buttonText}>Find Personal Trainers</Text>
       </TouchableOpacity>
-      </View>
+      </View >
       {showCards ? (
-        <ShowTemplateCards navigation={navigation} templates={templates} fromPT={false} />
+        <View style={styles.container}>
+          <Text style={styles.title}>Your Templates</Text>
+          <ShowTemplateCards navigation={navigation} templates={templates} fromPT={false} />
+        </View>
       ) : (
         <PersonalTrainerList navigation={navigation} />
         

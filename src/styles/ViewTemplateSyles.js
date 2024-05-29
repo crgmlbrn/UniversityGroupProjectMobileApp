@@ -1,7 +1,18 @@
 import { StyleSheet } from "react-native";
-import colors from "../assests/colors";
+import {
+    raisinBlack,
+    sandyBrown,
+    lavenderBlush,
+    mintGreen,
+    peach,
+    celestialBlue
+} from '../assests/colors';
 
 const styles = StyleSheet.create({
+    container: {
+        backgroundColor: lavenderBlush,
+        height: '100%'
+    },
     button: {
         backgroundColor: '#FFA500',
         paddingVertical: 0,
@@ -33,6 +44,13 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFA500',
         alignItems: 'center',
     },
+    title: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        marginVertical: 20,
+        textAlign: 'center',
+        color: raisinBlack
+      },
 });
 
 export default styles;
