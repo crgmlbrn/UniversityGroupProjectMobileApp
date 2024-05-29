@@ -7,6 +7,7 @@ import { updateUserDetails } from '../../services/FirebaseDB';
 import { reauthenticateUser } from '../../services/FirebaseAuth';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../../components/CustomAlert';
+import Loading from '../../components/loading';
 
 const ChangeUserDetails = ({route, navigation}) => {
   const {userDetails, userEmail} = route.params;
@@ -117,9 +118,7 @@ const ChangeUserDetails = ({route, navigation}) => {
   
     if (loading) {
       return (
-        <View style={styles.loadingContainer}>
-          <Text>Loading...</Text>
-        </View>
+        <Loading />
       );
     }
 

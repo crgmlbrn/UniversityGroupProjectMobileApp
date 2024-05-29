@@ -9,6 +9,7 @@ import GoalList from '../../../components/breakdown/goals/GoalList';
 import {fetchGoals} from '../../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
 import BreakdownBar from '../../../components/breakdown/BreakdownBar';
+import Loading from '../../../components/loading';
 
 const ViewGoals = ({navigation}) => {
   const [goals, setGoals] = useState([]);
@@ -38,9 +39,7 @@ const ViewGoals = ({navigation}) => {
   
   if (loading) {
     return (
-      <View>
-        <Text>Loading...</Text>
-      </View>
+      <Loading />
     );
   }
 

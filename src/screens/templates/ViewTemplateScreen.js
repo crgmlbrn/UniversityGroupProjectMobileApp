@@ -5,6 +5,7 @@ import ShowTemplateCards from '../../components/templates/ViewTemplateCards';
 import PersonalTrainerList from '../../components/templates/PersonalTrainerList';
 import auth from '@react-native-firebase/auth';
 import { fetchTemplates } from '../../services/FirebaseDB';
+import Loading from '../../components/loading';
 
 
 const TemplateScreen = ({navigation}) => {
@@ -38,9 +39,7 @@ const TemplateScreen = ({navigation}) => {
 
   if (loading) {
     return (
-      <View >
-        <Text>Loading...</Text>
-      </View>
+      <Loading />
     );
   }
 
