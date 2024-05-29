@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import LoginScreen from '../../src/screens/auth/LoginScreen';
 
 jest.mock('../../src/services/FirebaseAuth', () => ({
@@ -28,4 +28,108 @@ describe('LoginScreen tests', ()=>{
         expect(getByPlaceholderText('Password')).toBeTruthy();
 
       });
+    it('validates email field without input', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const loginButton = getByTestId('loginButton');
+
+        fireEvent.changeText(emailInput, '');
+        fireEvent.press(loginButton);
+
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Email is required');
+          });
+      });
+
+    it('validates email field with invalid input (no @ or . phrase)', async () => {
+    const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+    
+    const emailInput = getByTestId('emailInput');
+    const loginButton = getByTestId('loginButton');
+
+    fireEvent.changeText(emailInput, 'invalid-email');
+    fireEvent.press(loginButton);
+
+    await waitFor(() => {
+        const emailError = getByTestId('emailError');
+        expect(emailError).toBeTruthy();
+        expect(emailError.props.children).toBe('Invalid email address');
+        });
+    });
+    it('validates email field with invalid input (with no . phrase)', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(emailInput, 'valid-email@invalid-address');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Invalid email address');
+            });
+        });
+    it('validates email field with invalid input (with short . phrase)', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(emailInput, 'valid-email@invalidAddress.f');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Invalid email address');
+            });
+        });
+    it('validates email field with invalid input (with . phrase with invalid chars)', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(emailInput, 'valid-email@invalid*address.com');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Invalid email address');
+            });
+        });
+    it('validates email field with invalid input (with invalid first phrase)', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(emailInput, 'invalid*&email@validAddress.com');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Invalid email address');
+            });
+        });
+    it('validates email field with valid input', async () => {
+        const { getByPlaceholderText, getByTestId, getByText, queryByTestId } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const loginButton = getByTestId('loginButton');
+    
+        fireEvent.changeText(emailInput, 'validEmail@validAddress.com');
+        fireEvent.press(loginButton);
+    
+        await waitFor(() => {
+            expect(queryByTestId('emailError')).toBeNull();
+            });
+        });
 });
