@@ -114,7 +114,7 @@ export const styles = StyleSheet.create({
         width: '60%',
         borderColor: peach,
         borderWidth: 1,
-        borderRadius: 25,
+        borderRadius: 5,
         color: raisinBlack,
         fontSize: 18,
         fontWeight: 'bold'
@@ -125,7 +125,7 @@ export const styles = StyleSheet.create({
         width: '35%',
         borderColor: peach,
         borderWidth: 1,
-        borderRadius: 25,
+        borderRadius: 5,
         color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
@@ -136,7 +136,7 @@ export const styles = StyleSheet.create({
         width: '100%',
         borderColor: peach,
         borderWidth: 1,
-        borderRadius: 25,
+        borderRadius: 5,
         color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
