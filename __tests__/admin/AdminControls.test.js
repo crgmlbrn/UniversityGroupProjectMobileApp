@@ -78,4 +78,74 @@ describe('AdminControls tests', ()=>{
           expect(getByText('No user data available.')).toBeTruthy();
         });
       });
+
+      it('handles logout', async () => {
+        const userDetails = {
+            name: 'Test User',
+            email: 'test@example.com',
+            role: 'admin',
+        };
+        mockAuth();        
+        fetchUserDetails.mockResolvedValue(userDetails);
+        logoutUser.mockResolvedValue();
+        const navigateMock = jest.fn();
+    
+        const { getByTestId, getByText, queryByTestId } = render(
+            <AdminControls navigation={{ navigate: navigateMock }} />
+        );
+
+        await waitFor(() => {
+            expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+          });
+
+        
+        await waitFor(() => {
+            const logoutButton = getByTestId('logoutButton')
+            fireEvent.press(logoutButton);
+            expect(navigateMock).toHaveBeenCalledWith('Login');
+        })
+        
+      });
+
+      it('handles logout error', async () => {
+        const userDetails = {
+        name: 'Test User',
+        email: 'test@example.com',
+        role: 'admin',
+        };
+        mockAuth();        
+        fetchUserDetails.mockResolvedValue(userDetails);
+        logoutUser.mockRejectedValue(new Error());
+        const navigateMock = jest.fn();
+    
+        const { getByTestId, getByText, queryByTestId, findByTestId } = render(
+            <AdminControls navigation={{ navigate: navigateMock }} />
+        );
+
+        await waitFor(() => {
+            expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+          });
+
+        
+        await waitFor( async() => {
+            const logoutButton = getByTestId('logoutButton')
+            fireEvent.press(logoutButton);
+            expect(navigateMock).not.toHaveBeenCalled();
+
+            const alert =  await findByTestId('alert');
+            const alertLabel = getByTestId('alertLabel');
+            const alertButton = getByTestId('alertButton');
+            const alertButtonLabel = getByTestId('alertButtonLabel');
+    
+            expect(alert).toBeTruthy();
+            expect(alertLabel).toBeTruthy();
+            expect(alertLabel.props.children).toBe('Failed to log out');
+            expect(alertButton).toBeTruthy();
+            expect(alertButtonLabel).toBeTruthy();
+            expect(alertButtonLabel.props.children).toBe('OK');
+        })
+        
+      });
+
+
 });
