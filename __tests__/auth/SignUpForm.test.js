@@ -1,5 +1,6 @@
 //Created by Hal
-//Test file to test functionality of SignUpForm.js
+//Test file to test functionality of SignUpForm.j
+//Maybe some tests for onBlur, and cases where there is only one validation, doesn't create CustomAlert
 import React from 'react';
 import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import SignUpForm from '../../src/screens/auth/SignUpForm';

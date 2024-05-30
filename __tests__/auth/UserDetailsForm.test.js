@@ -1,3 +1,5 @@
+//Created by Hal
+//Test file for checking the functionlity of UserDetailsForm.js
 import React from 'react';
 import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import UserDetailsForm from '../../src/screens/auth/UserDetailsForm';
