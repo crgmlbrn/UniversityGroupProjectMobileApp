@@ -1,3 +1,9 @@
+/**
+ * File: FirebaseAdmin.js
+ * Description: This is the FirebaseAdmin.js File, Purpose is to log a user onto the database. 
+ * Author: Maulish
+ */
+
 import firestore from '@react-native-firebase/firestore';
 
 export const fetchUsers = async () => {

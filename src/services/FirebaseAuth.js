@@ -1,5 +1,10 @@
-// Code made by Maulish
-// Purpose: To create an authentication system with Firebase
+
+/**
+ * File: FirebaseAuth.js
+ * Description: This is the FirebaseAuth.js File, Purpose is to authenticate user details using the database. 
+ * Author: Maulish
+ */
+
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
 

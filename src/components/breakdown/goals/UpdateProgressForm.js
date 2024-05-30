@@ -12,7 +12,7 @@
 
 
 import React, {useState} from 'react';
-import {Text, TextInput, TouchableOpacity, ScrollView} from 'react-native';
+import {Text, TextInput, TouchableOpacity, View} from 'react-native';
 import GoalStyles from '../../../styles/GoalStyles';
 import auth from '@react-native-firebase/auth';
 import {updateGoalProgress} from '../../../services/FirebaseDB';
@@ -78,7 +78,7 @@ const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
   };
 
   return (
-    <ScrollView contentContainerStyle={GoalStyles.card}>
+    <View contentContainerStyle={GoalStyles.card}>
       <Text style={GoalStyles.label}>Add new progress:</Text>
       <TextInput
         style={GoalStyles.input}
@@ -106,7 +106,7 @@ const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
         }
         }
       />
-    </ScrollView>
+    </View>
   );
 };
 

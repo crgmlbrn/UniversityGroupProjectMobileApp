@@ -1,3 +1,9 @@
+/**
+ * File: PTDetails.js
+ * Description: This is the PTDetails.js File, purpose is to display the details for a personal trainer.
+ * Author: Maulish & Craig
+ */
+
 import React from 'react';
 import { View, Text, ScrollView } from 'react-native';
 import { Card } from 'react-native-elements';

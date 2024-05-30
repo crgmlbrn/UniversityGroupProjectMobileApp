@@ -1,3 +1,8 @@
+/**
+ * File: PTDetailsStyles.js
+ * Description: This is the PTDetailsStyles.js File, Purpose is to create the styling for the personal trainer details. 
+ * Author: Maulish
+ */
 import { StyleSheet} from "react-native";
 import {
   raisinBlack,

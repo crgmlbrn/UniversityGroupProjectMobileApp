@@ -1,6 +1,11 @@
-// Created by Hal 180722370
-//Screen to display a list of goals related to the user, as well as a button that allows them to create a new goal. Will also contain some back end code to retrieve this list of
-//goals from the database
+/**
+ * File: ViewGoals.js
+ * Description: This is the ViewGoals.js File, purpose is to display a screen of a list of goals related to 
+ * the user.
+ * Will also contain some back end code to retrieve this list of goals from the database. 
+ * Author: Hal
+ */
+
 import {Button, View, Text, TouchableOpacity} from 'react-native';
 import React, {useState, useCallback} from 'react';
 import { useFocusEffect } from '@react-navigation/native';
@@ -58,8 +63,9 @@ const ViewGoals = ({navigation}) => {
       {goals.length > 0 ? (
         <GoalList goals={goals} navigation={navigation} />
       ) : (
-        <Text>No goals found</Text>
+        <Text style={{color: 'grey'}}>No goals found</Text>
       )}
+      
     </View>
     </View>
   );

@@ -1,6 +1,10 @@
-// Made by Oliver
-// Purpose:  is part of a larger application and provides an interface 
-// for viewing an activity breakdown, with the ability to navigate to a screen showing past workouts
+/**
+ * File: BreakdownScreen.js
+ * Description: This is the BreakdownScreen.js File, purpose is to provide an interface for viewing an activity breakdown, 
+ * with the ability to navigate to a screen showing past workouts
+ * Author: Ollie
+ */
+
 import React, { useState } from "react";
 import { Text, View, ScrollView, TouchableOpacity, Button } from 'react-native';
 import { useNavigation } from "@react-navigation/native";

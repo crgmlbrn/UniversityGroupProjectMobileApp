@@ -1,3 +1,9 @@
+/**
+ * File: ViewExerciseList.js
+ * Description: This is the ViewExerciseList.js File, Purpose is to view a list of exercises done by the user. 
+ * Author: Hal, Craig & Harvey
+ */
+
 import React from "react";
 import { View, Text, ScrollView } from "react-native";
 import { styles } from "../../styles/PastWorkoutStyles.js";

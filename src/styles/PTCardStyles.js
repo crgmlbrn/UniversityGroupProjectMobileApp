@@ -1,3 +1,9 @@
+/**
+ * File: PTCardStyles.js
+ * Description: This is the PTCardStyles.js File, Purpose is to create the styling for the personal trainer cards. 
+ * Author: Craig
+ */
+
 import { StyleSheet } from "react-native";
 import { raisinBlack,
   steelBlue,

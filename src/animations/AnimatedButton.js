@@ -27,7 +27,7 @@ const AnimatedButton = ({ children, onPress, style, containerStyle, pressInScale
                 style={style}
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
-                activeOpacity={1} // Optional: This removes the default opacity change on press
+                activeOpacity={1} 
             >
                 {children}
             </TouchableOpacity>

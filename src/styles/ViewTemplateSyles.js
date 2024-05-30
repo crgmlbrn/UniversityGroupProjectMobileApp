@@ -1,3 +1,10 @@
+/**
+ * File: ViewTemplateStyles.js
+ * Description: This is the ViewTemplateStyles.js File, Purpose is to create the styling for the View 
+ * Templates screen. 
+ * Author: Craig
+ */
+
 import { StyleSheet } from "react-native";
 import {
     raisinBlack,

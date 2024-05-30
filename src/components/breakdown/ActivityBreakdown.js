@@ -1,3 +1,10 @@
+/**
+ * File: ActivityBreakdown.js
+ * Description: This file contains the Activity Breakdown, to show the components for the weekly breakdown.
+ * Author: Harvey
+ */
+
+
 import React from "react";
 import {ScrollView, View} from "react-native";
 import PieChartComp from "./PieChart";

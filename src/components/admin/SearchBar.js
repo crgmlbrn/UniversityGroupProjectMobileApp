@@ -8,11 +8,6 @@ import { raisinBlack } from '../../assests/colors';
  * File: SearchBar.js
  * Description: This file contains the SearchBar component, which allows users to search and filter through a list of users.
  * Author: Oliver Wilde
- * 
- * Component: SearchBar
- * @param {function} onSearch - Function to call when search is performed
- * @param {function} onFilter - Function to call when filter is applied
- * @returns {JSX.Element} The rendered SearchBar component
  */
 
 const SearchBar = ({ onSearch, onFilter }) => {

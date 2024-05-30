@@ -1,3 +1,8 @@
+/**
+ * File: ViewCardioExercise.js
+ * Description: This is the ViewCardioExercise.js File, Purpose is to view the Cardio Exercise done by a user. 
+ * Author: Craig & Hal
+ */
 import React from "react";
 import { View, Text } from "react-native";
 import { Card } from 'react-native-elements';

@@ -1,4 +1,9 @@
-// CombinedStyles.js
+/**
+ * File: LoginScreenStyles.js
+ * Description: This is the LoginScreenStyles.js File, Purpose is to create the styling for the login screen.
+ * Author: Craig
+ */
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,

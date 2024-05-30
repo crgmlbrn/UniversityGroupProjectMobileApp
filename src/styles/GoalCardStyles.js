@@ -1,3 +1,10 @@
+/**
+ * File: GoalCardStyles.js
+ * Description: This is the GoalCardStyles.js File, Purpose is to create the styling for the goal cards. 
+ * Author: Ollie
+ */
+
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,
@@ -11,16 +18,16 @@ const GoalCardStyles = StyleSheet.create({
     card: {
         backgroundColor: mintGreen,
         borderRadius: 25,
-        borderWidth: 1.5,
+        borderWidth: 2,
         borderColor: raisinBlack,
         padding: 15,
-        marginBottom: 15,
+        marginBottom: 10,
         elevation: 5, // for Android
         shadowColor: raisinBlack, // for iOS
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.3,
         shadowRadius: 4,
-        width: '90%', // Made the card wider
+        width: '109%', // Made the card wider
         alignSelf: 'center', // Center the card horizontally
     },
     cardTitle: { // Title for the goal card

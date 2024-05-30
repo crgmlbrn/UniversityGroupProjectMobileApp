@@ -1,3 +1,8 @@
+/**
+ * File: PTListStyles.js
+ * Description: This is the PTListStyles.js File, Purpose is to create the styling for the personal trainer list.
+ * Author: Maulish
+ */
 import { StyleSheet} from "react-native";
 import { raisinBlack,
   steelBlue,

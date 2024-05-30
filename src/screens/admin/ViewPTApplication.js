@@ -1,3 +1,9 @@
+/**
+ * File: ViewPTApplication.js
+ * Description: This is the ViewPTApplication.js File, purpose is to allow the admin to view personal trainer applications. 
+ * Author: Maulish
+ */
+
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { approvePTApplication, rejectPTApplication } from '../../services/FirebaseDB';

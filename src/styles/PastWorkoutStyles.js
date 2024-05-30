@@ -1,3 +1,8 @@
+/**
+ * File: PastWorkoutStyles.js
+ * Description: This is the PastWorkoutStyles.js File, Purpose is to create the styling for the past workout screen. 
+ * Author: Ollie
+ */
 import { StyleSheet } from "react-native";
 import { raisinBlack, celestialBlue, mintGreen, lavenderBlush, peach } from '../assests/colors.js';
 

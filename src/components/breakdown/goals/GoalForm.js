@@ -3,13 +3,7 @@
  * Description: This file contains the GoalForm component, which serves as a form for users to input goals. Different inputs are required based on the type of goal, and all inputs are validated.
  * Author: Hal 180722370
  * 
- * Component: GoalForm
- * @param {object} navigation - Navigation object to handle navigation between screens
- * @returns {JSX.Element} The rendered GoalForm component
  */
-
-
-
 import React, {useState} from 'react';
 import {View, Text, TextInput, TouchableOpacity, Alert} from 'react-native';
 import {Picker} from '@react-native-picker/picker';
@@ -141,9 +135,7 @@ const GoalForm = ({navigation}) => {
   return (
     
     <View style={GoalStyles.container}>
-      
         <Text style={GoalStyles.cardTitle}>Input Form</Text>
-
         <Text style={GoalStyles.label}>Title:</Text>
         <TextInput
           style={GoalStyles.input}
@@ -167,18 +159,19 @@ const GoalForm = ({navigation}) => {
         {errors.endDate && (
           <Text style={GoalStyles.error}>{errors.endDate}</Text>
         )}
-
         <Text style={GoalStyles.label}>Target Exercise Type:</Text>
+        
         <Picker
           selectedValue={targetExerciseType}
-          style={GoalStyles.input}
+          style={{ ...GoalStyles.input, width: "70%"}}
           onValueChange={itemValue => setTargetExerciseType(itemValue)}
           onBlur={() => handleBlur('targetExerciseType', targetExerciseType)}>
           <Picker.Item label="Select exercise type" value="" />
           <Picker.Item label="Cardio" value="cardio" />
-          <Picker.Item label="Resistance Training (RT)" value="rt" />
+          <Picker.Item label="Resistance Training" value="rt" />
           <Picker.Item label="Total number of workouts" value="*" />
         </Picker>
+        
         {errors.targetExerciseType && (
           <Text style={GoalStyles.error}>{errors.targetExerciseType}</Text>
         )}

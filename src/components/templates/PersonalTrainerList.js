@@ -1,3 +1,9 @@
+/**
+ * File: PersonalTrainerList.js
+ * Description: This is the PersonalTrainerList.js File, purpose is to display a list of the personal trainers. 
+ * Author: Maulish, Harvey, & Craig
+ */
+
 import React, {useState, useCallback} from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { Text, ScrollView, View, StyleSheet } from 'react-native';

@@ -1,3 +1,9 @@
+/**
+ * File: TrackingStyles.js
+ * Description: This is the TrackingStyles.js File, Purpose is to create the styling for the User Tracking. 
+ * Author: Craig
+ */
+
 import { StyleSheet } from "react-native";
 import {
     raisinBlack,
@@ -35,7 +41,7 @@ export const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: 'bold'
     },
-    errorMessage: {
+    error: {
         color: 'red',
         marginBottom: 10,
         alignSelf: 'flex-start',
@@ -62,7 +68,7 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-evenly'
     },
     input: {
-        width: 90,
+        //width: 90,
         color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light',
@@ -154,8 +160,8 @@ export const styles = StyleSheet.create({
         paddingVertical: 10
     },
     addButton: {
-        width: 80,
-        height: 40,
+        width: 180, // Adjusted width
+        height: 50, // Adjusted height
         backgroundColor: sandyBrown,
         borderColor: raisinBlack,
         borderWidth: 1,
@@ -165,7 +171,7 @@ export const styles = StyleSheet.create({
     },
     type: {
         color: lavenderBlush,
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: 'bold'
     },
     SaveWrapper: {
@@ -177,8 +183,8 @@ export const styles = StyleSheet.create({
         paddingVertical: 10
     },
     SaveButton: {
-        width: 150,
-        height: 40,
+        width: 180, // Adjusted width to match addButton
+        height: 50, // Adjusted height to match addButton
         backgroundColor: sandyBrown,
         borderColor: raisinBlack,
         borderWidth: 1,
@@ -196,5 +202,9 @@ export const styles = StyleSheet.create({
         position: 'absolute',
         bottom: 0,
         width: '100%',
+    },
+    message: {
+        textAlign: 'center',
+        color: raisinBlack,
     }
 });
