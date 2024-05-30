@@ -17,6 +17,7 @@
 import React, {useEffect} from 'react';
 import { View, Text, TextInput} from 'react-native';
 import GoalStyles from '../../../styles/GoalStyles'; 
+import { raisinBlack } from '../../../assests/colors';
 const TotalGoalForm = ({
   setTargetExercise,
   setTargetMetric,
@@ -60,6 +61,7 @@ const handleBlur = (field, value) => {
           onChangeText={setTargetValue}
           onBlur={() => handleBlur('targetValue', targetValue)}
           placeholder="Enter target value"
+          placeholderTextColor={raisinBlack}
           keyboardType="numeric"
         />
         {errors.targetValue && <Text style={GoalStyles.error}>{errors.targetValue}</Text>}

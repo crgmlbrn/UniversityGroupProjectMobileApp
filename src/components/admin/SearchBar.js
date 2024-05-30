@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text, TouchableOpacity } from 'react-native';
 import styles from '../../styles/SearchBarStyles';
+import { raisinBlack } from '../../assests/colors';
 
 
 /**
@@ -31,7 +32,7 @@ const SearchBar = ({ onSearch, onFilter }) => {
                 placeholder="Search users..."
                 value={query}
                 onChangeText={setQuery}
-                placeholderTextColor="black"
+                placeholderTextColor={raisinBlack}
             />
             <View style={styles.buttonContainer}>
                 <TouchableOpacity style={styles.button} onPress={handleSearch}>

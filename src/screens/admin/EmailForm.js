@@ -4,6 +4,7 @@ import sendEmail from '../../services/SendEmail';
 import {fetchUsers} from '../../services/FirebaseAdmin';
 import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/EmailFormStyles';
+import { raisinBlack } from '../../assests/colors';
 
 const EmailForm = ({navigation}) => {
   const [subject, setSubject] = useState('');
@@ -78,6 +79,7 @@ const EmailForm = ({navigation}) => {
         value={subject}
         onChangeText={setSubject}
         placeholder="Enter subject"
+        placeholderTextColor={raisinBlack}
         onBlur={() => handleBlur('subject', subject)}
       />
       {errors.subject && <Text style={styles.error}>{errors.subject}</Text>}
@@ -88,6 +90,7 @@ const EmailForm = ({navigation}) => {
         value={message}
         onChangeText={setMessage}
         placeholder="Enter message"
+        placeholderTextColor={raisinBlack}
         multiline
         onBlur={() => handleBlur('message', message)}
       />

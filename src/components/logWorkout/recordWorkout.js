@@ -15,6 +15,7 @@ import {styles} from '../../styles/TrackingStyles';
 import auth from '@react-native-firebase/auth';
 import {addTemplateToUser, addWorkoutToUser} from '../../services/FirebaseDB';
 import CustomAlert from '../../components/CustomAlert';
+import { raisinBlack } from '../../assests/colors';
 
 const RecordWorkout = ({route, navigation}) => {
   const template = route.params?.template || {};
@@ -263,12 +264,14 @@ const RecordWorkout = ({route, navigation}) => {
             onChangeText={setTitle}
             value={title}
             placeholder={'Enter Workout Title'}
+            placeholderTextColor={raisinBlack}
             onBlur={() => handleBlur('title', title)}
           />
           <TextInput
             style={styles.workoutLocation}
             onChangeText={setLocation}
             placeholder={'Enter Location'}
+            placeholderTextColor={raisinBlack}
             value={location}
           />
         </View>
@@ -279,6 +282,7 @@ const RecordWorkout = ({route, navigation}) => {
             {height: Math.min(Math.max(40, textHeight), 160)},
           ]}
           placeholder={'Enter Workout Description'}
+          placeholderTextColor={raisinBlack}
           onChangeText={setDescription}
           value={description}
           multiline

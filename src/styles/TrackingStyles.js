@@ -32,7 +32,6 @@ export const styles = StyleSheet.create({
     itemName: {
         width: 150,
         color: raisinBlack,
-        placeholderTextColor: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold'
     },
@@ -60,7 +59,6 @@ export const styles = StyleSheet.create({
     input: {
         width: 90,
         color: raisinBlack,
-        placeholderTextColor: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light',
         textAlign: 'center'
@@ -117,7 +115,6 @@ export const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 5,
         color: raisinBlack,
-        placeholderTextColor: raisinBlack,
         fontSize: 18,
         fontWeight: 'bold'
     },
@@ -129,7 +126,6 @@ export const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 5,
         color: raisinBlack,
-        placeholderTextColor: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
     },
@@ -141,7 +137,6 @@ export const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 5,
         color: raisinBlack,
-        placeholderTextColor: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light'
     },

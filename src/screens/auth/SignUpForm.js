@@ -7,6 +7,7 @@ import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/SignUpFormStyles';
 import validate from '../../services/SignUpValidate';
 import auth from '@react-native-firebase/auth';
+import { raisinBlack } from '../../assests/colors';
 
 const SignUpForm = ({ navigation, route }) => {
   const { isAdminSignup } = route.params || { isAdminSignup: false };
@@ -56,6 +57,7 @@ const SignUpForm = ({ navigation, route }) => {
         <View style={styles.separator} />
         <TextInput
           placeholder="Email"
+          placeholderTextColor={raisinBlack}
           value={email}
           onChangeText={setEmail}
           onBlur={() => handleBlur('email', email)}
@@ -64,6 +66,7 @@ const SignUpForm = ({ navigation, route }) => {
         {errors.email && <Text style={styles.error}>{errors.email}</Text>}
         <TextInput
           placeholder="Password"
+          placeholderTextColor={raisinBlack}
           value={password}
           onChangeText={setPassword}
           onBlur={() => handleBlur('password', password)}

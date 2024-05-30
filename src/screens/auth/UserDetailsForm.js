@@ -14,6 +14,7 @@ import styles from '../../styles/UserDetailsStyles';
 import {saveDetailsToDB} from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../../components/CustomAlert';
+import { raisinBlack } from '../../assests/colors';
 
 const UserDetailsForm = ({navigation}) => {
   const [name, setName] = useState('');
@@ -111,6 +112,7 @@ const UserDetailsForm = ({navigation}) => {
         <View style={styles.separator} />
         <TextInput
           placeholder="Name"
+          placeholderTextColor={raisinBlack}
           value={name}
           onChangeText={setName}
           onBlur={() => handleBlur('name', name)}
@@ -119,6 +121,7 @@ const UserDetailsForm = ({navigation}) => {
         {errors.name && <Text style={styles.error}>{errors.name}</Text>}
         <TextInput
           placeholder="Height"
+          placeholderTextColor={raisinBlack}
           value={height}
           onChangeText={setHeight}
           onBlur={() => handleBlur('height', height)}
@@ -128,6 +131,7 @@ const UserDetailsForm = ({navigation}) => {
         {errors.height && <Text style={styles.error}>{errors.height}</Text>}
         <TextInput
           placeholder="Weight"
+          placeholderTextColor={raisinBlack}
           value={weight}
           onChangeText={setWeight}
           onBlur={() => handleBlur('weight', weight)}

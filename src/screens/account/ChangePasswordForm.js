@@ -12,6 +12,7 @@ import auth from '@react-native-firebase/auth';
 import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/ChangePasswordStyles';
 import {reauthenticateUser, updatePassword} from '../../services/FirebaseAuth';
+import { raisinBlack } from '../../assests/colors';
 
 
 const ChangePassword = ({navigation}) => {
@@ -120,6 +121,7 @@ const ChangePassword = ({navigation}) => {
         <View style={styles.separator} />
         <TextInput
           placeholder="Current Password"
+          placeholderTextColor={raisinBlack}
           value={currentPassword}
           onChangeText={setCurrentPassword}
           onBlur={() => handleBlur('currentPassword', currentPassword)}
@@ -131,6 +133,7 @@ const ChangePassword = ({navigation}) => {
         )}
         <TextInput
           placeholder="New Password"
+          placeholderTextColor={raisinBlack}
           value={newPassword}
           onChangeText={setNewPassword}
           onBlur={() => handleBlur('newPassword', newPassword)}
@@ -142,6 +145,7 @@ const ChangePassword = ({navigation}) => {
         )}
         <TextInput
           placeholder="Confirm New Password"
+          placeholderTextColor={raisinBlack}
           value={confirmNewPassword}
           onChangeText={setConfirmNewPassword}
           onBlur={() => handleBlur('confirmNewPassword', confirmNewPassword)}

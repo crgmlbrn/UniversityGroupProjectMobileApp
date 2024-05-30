@@ -11,6 +11,7 @@ import {
 import styles from '../../styles/LoginScreenStyles';
 import { signInWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
+import { raisinBlack } from '../../assests/colors';
 
 const LoginScreen = ({ navigation }) => {
     const [email, setEmail] = useState('');
@@ -98,6 +99,7 @@ const LoginScreen = ({ navigation }) => {
                 <View style={styles.separator} />
                 <TextInput
                     placeholder="Email"
+                    placeholderTextColor={raisinBlack}
                     value={email}
                     onChangeText={setEmail}
                     onBlur={() => handleBlur('email', email)}
@@ -106,6 +108,7 @@ const LoginScreen = ({ navigation }) => {
                 {errors.email && <Text style={styles.error}>{errors.email}</Text>}
                 <TextInput
                     placeholder="Password"
+                    placeholderTextColor={raisinBlack}
                     value={password}
                     onChangeText={setPassword}
                     onBlur={() => handleBlur('password', password)}
