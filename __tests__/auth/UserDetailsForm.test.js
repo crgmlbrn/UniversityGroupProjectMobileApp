@@ -90,5 +90,20 @@ describe('UserDetailsForm tests', ()=>{
             expect(nameError.props.children).toBe('Name should only contain letters');
           });
       });
+
+      it('validates name field with valid input', async () => {
+        const { getByTestId, queryByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const nameInput = getByTestId('nameInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(nameInput, 'Valid Name');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            expect(queryByTestId('nameError')).toBeNull();
+          });
+      });
+      
       
 });
