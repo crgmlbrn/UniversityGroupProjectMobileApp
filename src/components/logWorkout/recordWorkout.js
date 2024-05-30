@@ -261,6 +261,7 @@ const RecordWorkout = ({route, navigation}) => {
           <TextInput
             style={styles.workoutTitle}
             onChangeText={setTitle}
+            value={title}
             placeholder={'Enter Workout Title'}
             onBlur={() => handleBlur('title', title)}
           />
@@ -268,6 +269,7 @@ const RecordWorkout = ({route, navigation}) => {
             style={styles.workoutLocation}
             onChangeText={setLocation}
             placeholder={'Enter Location'}
+            value={location}
           />
         </View>
         {errors.title && <Text style={styles.error}>{errors.title}</Text>}
@@ -278,6 +280,7 @@ const RecordWorkout = ({route, navigation}) => {
           ]}
           placeholder={'Enter Workout Description'}
           onChangeText={setDescription}
+          value={description}
           multiline
           onContentSizeChange={event => {
             setTextHeight(event.nativeEvent.contentSize.height);

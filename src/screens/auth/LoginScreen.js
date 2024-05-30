@@ -74,7 +74,12 @@ const LoginScreen = ({ navigation }) => {
                     console.log('User signed in successfully:', userCredential);
                     setAlertMessage('User signed in successfully');
                     setAlertVisible(true);
+                } else {
+                    console.log('User Not Found');
+                    setAlertMessage('Email and password not recognised');
+                    setAlertVisible(true);
                 }
+                
             } catch (error) {
                 console.log('Error during sign in:', error);
                 setAlertMessage(error.message);
