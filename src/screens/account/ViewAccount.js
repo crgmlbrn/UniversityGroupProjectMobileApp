@@ -72,16 +72,12 @@ const ViewAccount = ({ navigation }) => {
     if (userData.role === 'PT') {
       return null;
     }
-
-
-
     if (userData.appliedForPT === true) {
-      return <Text>Your application to become a personal trainer is under review.</Text>;
+      return <Text testID='ptStatus'>Your application to become a personal trainer is under review.</Text>;
     } 
-
     return (
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("PTDetailsForm")}>
-        <Text style={styles.buttonText}>Apply to become Personal Trainer</Text>
+      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("PTDetailsForm")} testID='ptButton'>
+        <Text style={styles.buttonText} testID='ptButtonLabel'>Apply to become Personal Trainer</Text>
       </TouchableOpacity>
     );
   };

@@ -57,31 +57,87 @@ describe('ViewAccount tests', ()=>{
         await waitFor(() => {
           expect(getByTestId('emailLabel')).toBeTruthy();
           expect(getByTestId('userEmail').props.children).toBe('test@example.com');
-    
           expect(getByTestId('nameLabel')).toBeTruthy();
           expect(getByTestId('userName').props.children).toBe('Test User');
-    
+
           expect(getByTestId('heightLabel')).toBeTruthy();
           expect(getByTestId('userHeight').props.children).toStrictEqual([170, 'cm']);
-    
+
           expect(getByTestId('weightLabel')).toBeTruthy();
           expect(getByTestId('userWeight').props.children).toStrictEqual([70, 'kg']);
-    
+
           expect(getByTestId('newsletterLabel')).toBeTruthy();
           expect(getByTestId('newsletterSwitch').props.value).toBe(true);
-    
+
           expect(getByTestId('userDetailsButton')).toBeTruthy();
           expect(getByTestId('userDetailsButtonLabel').props.children).toBe('Change your details');
-    
+
           expect(getByTestId('passwordButton')).toBeTruthy();
           expect(getByTestId('passwordButtonLabel').props.children).toBe('Change Password');
-    
+
+          expect(getByTestId('ptButton')).toBeTruthy();
+          expect(getByTestId('ptButtonLabel').props.children).toBe('Apply to become Personal Trainer');
+
           expect(getByTestId('logoutButton')).toBeTruthy();
           expect(getByTestId('logoutButtonLabel').props.children).toBe('Logout');
-    
+
           expect(queryByTestId('alert')).toBeNull();
+          expect(queryByTestId('ptStatus')).toBeNull();
         });
       });
+        it('renders correctly with user details passed in (applied for PT)', async () => {
+            const userDetails = {
+              name: 'Test User',
+              height: 170,
+              weight: 70,
+              newsletter: true,
+              role: 'user',
+              appliedForPT: true,
+            };
+            mockAuth();        
+            fetchUserDetails.mockResolvedValue(userDetails);
+        
+            const { getByTestId, getByText, queryByTestId } = render(
+              <NavigationContainer>
+                <ViewAccount navigation={{ navigate: jest.fn() }} />
+              </NavigationContainer>
+            );
+        
+            await waitFor(() => {
+              expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+            });
+        
+            await waitFor(() => {
+              expect(getByTestId('emailLabel')).toBeTruthy();
+              expect(getByTestId('userEmail').props.children).toBe('test@example.com');
+        
+              expect(getByTestId('nameLabel')).toBeTruthy();
+              expect(getByTestId('userName').props.children).toBe('Test User');
+        
+              expect(getByTestId('heightLabel')).toBeTruthy();
+              expect(getByTestId('userHeight').props.children).toStrictEqual([170, 'cm']);
+        
+              expect(getByTestId('weightLabel')).toBeTruthy();
+              expect(getByTestId('userWeight').props.children).toStrictEqual([70, 'kg']);
+        
+              expect(getByTestId('newsletterLabel')).toBeTruthy();
+              expect(getByTestId('newsletterSwitch').props.value).toBe(true);
+        
+              expect(getByTestId('userDetailsButton')).toBeTruthy();
+              expect(getByTestId('userDetailsButtonLabel').props.children).toBe('Change your details');
+        
+              expect(getByTestId('passwordButton')).toBeTruthy();
+              expect(getByTestId('passwordButtonLabel').props.children).toBe('Change Password');
+
+              expect(getByTestId('ptStatus').props.children).toBe('Your application to become a personal trainer is under review.');
+        
+              expect(getByTestId('logoutButton')).toBeTruthy();
+              expect(getByTestId('logoutButtonLabel').props.children).toBe('Logout');
+        
+              expect(queryByTestId('alert')).toBeNull();
+              expect(queryByTestId('ptButton')).toBeNull();
+            });
+          });
 
       it('handles logout', async () => {
         const userDetails = {
@@ -189,10 +245,7 @@ describe('ViewAccount tests', ()=>{
             const newsletterSwitch = getByTestId('newsletterSwitch')
             fireEvent(newsletterSwitch, 'valueChange', false);
             expect(updateNewsletterPreference).toHaveBeenCalledWith('12345', false);
-        })
+        });
         
       });
-
-
-    
-})
+    });
