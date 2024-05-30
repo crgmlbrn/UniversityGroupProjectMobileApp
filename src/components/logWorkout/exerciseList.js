@@ -37,6 +37,7 @@ const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleB
                 if (exercise.type == 'cardio'){
                   return <View style = {{marginBottom: 10}}>
                     <CardioExercise 
+                      key={index}
                       num={index} 
                       exercise={exercise}
                       handleRemoveExercise = {() => handleRemoveExercise(index)}
@@ -49,7 +50,8 @@ const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleB
                 else {
                   return <View style = {{marginBottom: 10}}>
                     <ResistanceExercise 
-                      num={index} 
+                      key={index} 
+                      num={index}
                       exercise={exercise} 
                       updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} 
                       handleRemoveExercise = {() => handleRemoveExercise(index)}

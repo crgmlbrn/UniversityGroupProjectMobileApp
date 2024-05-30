@@ -22,6 +22,7 @@ import auth from '@react-native-firebase/auth';
 import {addTemplateToUser, addWorkoutToUser} from '../../services/FirebaseDB';
 import CustomAlert from '../../components/CustomAlert';
 import { raisinBlack } from '../../assests/colors';
+import  GoalStyles  from '../../styles/GoalStyles'
 
 const RecordWorkout = ({route, navigation}) => {
   const template = route.params?.template || {};

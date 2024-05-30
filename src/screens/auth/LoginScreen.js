@@ -7,89 +7,104 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView } from 'react-native';
 import styles from '../../styles/LoginScreenStyles';
-import { signInWithEmailAndPassword } from '../../services/FirebaseAuth';
+import {signInWithEmailAndPassword} from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import AnimatedButton from '../../animations/AnimatedButton';
-import { raisinBlack } from '../../assests/colors';
+import {raisinBlack} from '../../assests/colors';
+import auth from '@react-native-firebase/auth';
+import {fetchUserDetails} from '../../services/FirebaseDB';
 
-const LoginScreen = ({ navigation }) => {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const [errors, setErrors] = useState({});
-    const [alertVisible, setAlertVisible] = useState(false);
-    const [alertMessage, setAlertMessage] = useState('');
+const LoginScreen = ({navigation}) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errors, setErrors] = useState({});
+  const [alertVisible, setAlertVisible] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [navigationRoute, setNavigationRoute] = useState('')
 
-    const validate = (field, value) => {
-        const newErrors = { ...errors };
+  const validate = (field, value) => {
+    const newErrors = {...errors};
 
-        switch (field) {
-            case 'email':
-                if (!value.trim()) {
-                    newErrors.email = 'Email is required';
-                } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
-                    newErrors.email = 'Invalid email address';
-                } else {
-                    delete newErrors.email;
-                }
-                break;
-            case 'password':
-                if (!value.trim()) {
-                    newErrors.password = 'Password is required';
-                } else if (value.length < 6) {
-                    newErrors.password = 'Password must be at least 6 characters';
-                } else if (!/[A-Z]/.test(value)) {
-                    newErrors.password = 'Password must contain at least one uppercase letter';
-                } else if (!/[a-z]/.test(value)) {
-                    newErrors.password = 'Password must contain at least one lowercase letter';
-                } else if (!/[0-9]/.test(value)) {
-                    newErrors.password = 'Password must contain at least one number';
-                } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(value)) {
-                    newErrors.password = 'Password must contain at least one special character';
-                } else {
-                    delete newErrors.password;
-                }
-                break;
-            default:
-                break;
-        }
-
-        setErrors(newErrors);
-        return newErrors;
-    };
-
-    const handleBlur = (field, value) => {
-        validate(field, value);
-    };
-
-    const handleSubmit = async () => {
-        const newErrors = {
-            ...validate('email', email),
-            ...validate('password', password),
-        };
-
-        if (Object.keys(newErrors).length === 0) {
-            try {
-                const userCredential = await signInWithEmailAndPassword(email, password);
-                if (userCredential) {
-                    console.log('User signed in successfully:', userCredential);
-                    setAlertMessage('User signed in successfully');
-                    setAlertVisible(true);
-                } else {
-                    console.log('User Not Found');
-                    setAlertMessage('Email and password not recognised');
-                    setAlertVisible(true);
-                }
-                
-            } catch (error) {
-                console.log('Error during sign in:', error);
-                setAlertMessage(error.message);
-                setAlertVisible(true);
-            }
+    switch (field) {
+      case 'email':
+        if (!value.trim()) {
+          newErrors.email = 'Email is required';
+        } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
+          newErrors.email = 'Invalid email address';
         } else {
-            setErrors(newErrors);
-            console.log('Validation errors:', newErrors);
+          delete newErrors.email;
         }
+        break;
+      case 'password':
+        if (!value.trim()) {
+          newErrors.password = 'Password is required';
+        } else if (value.length < 6) {
+          newErrors.password = 'Password must be at least 6 characters';
+        } else if (!/[A-Z]/.test(value)) {
+          newErrors.password =
+            'Password must contain at least one uppercase letter';
+        } else if (!/[a-z]/.test(value)) {
+          newErrors.password =
+            'Password must contain at least one lowercase letter';
+        } else if (!/[0-9]/.test(value)) {
+          newErrors.password = 'Password must contain at least one number';
+        } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(value)) {
+          newErrors.password =
+            'Password must contain at least one special character';
+        } else {
+          delete newErrors.password;
+        }
+        break;
+      default:
+        break;
+    }
+
+    setErrors(newErrors);
+    return newErrors;
+  };
+
+  const handleBlur = (field, value) => {
+    validate(field, value);
+  };
+
+  const handleSubmit = async () => {
+    const newErrors = {
+      ...validate('email', email),
+      ...validate('password', password),
     };
+
+    if (Object.keys(newErrors).length === 0) {
+      try {
+        const userCredential = await signInWithEmailAndPassword(
+          email,
+          password,
+        );
+        if (userCredential) {
+          console.log('User signed in successfully:', userCredential);
+          const currentUser = auth().currentUser;
+          const userDetails = await fetchUserDetails(currentUser.uid);
+          if (userDetails.role === 'admin') {
+            setNavigationRoute('AdminStack');
+          } else {
+            setNavigationRoute('MainTab');
+          }
+          setAlertMessage('User signed in successfully');
+          setAlertVisible(true);
+        } else {
+          console.log('User Not Found');
+          setAlertMessage('Email and password not recognised');
+          setAlertVisible(true);
+        }
+      } catch (error) {
+        console.log('Error during sign in:', error);
+        setAlertMessage(error.message);
+        setAlertVisible(true);
+      }
+    } else {
+      setErrors(newErrors);
+      console.log('Validation errors:', newErrors);
+    }
+  };
 
     return (
         <ScrollView contentContainerStyle={styles.container}>
@@ -131,19 +146,19 @@ const LoginScreen = ({ navigation }) => {
                     <Text style={styles.buttonText}>Sign Up</Text>
                 </AnimatedButton>
 
-                <CustomAlert
-                    visible={alertVisible}
-                    message={alertMessage}
-                    onClose={() => {
-                        setAlertVisible(false);
-                        if (alertMessage === 'User signed in successfully') {
-                            navigation.navigate("MainTab");
-                        }
-                    }}
-                />
-            </View>
-        </ScrollView>
-    );
+        <CustomAlert
+          visible={alertVisible}
+          message={alertMessage}
+          onClose={() => {
+            setAlertVisible(false);
+            if (alertMessage === 'User signed in successfully') {
+              navigation.navigate(navigationRoute);
+            }
+          }}
+        />
+      </View>
+    </ScrollView>
+  );
 };
 
 export default LoginScreen;

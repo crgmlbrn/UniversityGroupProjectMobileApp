@@ -199,19 +199,12 @@ export const addTemplateToUser = async (userId, newTemplate) => {
       });
 
     const exercisePromises = newTemplate.exerciseList.map(async exercise => {
-      const exerciseRef = await templateRef.collection('exercises').add({
+      await templateRef.collection('exercises').add({
         title: exercise.title,
         type: exercise.type,
-
+        sets: exercise.sets || [],
         ...exercise,
       });
-
-      if (exercise.type === 'rt') {
-        const setPromises = exercise.sets.map(async set => {
-          await exerciseRef.collection('sets').add(set);
-        });
-        await Promise.all(setPromises);
-      }
     });
 
     await Promise.all(exercisePromises);
@@ -237,19 +230,12 @@ export const addWorkoutToUser = async (userId, newWorkout) => {
       });
 
     const exercisePromises = newWorkout.exerciseList.map(async exercise => {
-      const exerciseRef = await workoutRef.collection('exercises').add({
+      await workoutRef.collection('exercises').add({
         title: exercise.title,
         type: exercise.type,
-
+        sets: exercise.sets || [], 
         ...exercise,
       });
-
-      if (exercise.type === 'rt') {
-        const setPromises = exercise.sets.map(async set => {
-          await exerciseRef.collection('sets').add(set);
-        });
-        await Promise.all(setPromises);
-      }
     });
 
     await Promise.all(exercisePromises);
@@ -271,8 +257,9 @@ export const fetchWorkouts = async (userId) => {
 
     const workouts = [];
     for (const doc of workoutsSnapshot.docs) {
-      const workout = {id: doc.id, ...doc.data()};
+      const workout = { id: doc.id, ...doc.data() };
 
+      // Fetch exercises for this workout
       const exercisesSnapshot = await firestore()
         .collection('users')
         .doc(userId)
@@ -281,29 +268,11 @@ export const fetchWorkouts = async (userId) => {
         .collection('exercises')
         .get();
 
-      const exercises = [];
-      for (const exerciseDoc of exercisesSnapshot.docs) {
-        const exercise = {id: exerciseDoc.id, ...exerciseDoc.data()};
+      const exercises = exercisesSnapshot.docs.map(exDoc => ({
+        id: exDoc.id,
+        ...exDoc.data()
+      }));
 
-        if (exercise.type === 'rt') {
-          const setsSnapshot = await firestore()
-            .collection('users')
-            .doc(userId)
-            .collection('workouts')
-            .doc(workout.id)
-            .collection('exercises')
-            .doc(exercise.id)
-            .collection('sets')
-            .get();
-
-          const sets = setsSnapshot.docs.map(setDoc => ({
-            id: setDoc.id,
-            ...setDoc.data(),
-          }));
-          exercise.sets = sets;
-        }
-        exercises.push(exercise);
-      }
       workout.exerciseList = exercises;
       workouts.push(workout);
     }
@@ -314,7 +283,6 @@ export const fetchWorkouts = async (userId) => {
     throw error;
   }
 };
-
 
 export const fetchTemplates = async (userId) => {
   try {
@@ -328,7 +296,7 @@ export const fetchTemplates = async (userId) => {
     for (const doc of templatesSnapshot.docs) {
       const template = { id: doc.id, ...doc.data() };
 
-
+      // Fetch exercises for this template
       const exercisesSnapshot = await firestore()
         .collection('users')
         .doc(userId)
@@ -337,28 +305,10 @@ export const fetchTemplates = async (userId) => {
         .collection('exercises')
         .get();
 
-      const exercises = [];
-      for (const exerciseDoc of exercisesSnapshot.docs) {
-        const exercise = { id: exerciseDoc.id, ...exerciseDoc.data() };
-
-
-        if (exercise.type === 'rt') {
-          const setsSnapshot = await firestore()
-            .collection('users')
-            .doc(userId)
-            .collection('templates')
-            .doc(template.id)
-            .collection('exercises')
-            .doc(exercise.id)
-            .collection('sets')
-            .get();
-
-          const sets = setsSnapshot.docs.map(setDoc => ({ id: setDoc.id, ...setDoc.data() }));
-          exercise.sets = sets;
-        }
-
-        exercises.push(exercise);
-      }
+      const exercises = exercisesSnapshot.docs.map(exDoc => ({
+        id: exDoc.id,
+        ...exDoc.data()
+      }));
 
       template.exerciseList = exercises;
       templates.push(template);
@@ -373,33 +323,21 @@ export const fetchTemplates = async (userId) => {
 
 export const deleteTemplate = async (userId, templateId) => {
   try {
-
     const templateRef = firestore()
       .collection('users')
       .doc(userId)
       .collection('templates')
       .doc(templateId);
 
-
+    // Delete all exercises in the template
     const exercisesSnapshot = await templateRef.collection('exercises').get();
-    const exerciseDeletions = exercisesSnapshot.docs.map(async (exerciseDoc) => {
-      const exerciseRef = templateRef.collection('exercises').doc(exerciseDoc.id);
-
-      
-      if (exerciseDoc.data().type === 'rt') {
-        const setsSnapshot = await exerciseRef.collection('sets').get();
-        const setDeletions = setsSnapshot.docs.map(setDoc => setDoc.ref.delete());
-        await Promise.all(setDeletions);
-      }
-
-
-      return exerciseRef.delete();
-    });
-
+    const exerciseDeletions = exercisesSnapshot.docs.map(exerciseDoc => exerciseDoc.ref.delete());
     await Promise.all(exerciseDeletions);
+
+    // Delete the template document
     await templateRef.delete();
 
-    console.log('FROM FIREBASEDB Template deleted successfully');
+    console.log('Template deleted successfully');
   } catch (error) {
     console.error('Error deleting template:', error);
     throw error;
