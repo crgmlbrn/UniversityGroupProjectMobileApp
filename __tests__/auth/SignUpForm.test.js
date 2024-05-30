@@ -78,7 +78,7 @@ describe('SignUpForm tests', ()=>{
         });
     });
   it('validates email field with invalid input (no @ or . phrase)', async () => {
-    const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+    const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
     
     const emailInput = getByTestId('emailInput');
     const signUpButton = getByTestId('signUpButton');
@@ -93,7 +93,7 @@ describe('SignUpForm tests', ()=>{
         });
     });
     it('validates email field with invalid input (with no . phrase)', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const emailInput = getByTestId('emailInput');
         const signUpButton = getByTestId('signUpButton');
@@ -108,7 +108,7 @@ describe('SignUpForm tests', ()=>{
             });
         });
     it('validates email field with invalid input (with short . phrase)', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const emailInput = getByTestId('emailInput');
         const signUpButton = getByTestId('signUpButton');
@@ -123,7 +123,7 @@ describe('SignUpForm tests', ()=>{
             });
         });
     it('validates email field with invalid input (with . phrase with invalid chars)', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const emailInput = getByTestId('emailInput');
         const signUpButton = getByTestId('signUpButton');
@@ -138,7 +138,7 @@ describe('SignUpForm tests', ()=>{
             });
         });
     it('validates email field with invalid input (with invalid first phrase)', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const emailInput = getByTestId('emailInput');
         const signUpButton = getByTestId('signUpButton');
@@ -153,7 +153,7 @@ describe('SignUpForm tests', ()=>{
             });
         });
     it('validates email field with valid input', async () => {
-        const { getByPlaceholderText, getByTestId, getByText, queryByTestId } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,queryByTestId } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const emailInput = getByTestId('emailInput');
         const signUpButton = getByTestId('signUpButton');
@@ -167,7 +167,7 @@ describe('SignUpForm tests', ()=>{
         });
 
     it('validates password field without input', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const signUpButton = getByTestId('signUpButton');
@@ -183,7 +183,7 @@ describe('SignUpForm tests', ()=>{
         });
 
     it('validates password field with invalid input 5 characters', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const signUpButton = getByTestId('signUpButton');
@@ -199,7 +199,7 @@ describe('SignUpForm tests', ()=>{
         });
 
     it('validates password field with invalid input equal to 6 characters', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const signUpButton = getByTestId('signUpButton');
@@ -215,7 +215,7 @@ describe('SignUpForm tests', ()=>{
         });
 
     it('validates password field with invalid input no lowercase letters', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const signUpButton = getByTestId('signUpButton');
@@ -231,7 +231,7 @@ describe('SignUpForm tests', ()=>{
         });
 
     it('validates password field with invalid input no numbers', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const signUpButton = getByTestId('signUpButton');
@@ -247,7 +247,7 @@ describe('SignUpForm tests', ()=>{
         });
         
     it('validates password field with invalid input no special characters', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const signUpButton = getByTestId('signUpButton');
@@ -263,7 +263,7 @@ describe('SignUpForm tests', ()=>{
         });
 
     it('validates password field with invalid input no uppercase letters', async () => {
-        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,  } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const signUpButton = getByTestId('signUpButton');
@@ -278,7 +278,7 @@ describe('SignUpForm tests', ()=>{
             });
         });
     it('validates password field with valid input', async () => {
-        const { getByPlaceholderText, getByTestId, getByText, queryByTestId } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        const {getByTestId,queryByTestId } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
         
         const passwordInput = getByTestId('passwordInput');
         const signUpButton = getByTestId('signUpButton');
