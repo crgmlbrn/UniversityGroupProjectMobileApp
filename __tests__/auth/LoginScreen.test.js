@@ -11,7 +11,7 @@ jest.mock('../../src/services/FirebaseAuth', () => ({
 
 describe('LoginScreen tests', ()=>{
     beforeEach(() => {
-        jest.clearAllMocks(); // Clear any previous mock calls
+        jest.clearAllMocks(); 
     });
 
     it('renders correctly', () => {
@@ -33,8 +33,8 @@ describe('LoginScreen tests', ()=>{
 
         expect(getByPlaceholderText('Email')).toBeTruthy();
         expect(getByPlaceholderText('Password')).toBeTruthy();
-
       });
+      
     it('validates email field without input', async () => {
         const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
         
