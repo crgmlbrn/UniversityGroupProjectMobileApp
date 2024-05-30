@@ -21,6 +21,9 @@ const styles = StyleSheet.create({
     backgroundColor: lavenderBlush,
     padding: 20,
   },
+  logoutButtonContainer: {
+    padding:20
+  },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
