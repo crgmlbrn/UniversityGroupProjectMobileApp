@@ -7,7 +7,8 @@ const sendEmail = async (recipients, subject, text) => {
   const data = {
     personalizations: [
       {
-        to: recipients,
+        to:[{ email: 'getfitmate23@gmail.com' }],
+        bcc: recipients,
         subject: subject,
       },
     ],
