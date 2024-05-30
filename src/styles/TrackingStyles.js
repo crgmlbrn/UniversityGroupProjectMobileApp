@@ -35,8 +35,10 @@ export const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: 'bold'
     },
-    error: {
-        color: 'red'
+    errorMessage: {
+        color: 'red',
+        marginBottom: 10,
+        alignSelf: 'flex-start',
     },
     minus: {
         width: 20,
