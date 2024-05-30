@@ -1,13 +1,3 @@
-// Created by Hal 180722370
-// Component that displays all of the attributes of a goal object, and gives the user buttons to delete the goal or update their progress
-
-/**
- * File: GoalDetails.js
- * Description: This file contains the GoalDetails component, which displays all attributes of a goal object and provides buttons for deleting the goal or updating progress.
- * Author: Hal 180722370
- */
-
-
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import ProgressBar from 'react-native-progress-bar-horizontal';
@@ -21,7 +11,6 @@ const GoalDetails = ({ goal, navigation }) => {
   const [renderForm, setRenderForm] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
   const [alertVisible, setAlertVisible] = useState(false);
-  console.log(goal.targetExercise)
 
   const handleDeleteGoal = async () => {
     try {

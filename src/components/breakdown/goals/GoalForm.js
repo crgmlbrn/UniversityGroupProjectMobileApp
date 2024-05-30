@@ -4,9 +4,6 @@
  * Author: Hal 180722370
  * 
  */
-
-
-
 import React, {useState} from 'react';
 import {View, Text, TextInput, TouchableOpacity, Alert} from 'react-native';
 import {Picker} from '@react-native-picker/picker';
@@ -138,9 +135,7 @@ const GoalForm = ({navigation}) => {
   return (
     
     <View style={GoalStyles.container}>
-      
         <Text style={GoalStyles.cardTitle}>Input Form</Text>
-
         <Text style={GoalStyles.label}>Title:</Text>
         <TextInput
           style={GoalStyles.input}
@@ -164,7 +159,6 @@ const GoalForm = ({navigation}) => {
         {errors.endDate && (
           <Text style={GoalStyles.error}>{errors.endDate}</Text>
         )}
-
         <Text style={GoalStyles.label}>Target Exercise Type:</Text>
         
         <Picker

@@ -116,6 +116,7 @@ function MainTab({isKeyboardVisible}) {
   );
 }
 
+
 function AdminStack() {
   return (
     <Stack.Navigator screenOptions={{headerShown: false}}>
@@ -129,9 +130,6 @@ function AdminStack() {
 }
 
 function App() {
-  // const admin = false;
-  // console.log('Rendering App, admin:', admin);
-
   const [isKeyboardVisible, setKeyBoardVisible] = useState(false);
   const [initialRoute, setInitialRoute] = useState('');
 
@@ -167,10 +165,8 @@ function App() {
     };
   }, []);
 
-  if(initialRoute === ""){
-    return (
-      <Loading/>
-    )
+  if (initialRoute === '') {
+    return <Loading />;
   }
 
   return (
@@ -181,13 +177,12 @@ function App() {
         screenOptions={{headerShown: false}}>
         <Stack.Screen name="SignUp" component={SignUpForm} />
         <Stack.Screen name="Login" component={LoginScreen} />
-
         <Stack.Screen name="UserDetailsForm" component={UserDetailsForm} />
-        <Stack.Screen name="MainTab" component={MainTab} isKeyboardVisible={isKeyboardVisible}/>
-          {/* {props => (
+        <Stack.Screen name="MainTab">
+          {props => (
             <MainTab {...props} isKeyboardVisible={isKeyboardVisible} />
           )}
-        </Stack.Screen> */}
+        </Stack.Screen>
         <Stack.Screen name="PastWorkoutScreen" component={PastWorkoutScreen} />
         <Stack.Screen name="PastWorkoutDetails" component={PastWorkoutDetail} />
         <Stack.Screen name="ViewGoals" component={ViewGoals} />
@@ -205,3 +200,4 @@ function App() {
 }
 
 export default App;
+

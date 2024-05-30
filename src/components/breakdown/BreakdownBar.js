@@ -27,7 +27,6 @@ const BreakdownBar = ({navigation}) => {
       </TouchableOpacity>
       </View>
     )
-
 }
 
 export default BreakdownBar;
