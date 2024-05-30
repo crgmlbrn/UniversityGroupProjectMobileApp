@@ -22,7 +22,7 @@ jest.mock('@react-native-firebase/auth', () => ({
 
 describe('ChangePasswordForm tests', ()=>{
     it('renders correctly', () => {
-        const { getByTestId, getByPlaceholderText, queryByTestId, getByText } = render(
+        const { getByTestId, getByPlaceholderText, queryByTestId } = render(
             <ChangePassword navigation={{ navigate: jest.fn() }} />
         );
 
@@ -47,6 +47,36 @@ describe('ChangePasswordForm tests', ()=>{
         expect(queryByTestId('newPasswordError')).toBeNull();
         expect(queryByTestId('confirmNewPasswordError')).toBeNull();
         expect(queryByTestId('alert')).toBeNull();
+    });
+
+    it('validates currentPassword field without input', async () => {
+        const { getByTestId} = render(<ChangePassword navigation={{ navigate: jest.fn() }} />);
+        
+        const currentPasswordInput = getByTestId('currentPasswordInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(currentPasswordInput, '');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            const currentPasswordError = getByTestId('currentPasswordError');
+            expect(currentPasswordError).toBeTruthy();
+            expect(currentPasswordError.props.children).toBe('Current password cannot be empty');
+          });
+      });
+    
+    it('validates currentPassword field with input', async () => {
+    const { getByTestId, queryByTestId} = render(<ChangePassword navigation={{ navigate: jest.fn() }} />);
+    
+    const currentPasswordInput = getByTestId('currentPasswordInput');
+    const submitButton = getByTestId('submitButton');
+
+    fireEvent.changeText(currentPasswordInput, 'Password');
+    fireEvent.press(submitButton);
+
+    await waitFor(() => {
+        expect(queryByTestId('currentPasswordError')).toBeNull();
+        });
     });
 
 });
