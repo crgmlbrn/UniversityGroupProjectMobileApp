@@ -28,6 +28,7 @@ const ViewAccount = ({ navigation }) => {
             const userDetails = await fetchUserDetails(currentUser.uid);
             setUserData(userDetails);
           } else {
+            console.log('asdasd');
             setAlertMessage('No user is logged in currently!');
             setAlertVisible(true);
             throw new Error('No user is logged in currently!');
@@ -95,39 +96,41 @@ const ViewAccount = ({ navigation }) => {
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>My Account</Text>
       <View style={styles.separator} />
-      <Text style={styles.label}>
-        Email: <Text style={styles.detail}>{auth().currentUser.email}</Text>
+      <Text style={styles.label} testID='emailLabel'>
+        Email: <Text style={styles.detail} testID='userEmail'>{auth().currentUser.email}</Text>
       </Text>
-      <Text style={styles.label}>
-        Name: <Text style={styles.detail}>{userData.name}</Text>
+      <Text style={styles.label} testID='nameLabel'>
+        Name: <Text style={styles.detail} testID='userName'>{userData.name}</Text>
       </Text>
-      <Text style={styles.label}>
-        Height: <Text style={styles.detail}>{userData.height}cm</Text>
+      <Text style={styles.label} testID='heightLabel'>
+        Height: <Text style={styles.detail} testID='userHeight'>{userData.height}cm</Text>
       </Text>
-      <Text style={styles.label}>
-        Weight: <Text style={styles.detail}>{userData.weight}kg</Text>
+      <Text style={styles.label} testID='weightLabel'>
+        Weight: <Text style={styles.detail} testID='userWeight'>{userData.weight}kg</Text>
       </Text>
       <View style={styles.switchContainer}>
-        <Text style={styles.label}>Tick to receive Newsletter via email</Text>
+        <Text style={styles.label} testID='newsletterLabel'>Tick to receive Newsletter via email</Text>
         <Switch
           value={userData.newsletter}
           onValueChange={handleNewsLetterChange}
+          testID='newsletterSwitch'
         />
       </View>
       <View style={styles.separator} />
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangeUserDetails", { userDetails: userData, userEmail: auth().currentUser.email })}>
-        <Text style={styles.buttonText}>Change your details</Text>
+      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangeUserDetails", { userDetails: userData, userEmail: auth().currentUser.email })} testID='userDetailsButton'>
+        <Text style={styles.buttonText} testID='userDetailsButtonLabel'>Change your details</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangePassword")}>
-        <Text style={styles.buttonText}>Change Password</Text>
+      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangePassword")} testID='passwordButton'>
+        <Text style={styles.buttonText} testID='passwordButtonLabel'>Change Password</Text>
       </TouchableOpacity>
       {renderPTApplicationStatus()}
-      <TouchableOpacity style={styles.button} onPress={handleLogout}>
-        <Text style={styles.buttonText}>Logout</Text>
+      <TouchableOpacity style={styles.button} onPress={handleLogout} testID='logoutButton'>
+        <Text style={styles.buttonText} testID='logoutButtonLabel'>Logout</Text>
       </TouchableOpacity>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
+        testId={'alert'}
         onClose={() => setAlertVisible(false)}
       />
     </ScrollView>
