@@ -42,6 +42,9 @@ const styles = StyleSheet.create({
         backgroundColor: raisinBlack,
         marginBottom: 20,
     },
+    label:{
+        color:'black',
+    },
     input: {
         height: 40,
         width: '80%',
