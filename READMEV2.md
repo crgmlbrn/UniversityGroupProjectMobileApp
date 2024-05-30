@@ -9,6 +9,7 @@
   - [Set Up SendGrid](#set-up-sendgrid)
 - [Running the App](#running-the-app)
 
+
 ## Technologies Required
 
 - **Node.js**: [Download and Install Node.js](https://nodejs.org/)
@@ -27,11 +28,11 @@
 1. Open your terminal.
 2. Clone the repository:
    ```sh
-   git clone https://github.com/your-username/MyReactNativeApp.git // replace
+   git clone https://github.com/newcastleuniversity-computing/CSC2033_Team23_23-24
     ```
 3. Navigate to the project directory:
    ```sh
-   cd MyReactNativeApp // replace
+   cd CSC2033_Team23_23-24
    ```
 ### Install Dependencies
 1. Install the project dependencies by running this command in the project's root directory: 
@@ -49,11 +50,12 @@
 3. Add the google-services.json File to Your Project:
    - Move the google-services.json file to the android/app directory in your project.
 4. Configure Firebase in Your Project:
-   - Open android/build.gradle and add the following classpath:
+   - If not already present, add the following lines in the respective files mentioned.
+      - Open android/build.gradle and add the following classpath:
         ``` groovy
         classpath 'com.google.gms:google-services:4.3.10'
         ```
-   - Open android/app/build.gradle and add the following line at the bottom of the file:
+      - Open android/app/build.gradle and add the following line at the bottom of the file:
         ``` groovy
         apply plugin: 'com.google.gms.google-services'
         ```
@@ -89,7 +91,7 @@
         ``` sh
         npx react-native doctor
         ```
-   - If all tests pass, you are ready to run the app. If not, make sure you have followed all the steps appropriately and installed the required versions for the technologies.
+   - If all tests pass, you are ready to run the app. If not, make sure you have followed all the steps appropriately and        installed the required versions for the technologies.
 5. Run the following command on your terminal to build and run the app on the emulator phone. 
         ``` sh
         npx react-native start
