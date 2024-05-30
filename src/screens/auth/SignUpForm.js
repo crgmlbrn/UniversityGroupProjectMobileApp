@@ -1,12 +1,11 @@
-// Made by Maulish and Ollie
-// Purpose: To create a Sign Up Form for the user to be able to enter the details to make their account
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, TextInput, ScrollView } from 'react-native';
 import { signUpWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/SignUpFormStyles';
 import validate from '../../services/SignUpValidate';
 import auth from '@react-native-firebase/auth';
+import AnimatedButton from '../../animations/AnimatedButton';
 
 const SignUpForm = ({ navigation, route }) => {
   const { isAdminSignup } = route.params || { isAdminSignup: false };
@@ -71,11 +70,15 @@ const SignUpForm = ({ navigation, route }) => {
           secureTextEntry
         />
         {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+        <AnimatedButton
+          onPress={handleSubmit}
+          style={styles.button}
+          containerStyle={styles.buttonContainer}
+        >
           <Text style={styles.buttonText}>
             {isAdminSignup ? 'Add Admin Details' : 'Continue'}
           </Text>
-        </TouchableOpacity>
+        </AnimatedButton>
 
         <CustomAlert
           visible={alertVisible}

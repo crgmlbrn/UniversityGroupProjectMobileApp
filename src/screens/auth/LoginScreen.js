@@ -1,16 +1,9 @@
-// Made by Ollie
-// Purpose: Create a LoginScreen with the idea of it being used as the main Landing Page
 import React, { useState } from 'react';
-import {
-    View,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    ScrollView,
-} from 'react-native';
+import { View, Text, TextInput, ScrollView } from 'react-native';
 import styles from '../../styles/LoginScreenStyles';
 import { signInWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
+import AnimatedButton from '../../animations/AnimatedButton';
 
 const LoginScreen = ({ navigation }) => {
     const [email, setEmail] = useState('');
@@ -108,13 +101,21 @@ const LoginScreen = ({ navigation }) => {
                     secureTextEntry
                 />
                 {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-                <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+                <AnimatedButton
+                    onPress={handleSubmit}
+                    style={styles.button}
+                    containerStyle={styles.buttonContainer}
+                >
                     <Text style={styles.buttonText}>Login</Text>
-                </TouchableOpacity>
+                </AnimatedButton>
                 <Text style={styles.signupText}>Don't have an account?</Text>
-                <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('SignUp')}>
+                <AnimatedButton
+                    onPress={() => navigation.navigate('SignUp')}
+                    style={styles.button}
+                    containerStyle={styles.buttonContainer}
+                >
                     <Text style={styles.buttonText}>Sign Up</Text>
-                </TouchableOpacity>
+                </AnimatedButton>
 
                 <CustomAlert
                     visible={alertVisible}

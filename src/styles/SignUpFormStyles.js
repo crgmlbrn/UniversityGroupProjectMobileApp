@@ -53,6 +53,13 @@ const styles = StyleSheet.create({
         marginBottom: 10,
         alignSelf: 'flex-start',
     },
+    buttonContainer: {
+        marginTop: 30,
+        alignSelf: 'center',
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '80%',
+    },
     button: {
         backgroundColor: sandyBrown,
         borderRadius: 25,
@@ -60,7 +67,6 @@ const styles = StyleSheet.create({
         borderColor: raisinBlack,
         paddingVertical: 10,
         paddingHorizontal: 20,
-        marginTop: 30,
         alignSelf: 'center',
         justifyContent: 'center',
         alignItems: 'center',
