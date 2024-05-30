@@ -120,6 +120,45 @@ describe('ChangePasswordForm tests', ()=>{
             }
             );
 
+            it('renders CustomAlert and message for valid input correctly', async () => {
+                const reauthenticateUserMock = jest.fn().mockResolvedValue(true);
+                reauthenticateUser.mockImplementation(reauthenticateUserMock);
+                updatePassword.mockResolvedValue();
+                const navigateMock = jest.fn();
+                const { getByTestId, getByPlaceholderText, queryByTestId, findByTestId } = render(
+                    <ChangePassword navigation={{ navigate: navigateMock}} />
+                );
+            
+                const currentPasswordInput = getByTestId('currentPasswordInput');
+                const newPasswordInput = getByTestId('newPasswordInput');
+                const confirmNewPasswordInput = getByTestId('confirmNewPasswordInput');
+                const submitButton = getByTestId('submitButton');
+            
+                fireEvent.changeText(currentPasswordInput, 'ValidPassword');
+                fireEvent.changeText(newPasswordInput, 'Valid!Password1');
+                fireEvent.changeText(confirmNewPasswordInput, 'Valid!Password1');
+            
+            
+                fireEvent.press(submitButton);
+            
+                await waitFor(async () => {
+                    const alert = await findByTestId('alert');
+                    const alertLabel = getByTestId('alertLabel');
+                    const alertButton = getByTestId('alertButton');
+                    const alertButtonLabel = getByTestId('alertButtonLabel');
+            
+                    expect(alert).toBeTruthy();
+                    expect(alertLabel).toBeTruthy();
+                    expect(alertLabel.props.children).toBe('Password updated successfully');
+                    expect(alertButton).toBeTruthy();
+                    expect(alertButtonLabel).toBeTruthy();
+                    expect(alertButtonLabel.props.children).toBe('OK');
+            
+                    fireEvent.press(alertButton);
+            
+                    expect(navigateMock).toHaveBeenCalledWith('ViewAccount');
+                });
+            });
         
 
 });
