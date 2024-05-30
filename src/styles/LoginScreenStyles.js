@@ -1,14 +1,16 @@
+// CombinedStyles.js
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,
     sandyBrown,
     lavenderBlush,
+    celestialBlue,
     mintGreen,
     peach,
-    celestialBlue
-} from '../assests/colors';
+} from '../assests/colors'; // Adjust the import path if necessary
 
 const styles = StyleSheet.create({
+    // LoginScreen styles
     container: {
         flexGrow: 1,
         justifyContent: 'center',
@@ -54,6 +56,21 @@ const styles = StyleSheet.create({
         marginBottom: 10,
         alignSelf: 'flex-start',
     },
+    buttonContainer: {
+        marginTop: 30,
+        alignSelf: 'center',
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: '80%', // Set a consistent width for all buttons
+    },
+    signupText: {
+        paddingTop: 100,
+        marginTop: 20,
+        fontSize: 16,
+        color: 'gray',
+    },
+    
+    // Button styles
     button: {
         backgroundColor: sandyBrown,
         borderRadius: 25,
@@ -61,9 +78,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         paddingVertical: 10,
         paddingHorizontal: 20,
-        width: '80%', // Set a consistent width for all buttons
-        marginTop: 30,
-        alignSelf: 'center',
+        width: '100%', // Ensure consistent button width
         justifyContent: 'center',
         alignItems: 'center',
         shadowColor: raisinBlack,
@@ -71,17 +86,18 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.25,
         shadowRadius: 3.84,
         elevation: 5,
+        position: 'relative',
+        overflow: 'hidden',
     },
     buttonText: {
-        color: lavenderBlush,
+        color: lavenderBlush, // Use your color scheme
         fontSize: 18,
         fontWeight: 'bold',
     },
-    signupText: {
-        paddingTop: 100,
-        marginTop: 20,
-        fontSize: 16,
-        color: 'gray',
+    ripple: {
+        position: 'absolute',
+        borderRadius: 50,
+        backgroundColor: 'rgba(255, 255, 255, 0.3)',
     },
 });
 

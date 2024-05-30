@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
 import {
   raisinBlack,
   sandyBrown,
@@ -76,6 +76,9 @@ const styles = StyleSheet.create({
     marginTop: 10,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  buttonContainer: {
+    marginTop: 10, // Maintain the original top margin
   },
   buttonText: {
     color: lavenderBlush,
