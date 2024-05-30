@@ -1,3 +1,10 @@
+/**
+ * File: ViewUserList.js
+ * Description: This is the ViewUserList.js File, Purpose is for the admin to be able to view a list of all the users
+ * registered to the app. 
+ * Author: Maulish & Ollie
+ */
+
 import React, { useCallback, useState } from 'react';
 import { View, ScrollView, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';

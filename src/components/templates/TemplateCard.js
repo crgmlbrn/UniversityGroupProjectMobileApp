@@ -1,3 +1,9 @@
+/**
+ * File: TemplateCard.js
+ * Description: This is the TemplateCard.js File, Purpose is to display a template card on the app. 
+ * Author: Maulish & Ollie
+ */
+
 import React from "react";
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';

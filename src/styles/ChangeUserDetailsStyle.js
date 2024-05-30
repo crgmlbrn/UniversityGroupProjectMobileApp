@@ -1,5 +1,12 @@
-// Made by Didrik
-// Purpose: To create a stylesheet for the change email function to be used in the app. 
+
+/**
+ * File: ChangeUserDetailsStyles.js
+ * Description: This is the ChangeUserDetailsStyles.js File, Purpose is to create the styling for the 
+ * change user details screen. 
+ * Author: Didrik
+ */
+
+
 import { StyleSheet } from 'react-native';
 import {
   raisinBlack,

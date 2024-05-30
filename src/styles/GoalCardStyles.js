@@ -1,3 +1,10 @@
+/**
+ * File: GoalCardStyles.js
+ * Description: This is the GoalCardStyles.js File, Purpose is to create the styling for the goal cards. 
+ * Author: Ollie
+ */
+
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,

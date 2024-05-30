@@ -1,3 +1,8 @@
+/**
+ * File: viewPastWorkouts.js
+ * Description: This is the viewPastWorkout.js File, purpose is to view the past Workouts done by a user. 
+ * Author: Harvey & Craig
+ */
 import React from "react";
 import { View, Text } from "react-native";
 import { styles } from "../../styles/PastWorkoutStyles";

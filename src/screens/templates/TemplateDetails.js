@@ -1,3 +1,9 @@
+/**
+ * File: TemplateDetails.js
+ * Description: This is the TemplateDetails.js File, Purpose is to display the template details on the app. 
+ * Author: Maulish & Ollie
+ */
+
 import React, {useState} from 'react';
 import {View, Text, ScrollView, TouchableOpacity} from 'react-native';
 import ViewExerciseList from '../../components/pastWorkout/ViewExerciseList';

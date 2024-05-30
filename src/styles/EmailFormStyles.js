@@ -1,3 +1,11 @@
+/**
+ * File: EmailFormStyles.js
+ * Description: This is the EmailFormStyles.js File, Purpose is to create the styling for the email form.
+ * account screen. 
+ * Author: Ollie
+ */
+
+
 import { StyleSheet } from "react-native";
 import {
     raisinBlack,

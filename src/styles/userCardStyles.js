@@ -1,3 +1,9 @@
+/**
+ * File: userCardStyles.js
+ * Description: This is the userCardStyles.js File, Purpose is to create the styling for the User Cards. 
+ * Author: Craig
+ */
+
 import { StyleSheet} from "react-native";
 
 export const userCardStyles = StyleSheet.create({

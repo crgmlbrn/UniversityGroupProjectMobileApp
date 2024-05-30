@@ -1,3 +1,9 @@
+/**
+ * File: CustomAlert.js
+ * Description: This is the CustomAlert.js File, purpose is to create a custom Alert for the app. 
+ * Author: Maulish
+ */
+
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import Modal from 'react-native-modal';

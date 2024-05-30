@@ -1,3 +1,8 @@
+/**
+ * File: PTDetailsFormStyles.js
+ * Description: This is the PTDetailsFormStyles.js File, Purpose is to create the styling for the personal trainer details form. 
+ * Author: Harvey
+ */
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({

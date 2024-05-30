@@ -1,5 +1,11 @@
-// Made by Oliver 
-// Purpose: To create a navigation panel for all the other screens
+
+/**
+ * File: AdminControls.js
+ * Description: This is the AdminControls.js File, Purpose is to create a navigation panel for all the other screens 
+ * in the admin account
+ * Author: Oliver 
+ */
+
 import React, { useState, useEffect } from 'react';
 import { View, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
 import styles from '../../styles/AdminControlsStyles';

@@ -1,3 +1,9 @@
+/**
+ * File: PastWorkoutCard.js
+ * Description: This is the PastWorkoutCard.js File, purpose is to display a card of a user's past workout. 
+ * Author: Ollie, Hal, Maulish
+ */
+
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import styles from '../../styles/PastWorkoutsStyles';

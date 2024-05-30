@@ -1,5 +1,12 @@
-// Made by Craig and Harvey
-// Purpose: To create a title that says Past Workouts to be viewed by the User
+
+/**
+ * File: PastWorkoutScreen.js
+ * Description: This is the PastWorkoutScreen.js File, Purpose is to create a 
+ * title that says Past Workouts to be viewed by the User
+ * Author: Craig and Harvey
+ */
+
+
 import React, {useState, useCallback} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import {Text, View, ScrollView} from 'react-native';

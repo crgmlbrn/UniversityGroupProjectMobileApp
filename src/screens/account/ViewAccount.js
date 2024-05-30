@@ -1,3 +1,9 @@
+/**
+ * File: ViewAccount.js
+ * Description: This is the ViewAccount.js File, Purpose is to view the account in the app. 
+ * Author: Maulish & Ollie
+ */
+
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { View, Text, Switch, ScrollView } from 'react-native';

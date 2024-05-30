@@ -3,9 +3,6 @@
  * Description: This file contains the GoalForm component, which serves as a form for users to input goals. Different inputs are required based on the type of goal, and all inputs are validated.
  * Author: Hal 180722370
  * 
- * Component: GoalForm
- * @param {object} navigation - Navigation object to handle navigation between screens
- * @returns {JSX.Element} The rendered GoalForm component
  */
 
 

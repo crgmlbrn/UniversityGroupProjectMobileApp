@@ -1,3 +1,9 @@
+/**
+ * File: TrackingStyles.js
+ * Description: This is the TrackingStyles.js File, Purpose is to create the styling for the User Tracking. 
+ * Author: Craig
+ */
+
 import { StyleSheet } from "react-native";
 import {
     raisinBlack,

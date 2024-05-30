@@ -4,17 +4,6 @@
  * File: CardioGoalForm.js
  * Description: This file contains the CardioGoalForm component, which handles user input for setting a cardio-related goal.
  * Author: Hal 180722370
- * 
- * Component: CardioGoalForm
- * @param {string} targetExercise - The exercise target input by the user
- * @param {function} setTargetExercise - Function to update the exercise target
- * @param {string} targetMetric - The metric selected by the user
- * @param {function} setTargetMetric - Function to update the selected metric
- * @param {string} targetValue - The value input by the user
- * @param {function} setTargetValue - Function to update the target value
- * @param {object} errors - Object containing validation errors
- * @param {function} setErrors - Function to update the errors object
- * @returns {JSX.Element} The rendered CardioGoalForm component
  */
 import React, {useEffect} from 'react';
 import { View, Text, TextInput} from 'react-native';

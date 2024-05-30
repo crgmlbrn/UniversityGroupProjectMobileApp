@@ -1,3 +1,9 @@
+/**
+ * File: SendEmail.js
+ * Description: This is the SendEmail.js File, Purpose is to send emails to the users in the database. 
+ * Author: Maulish
+ */
+
 import axios from 'axios';
 
 const SENDGRID_API_KEY = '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';

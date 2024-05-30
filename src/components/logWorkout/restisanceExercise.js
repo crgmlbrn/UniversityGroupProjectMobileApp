@@ -1,3 +1,9 @@
+/**
+ * File: restisanceExercise.js
+ * Description: This is the resistance Excercise File, purpose is create fields specific to resistance exercises
+ * Author: Hal & Craig
+ */
+
 import React, { useState } from "react";
 import { View, Text, TextInput, Alert, TouchableOpacity } from "react-native";
 import { styles } from '../../styles/TrackingStyles.js';

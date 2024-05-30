@@ -1,3 +1,9 @@
+/**
+ * File: PieChart.js
+ * Description: This is the PieChart.js File, purpose is to create and display the PieChart in the app. 
+ * Author: Harvey & Craig
+ */
+
 import React from "react";
 import { Text, View } from "react-native";
 import PieChart from 'react-native-pie-chart';
@@ -29,8 +35,8 @@ const PieChartComp = ({data}) => {
             <Text style={{ color: colors[index % colors.length], fontSize: 60, marginBottom: -50 }}>•</Text>
             <Text style={{color: '#302829', marginBottom: -50 }}>{label}</Text>
           </View>
-         ))} 
-         </View>
+        ))} 
+        </View>
       </View>
     );
   };

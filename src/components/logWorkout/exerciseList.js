@@ -1,3 +1,9 @@
+/**
+ * File: excerciseList.js
+ * Description: This is the excerciseList.js File, purpose is to display and change the exercise list for the user.
+ * Author: Craig & Hal
+ */
+
 import React from "react";
 import { View, Alert, TouchableOpacity, ScrollView} from "react-native";
 import ResistanceExercise from './restisanceExercise.js';

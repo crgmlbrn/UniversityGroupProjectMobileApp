@@ -1,3 +1,9 @@
+/**
+ * File: ViewTemplateScreen.js
+ * Description: This is the ViewTemplateScreen.js File, Purpose is to load and display the templates onto the screen. 
+ * Author: Maulish & Harvey
+ */
+
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import {View, Text, TouchableOpacity} from 'react-native';

@@ -1,3 +1,10 @@
+/**
+ * File: EmailForm.js
+ * Description: This is the EmailForm.js File, purpose is to create an email form in the admin account where the admin can
+ * send a message to all the users of the app. 
+ * Author: Maulish
+ */
+
 import React, {useState} from 'react';
 import {View, Text, TextInput, TouchableOpacity, ScrollView} from 'react-native';
 import sendEmail from '../../services/SendEmail';

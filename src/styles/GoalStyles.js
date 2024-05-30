@@ -1,5 +1,9 @@
-// Created by Hal 180722370
-// Stylesheet that contains all of the styles for the relevant goal screens and components
+/**
+ * File: GoalStyles.js
+ * Description: This is the GoalCardStyles.js File, Purpose is to create the styling for the goal screens. 
+ * Author: Hal
+ */
+
 import { StyleSheet } from 'react-native';
 import {
   raisinBlack,

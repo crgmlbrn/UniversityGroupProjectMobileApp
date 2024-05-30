@@ -1,3 +1,10 @@
+/**
+ * File: ViewAccountStyles.js
+ * Description: This is the ViewAccountStyles.js File, Purpose is to create the styling for the View Account Styles.
+ * Author: Ollie
+ */
+
+
 import { StyleSheet } from 'react-native';
 import {
   raisinBlack,

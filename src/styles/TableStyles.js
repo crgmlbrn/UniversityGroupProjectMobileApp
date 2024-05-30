@@ -1,4 +1,8 @@
-
+/**
+ * File: TableStyles.js
+ * Description: This is the TableStyles.js File, Purpose is to create the styling for the tables.
+ * Author: Harvey
+ */
 import { StyleSheet } from "react-native";
 
 const styles = StyleSheet.create({

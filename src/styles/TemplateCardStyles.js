@@ -1,5 +1,11 @@
-//Harvey Orskov 22031281
-// styles for templateCard and ViewTemplateCards
+
+/**
+ * File: TemplateCardStyles.js
+ * Description: This is the TemplateCardStyles.js File, Purpose is to create the styling for 
+ * the templateCard and ViewTemplateCards
+ * Author: Harvey
+ */
+
 import { StyleSheet } from "react-native";
 import { raisinBlack,
   steelBlue,

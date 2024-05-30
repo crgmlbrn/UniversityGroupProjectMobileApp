@@ -1,3 +1,9 @@
+/**
+ * File: AdminControlStyles.js
+ * Description: This is the AdminControlStyles.js File, Purpose is to create the styling for the admin controls.
+ * Author: Ollie
+ */
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,

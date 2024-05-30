@@ -1,3 +1,8 @@
+/**
+ * File: SearchBarStyles.js
+ * Description: This is the SearchBarStyles.js File, Purpose is to create the styling for the search bar. 
+ * Author: Ollie
+ */
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,

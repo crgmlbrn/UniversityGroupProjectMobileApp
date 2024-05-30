@@ -1,5 +1,9 @@
-//Harvey Orskov 22031281
-//renders all the workout template cards
+/**
+ * File: ViewTemplateCards.js
+ * Description: This is the ViewTemplateCards.js File, Purpose is to render all the workout template cards.
+ * Author: Harvey
+ */
+
 import React from "react";
 import { ScrollView, View, Text } from "react-native";
 import templates from "../../assests/templates.json"

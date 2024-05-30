@@ -1,3 +1,10 @@
+/**
+ * File: ChangePasswordStyles.js
+ * Description: This is the ChangePasswordStyles.js File, Purpose is to create the styling for the change password screen. 
+ * Author: Didrik
+ */
+
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,

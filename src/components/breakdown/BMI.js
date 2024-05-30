@@ -1,3 +1,9 @@
+/**
+ * File: BMI.js
+ * Description: This is the BMI.js file, purpose is to calculate and display the BMI of the user. 
+ * Author: Harvey
+ */
+
 import React, { useCallback, useState } from "react";
 import { Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native'

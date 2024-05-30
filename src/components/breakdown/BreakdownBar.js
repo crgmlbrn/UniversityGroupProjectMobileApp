@@ -1,3 +1,9 @@
+/**
+ * File: BreakdownBar.js
+ * Description: This is the BreakdownBar.js file, purpose is to create a navigation screen for the app. 
+ * Author: Harvey
+ */
+
 import React from "react";
 import { View, TouchableOpacity, Text } from "react-native";
 import { useRoute } from "@react-navigation/native";

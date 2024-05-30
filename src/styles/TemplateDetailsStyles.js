@@ -1,3 +1,9 @@
+/**
+ * File: TemplateDetailsStyles.js
+ * Description: This is the TemplateDetailsStyles.js File, Purpose is to create the styling for the Template Details.
+ * Author: Ollie
+ */
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,
