@@ -105,5 +105,35 @@ describe('UserDetailsForm tests', ()=>{
           });
       });
       
-      
+      it('validates height field without input', async () => {
+        const { getByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const heightInput = getByTestId('heightInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(heightInput, '');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            const heightError = getByTestId('heightError');
+            expect(heightError).toBeTruthy();
+            expect(heightError.props.children).toBe('Height is required');
+          });
+      });
+
+      it('validates weight field without input', async () => {
+        const { getByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const weightInput = getByTestId('weightInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(weightInput, '');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            const weightError = getByTestId('weightError');
+            expect(weightError).toBeTruthy();
+            expect(weightError.props.children).toBe('Weight is required');
+          });
+      });
 });
