@@ -161,6 +161,38 @@ describe('ViewAccount tests', ()=>{
         
       });
 
+      it('handles newsletter change', async () => {
+        const userDetails = {
+          name: 'Test User',
+          height: 170,
+          weight: 70,
+          newsletter: true,
+          role: 'user',
+          appliedForPT: false,
+        };
+        mockAuth();        
+        fetchUserDetails.mockResolvedValue(userDetails);
+        const navigateMock = jest.fn();
+    
+        const { getByTestId, getByText, queryByTestId, findByTestId } = render(
+          <NavigationContainer>
+            <ViewAccount navigation={{ navigate: navigateMock }} />
+          </NavigationContainer>
+        );
+
+        await waitFor(() => {
+            expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+          });
+
+        
+        await waitFor( async() => {
+            const newsletterSwitch = getByTestId('newsletterSwitch')
+            fireEvent(newsletterSwitch, 'valueChange', false);
+            expect(updateNewsletterPreference).toHaveBeenCalledWith('12345', false);
+        })
+        
+      });
+
 
     
 })
