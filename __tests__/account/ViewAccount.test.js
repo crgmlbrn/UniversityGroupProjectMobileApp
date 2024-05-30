@@ -116,6 +116,51 @@ describe('ViewAccount tests', ()=>{
         
       });
 
+      it('handles logout error', async () => {
+        const userDetails = {
+          name: 'Test User',
+          height: 170,
+          weight: 70,
+          newsletter: true,
+          role: 'user',
+          appliedForPT: false,
+        };
+        mockAuth();        
+        fetchUserDetails.mockResolvedValue(userDetails);
+        logoutUser.mockRejectedValue(new Error());
+        const navigateMock = jest.fn();
+    
+        const { getByTestId, getByText, queryByTestId, findByTestId } = render(
+          <NavigationContainer>
+            <ViewAccount navigation={{ navigate: navigateMock }} />
+          </NavigationContainer>
+        );
+
+        await waitFor(() => {
+            expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+          });
+
+        
+        await waitFor( async() => {
+            const logoutButton = getByTestId('logoutButton')
+            fireEvent.press(logoutButton);
+            expect(navigateMock).not.toHaveBeenCalled();
+
+            const alert =  await findByTestId('alert');
+            const alertLabel = getByTestId('alertLabel');
+            const alertButton = getByTestId('alertButton');
+            const alertButtonLabel = getByTestId('alertButtonLabel');
+    
+            expect(alert).toBeTruthy();
+            expect(alertLabel).toBeTruthy();
+            expect(alertLabel.props.children).toBe('Failed to log out');
+            expect(alertButton).toBeTruthy();
+            expect(alertButtonLabel).toBeTruthy();
+            expect(alertButtonLabel.props.children).toBe('OK');
+        })
+        
+      });
+
 
     
 })
