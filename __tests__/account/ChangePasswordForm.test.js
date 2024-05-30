@@ -49,34 +49,45 @@ describe('ChangePasswordForm tests', ()=>{
         expect(queryByTestId('alert')).toBeNull();
     });
 
-    it('validates currentPassword field without input', async () => {
-        const { getByTestId} = render(<ChangePassword navigation={{ navigate: jest.fn() }} />);
-        
-        const currentPasswordInput = getByTestId('currentPasswordInput');
-        const submitButton = getByTestId('submitButton');
 
-        fireEvent.changeText(currentPasswordInput, '');
-        fireEvent.press(submitButton);
-
-        await waitFor(() => {
-            const currentPasswordError = getByTestId('currentPasswordError');
-            expect(currentPasswordError).toBeTruthy();
-            expect(currentPasswordError.props.children).toBe('Current password cannot be empty');
-          });
-      });
-    
-    it('validates currentPassword field with input', async () => {
-    const { getByTestId, queryByTestId} = render(<ChangePassword navigation={{ navigate: jest.fn() }} />);
-    
-    const currentPasswordInput = getByTestId('currentPasswordInput');
-    const submitButton = getByTestId('submitButton');
-
-    fireEvent.changeText(currentPasswordInput, 'Password');
-    fireEvent.press(submitButton);
-
-    await waitFor(() => {
-        expect(queryByTestId('currentPasswordError')).toBeNull();
-        });
-    });
+        const validationCases = [
+            { field: 'currentPassword', value: '', expectedError: 'Current password cannot be empty' },
+            { field: 'currentPassword', value: 'ValidPassword', expectedError: null },
+          
+            { field: 'newPassword', value: '', expectedError: 'New password cannot be empty' },
+            { field: 'newPassword', value: 'inval', expectedError: 'New password must be at least 6 characters long' },
+            { field: 'newPassword', value: 'invali', expectedError: 'New password must contain at least one uppercase letter' },
+            { field: 'newPassword', value: 'INVALID-PASSWORD1', expectedError: 'New password must contain at least one lowercase letter' },
+            { field: 'newPassword', value: 'Invalid-password', expectedError: 'New password must contain at least one number' },
+            { field: 'newPassword', value: 'invalidPassword1', expectedError: 'New password must contain at least one special character' },
+            { field: 'newPassword', value: 'invalid-password1', expectedError: 'New password must contain at least one uppercase letter' },
+            { field: 'newPassword', value: 'Valid!Password1', expectedError: null },
+          ];
+          
+          test.each(validationCases)(
+            'validates $field field with value "$value"',
+            async ({ field, value, expectedError }) => {
+              const { getByTestId, queryByTestId } = render(<ChangePassword navigation={{ navigate: jest.fn() }} />);
+              const input = getByTestId(`${field}Input`);
+              const submitButton = getByTestId('submitButton');
+          
+              fireEvent.changeText(input, value);
+              fireEvent.press(submitButton);
+          
+              if (expectedError) {
+                await waitFor(() => {
+                  const errorText = getByTestId(`${field}Error`);
+                  expect(errorText).toBeTruthy();
+                  expect(errorText.props.children).toBe(expectedError);
+                });
+              } else {
+                await waitFor(() => {
+                  expect(queryByTestId(`${field}Error`)).toBeNull();
+                });
+              }
+            }
+          );
 
 });
+
+
