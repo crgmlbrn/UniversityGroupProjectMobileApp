@@ -1,4 +1,8 @@
-You have been with me during the entire journey of the development. I need to write a document in markdown which includes details about team/coding standards. I need to write how we have compartmentalised the code and split it into separate folders. As of now I have my main App.js in the root directory of my project. Then my src directory contains all the files for screens, components, styles and services. This is how my project structure looks right now:
+# Project Structure and Team Coding Standards
+
+## Project Structure
+
+Our project is organized to follow industry standards for React Native development, ensuring code maintainability, scalability, and reusability. Below is an overview of our project structure:
 
 root directory \
 │\
