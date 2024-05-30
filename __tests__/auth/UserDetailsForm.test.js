@@ -58,4 +58,37 @@ describe('UserDetailsForm tests', ()=>{
             expect(nameError.props.children).toBe('Name is required');
           });
       });
+
+      it('validates name field with invalid input (number)', async () => {
+        const { getByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const nameInput = getByTestId('nameInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(nameInput, 'Invalid6');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            const nameError = getByTestId('nameError');
+            expect(nameError).toBeTruthy();
+            expect(nameError.props.children).toBe('Name should only contain letters');
+          });
+      });
+
+      it('validates name field with invalid input (special char)', async () => {
+        const { getByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const nameInput = getByTestId('nameInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(nameInput, 'Invalid&&');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            const nameError = getByTestId('nameError');
+            expect(nameError).toBeTruthy();
+            expect(nameError.props.children).toBe('Name should only contain letters');
+          });
+      });
+      
 });
