@@ -357,4 +357,70 @@ describe('SignUpForm tests', ()=>{
             expect(navigateMock).not.toHaveBeenCalled();
             });
     });
+    it('renders an alert object on submitting valid credentials (admin)', async () => {
+      signUpWithEmailAndPassword.mockResolvedValue({
+          user: { email: 'validEmail@validAddress.com' }
+      });
+      const navigateMock = jest.fn();
+      const { getByTestId } = render(<SignUpForm navigation={{ navigate: navigateMock }} route={{ params: { isAdminSignup: true } }} />);
+      
+      const passwordInput = getByTestId('passwordInput');
+      const emailInput = getByTestId('emailInput'); 
+      const signUpButton = getByTestId('signUpButton');
+
+      fireEvent.changeText(passwordInput, 'Valid!Password1');
+      fireEvent.changeText(emailInput, 'validEmail@validAddress.com');
+      fireEvent.press(signUpButton);
+
+      await waitFor(() => {
+          const alert = getByTestId('alert');
+          const alertLabel = getByTestId('alertLabel');
+          const alertButton = getByTestId('alertButton');
+          const alertButtonLabel = getByTestId('alertButtonLabel');
+
+          expect(alert).toBeTruthy();
+          expect(alertLabel).toBeTruthy();
+          expect(alertLabel.props.children).toBe('User registered successfully');
+          expect(alertButton).toBeTruthy();
+          expect(alertButtonLabel).toBeTruthy();
+          expect(alertButtonLabel.props.children).toBe('OK');
+
+          fireEvent.press(alertButton);
+
+          expect(navigateMock).toHaveBeenCalledWith('AdminControls');
+          });
+  });
+
+  it('renders an alert object on invalid credentials submitted (admin)', async () => {
+      signUpWithEmailAndPassword.mockResolvedValue(null);
+
+      const navigateMock = jest.fn();
+      const { getByTestId } = render(<SignUpForm navigation={{ navigate: navigateMock }} route={{ params: { isAdminSignup: true } }} />);
+      
+      const passwordInput = getByTestId('passwordInput');
+      const emailInput = getByTestId('emailInput'); 
+      const signUpButton = getByTestId('signUpButton');
+
+      fireEvent.changeText(passwordInput, 'Valid!Password1');
+      fireEvent.changeText(emailInput, 'validEmail@validAddress.com');
+      fireEvent.press(signUpButton);
+
+      await waitFor(() => {
+          const alert = getByTestId('alert');
+          const alertLabel = getByTestId('alertLabel');
+          const alertButton = getByTestId('alertButton');
+          const alertButtonLabel = getByTestId('alertButtonLabel');
+
+          expect(alert).toBeTruthy();
+          expect(alertLabel).toBeTruthy();
+          expect(alertLabel.props.children).toBe('Error signing up.');
+          expect(alertButton).toBeTruthy();
+          expect(alertButtonLabel).toBeTruthy();
+          expect(alertButtonLabel.props.children).toBe('OK');
+
+          fireEvent.press(alertButton);
+
+          expect(navigateMock).not.toHaveBeenCalled();
+          });
+  });
 });
