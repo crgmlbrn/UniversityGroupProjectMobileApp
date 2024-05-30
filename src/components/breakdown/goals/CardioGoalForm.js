@@ -20,6 +20,7 @@ import React, {useEffect} from 'react';
 import { View, Text, TextInput} from 'react-native';
 import {Picker} from '@react-native-picker/picker';
 import GoalStyles from '../../../styles/GoalStyles'; 
+import { raisinBlack } from '../../../assests/colors';
 const CardioGoalForm = (
     {targetExercise,
     setTargetExercise,
@@ -79,6 +80,7 @@ const CardioGoalForm = (
           onChangeText={setTargetExercise}
           onBlur={() => handleBlur('targetExercise', targetExercise)}
           placeholder="Enter target exercise"
+          placeholderTextColor={raisinBlack}
         />
         {errors.targetExercise && <Text style={GoalStyles.error}>{errors.targetExercise}</Text>}
 
@@ -101,6 +103,7 @@ const CardioGoalForm = (
           onBlur={() => handleBlur('targetValue', targetValue)}
           placeholder="Enter target value"
           keyboardType="numeric"
+          placeholderTextColor={raisinBlack}
         />
         {errors.targetValue && <Text style={GoalStyles.error}>{errors.targetValue}</Text>}
       </View>

@@ -20,6 +20,7 @@ import TotalGoalForm from './TotalGoalForm';
 import GoalStyles from '../../../styles/GoalStyles';
 import auth from '@react-native-firebase/auth';
 import {addGoal} from '../../../services/FirebaseDB';
+import { raisinBlack } from '../../../assests/colors';
 
 const GoalForm = ({navigation}) => {
   const [title, setTitle] = useState('');
@@ -150,6 +151,7 @@ const GoalForm = ({navigation}) => {
           onChangeText={setTitle}
           onBlur={() => handleBlur('title', title)}
           placeholder="Enter title"
+          placeholderTextColor={raisinBlack}
         />
         {errors.title && <Text style={GoalStyles.error}>{errors.title}</Text>}
 
@@ -160,6 +162,7 @@ const GoalForm = ({navigation}) => {
           onChangeText={setEndDate}
           onBlur={() => handleBlur('endDate', endDate)}
           placeholder="DD/MM/YYYY"
+          placeholderTextColor={raisinBlack}
         />
         {errors.endDate && (
           <Text style={GoalStyles.error}>{errors.endDate}</Text>

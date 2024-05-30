@@ -8,6 +8,7 @@ import { reauthenticateUser } from '../../services/FirebaseAuth';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../../components/CustomAlert';
 import Loading from '../../components/loading';
+import { raisinBlack } from '../../assests/colors';
 
 const ChangeUserDetails = ({route, navigation}) => {
   const {userDetails, userEmail} = route.params;
@@ -132,6 +133,7 @@ const ChangeUserDetails = ({route, navigation}) => {
           <TextInput
             style={styles.input}
             placeholder="Email"
+            placeholderTextColor={raisinBlack}
             value={email}
             onChangeText={setEmail}
             onBlur={() => handleBlur('email', email)}
@@ -144,6 +146,7 @@ const ChangeUserDetails = ({route, navigation}) => {
           <TextInput
             style={styles.input}
             placeholder="Weight"
+            placeholderTextColor={raisinBlack}
             value={weight}
             onChangeText={setWeight}
             onBlur={() => handleBlur('weight', weight)}
@@ -156,6 +159,7 @@ const ChangeUserDetails = ({route, navigation}) => {
           <TextInput
             style={styles.input}
             placeholder="Height"
+            placeholderTextColor={raisinBlack}
             value={height}
             onChangeText={setHeight}
             onBlur={() => handleBlur('height', height)}
@@ -168,6 +172,7 @@ const ChangeUserDetails = ({route, navigation}) => {
           <TextInput
             style={styles.input}
             placeholder="Password"
+            placeholderTextColor={raisinBlack}
             value={password}
             onChangeText={setPassword}
             onBlur={() => handleBlur('password', password)}

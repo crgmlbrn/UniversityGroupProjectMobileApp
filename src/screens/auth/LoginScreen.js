@@ -4,6 +4,7 @@ import styles from '../../styles/LoginScreenStyles';
 import { signInWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import AnimatedButton from '../../animations/AnimatedButton';
+import { raisinBlack } from '../../assests/colors';
 
 const LoginScreen = ({ navigation }) => {
     const [email, setEmail] = useState('');
@@ -67,7 +68,12 @@ const LoginScreen = ({ navigation }) => {
                     console.log('User signed in successfully:', userCredential);
                     setAlertMessage('User signed in successfully');
                     setAlertVisible(true);
+                } else {
+                    console.log('User Not Found');
+                    setAlertMessage('Email and password not recognised');
+                    setAlertVisible(true);
                 }
+                
             } catch (error) {
                 console.log('Error during sign in:', error);
                 setAlertMessage(error.message);
@@ -86,6 +92,7 @@ const LoginScreen = ({ navigation }) => {
                 <View style={styles.separator} />
                 <TextInput
                     placeholder="Email"
+                    placeholderTextColor={raisinBlack}
                     value={email}
                     onChangeText={setEmail}
                     onBlur={() => handleBlur('email', email)}
@@ -94,6 +101,7 @@ const LoginScreen = ({ navigation }) => {
                 {errors.email && <Text style={styles.error}>{errors.email}</Text>}
                 <TextInput
                     placeholder="Password"
+                    placeholderTextColor={raisinBlack}
                     value={password}
                     onChangeText={setPassword}
                     onBlur={() => handleBlur('password', password)}

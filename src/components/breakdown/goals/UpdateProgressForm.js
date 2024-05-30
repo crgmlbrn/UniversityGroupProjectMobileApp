@@ -17,6 +17,7 @@ import GoalStyles from '../../../styles/GoalStyles';
 import auth from '@react-native-firebase/auth';
 import {updateGoalProgress} from '../../../services/FirebaseDB';
 import CustomAlert from '../../CustomAlert';
+import { raisinBlack } from '../../../assests/colors';
 
 const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
   const [newProgress, setNewProgress] = useState('');
@@ -85,6 +86,7 @@ const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
         onChangeText={setNewProgress}
         onBlur={() => handleBlur('newProgress', newProgress)}
         placeholder="Enter new progress"
+        placeholderTextColor={raisinBlack}
         keyboardType="numeric"
       />
       {errors.newProgress && (

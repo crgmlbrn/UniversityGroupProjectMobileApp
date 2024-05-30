@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { View, Text, TextInput, Alert, TouchableOpacity } from "react-native";
 import { styles } from '../../styles/TrackingStyles.js';
+import { raisinBlack } from "../../assests/colors.js";
 
 
 
@@ -88,7 +89,7 @@ const ResistanceExercise = ({exercise, num, updateExercise, errors, setErrors, h
         <View style={styles.exerciseCard}>
             <View style={styles.name}>
                 <Text style={styles.number}>{num+1}</Text>
-                <TextInput style={styles.itemName} onChangeText={(text) => handleChange('title', text)} value={exercise.title} placeholder={'Resistance Exercise Name'} onBlur={() => handleBlur('exerciseTitle', exercise.title)} />
+                <TextInput style={styles.itemName} onChangeText={(text) => handleChange('title', text)} value={exercise.title} placeholderTextColor={raisinBlack} placeholder={'Resistance Exercise Name'} onBlur={() => handleBlur('exerciseTitle', exercise.title)} />
                 <TouchableOpacity onPress={handleRemoveExercise} style={styles.minus}>
                   <Text style={styles.buttonLabel}>-</Text>
                 </TouchableOpacity>
@@ -107,6 +108,7 @@ const ResistanceExercise = ({exercise, num, updateExercise, errors, setErrors, h
                                 value={set.weight}
                                 onBlur={() => handleBlur('weight', set.weight)}
                                 placeholder={`Weight ${index + 1}`}
+                                placeholderTextColor={raisinBlack}
                                 keyboardType="numeric"
                             />
                         ))
@@ -125,6 +127,7 @@ const ResistanceExercise = ({exercise, num, updateExercise, errors, setErrors, h
                                 value={set.reps}
                                 onBlur={() => handleBlur('reps', set.reps)}
                                 placeholder={`Reps ${index + 1}`}
+                                placeholderTextColor={raisinBlack}
                                 keyboardType="numeric"
                             />
                         ))
