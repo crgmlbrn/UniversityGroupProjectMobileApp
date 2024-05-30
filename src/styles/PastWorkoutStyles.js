@@ -99,7 +99,12 @@ export const styles = StyleSheet.create({
     backgroundColor: mintGreen,
   },
   buttonContainer: {
-    marginTop: 10, 
+    position: 'absolute',
+    bottom: 5,
+    left: 20,
+    right: 20,
+    
+    paddingHorizontal: 20, // Add padding to the sides
   },
   buttonText: {
     color: lavenderBlush,
@@ -114,12 +119,13 @@ export const styles = StyleSheet.create({
     borderRadius: 25,
     borderColor: raisinBlack,
     borderWidth: 1,
+    width: '100%',
+    marginBottom: 10,
     shadowColor: raisinBlack,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 5,
-    marginTop: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
