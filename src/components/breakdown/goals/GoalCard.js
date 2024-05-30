@@ -1,10 +1,20 @@
-// Created by Hal 180722370
-//Component that shows key details of a goal object to the user, can be tapped on to navigate to another page that shows a detailed breakdown of the chosen goal
+/**
+ * File: Goal.js
+ * Description: This file contains the Goal component, which displays a goal's information in a card format and navigates to goal details on press.
+ * Author: Hal
+ * 
+ * Component: Goal
+ * @param {object} goal - Goal object containing goal information
+ * @param {object} navigation - Navigation object to handle navigation between screens
+ * @returns {JSX.Element} The rendered Goal component
+ */
+
+
 import React from 'react';
 import { Text, TouchableWithoutFeedback } from 'react-native';
 import { Card, Divider } from 'react-native-elements';
 import ProgressBar from 'react-native-progress-bar-horizontal';
-import styles from '../../../styles/GoalStyles';
+import styles from '../../../styles/GoalCardStyles';
 
 const Goal = ({ goal, navigation }) => {
   return (
@@ -14,7 +24,6 @@ const Goal = ({ goal, navigation }) => {
       { goal: goal },
     )
     }>
-      
       <Card containerStyle={styles.card}>
         <Text style={styles.cardTitle}>{goal.title}</Text>
         <Text style={styles.cardSubtitle}>Deadline: {goal.endDate}</Text>

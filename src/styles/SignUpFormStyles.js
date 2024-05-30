@@ -1,11 +1,19 @@
 import { StyleSheet } from 'react-native';
+import {
+    raisinBlack,
+    sandyBrown,
+    lavenderBlush,
+    mintGreen,
+    peach,
+    celestialBlue
+} from '../assests/colors';
 
 const styles = StyleSheet.create({
     container: {
         flexGrow: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#E3F2FD',
+        backgroundColor: lavenderBlush,
         paddingVertical: 20,
     },
     innerContainer: {
@@ -15,7 +23,7 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#534F4E',
+        color: raisinBlack,
         textAlign: 'center',
         marginBottom: 20,
         textTransform: 'uppercase',
@@ -23,19 +31,19 @@ const styles = StyleSheet.create({
     separator: {
         width: '100%',
         height: 1,
-        backgroundColor: '#534F4E',
+        backgroundColor: raisinBlack,
         marginBottom: 20,
     },
     input: {
         height: 40,
         width: '100%',
-        borderColor: '#FFA500',
+        borderColor: peach,
         borderWidth: 1,
-        borderRadius: 10,
+        borderRadius: 5,
         marginBottom: 10,
         paddingHorizontal: 10,
-        backgroundColor: 'white',
-        color: 'black',
+        backgroundColor: mintGreen,
+        color: raisinBlack,
     },
     inputError: {
         borderColor: 'red',
@@ -46,15 +54,24 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-start',
     },
     button: {
-        backgroundColor: '#FFA500',
-        borderRadius: 10,
+        backgroundColor: sandyBrown,
+        borderRadius: 25,
+        borderWidth: 1,
+        borderColor: raisinBlack,
         paddingVertical: 10,
         paddingHorizontal: 20,
         marginTop: 30,
         alignSelf: 'center',
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowColor: raisinBlack,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.25,
+        shadowRadius: 3.84,
+        elevation: 5,
     },
     buttonText: {
-        color: 'white',
+        color: lavenderBlush,
         fontSize: 18,
         fontWeight: 'bold',
     },

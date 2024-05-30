@@ -1,30 +1,43 @@
 import { StyleSheet } from 'react-native';
+import {
+    raisinBlack,
+    sandyBrown,
+    lavenderBlush,
+    mintGreen,
+    peach,
+    celestialBlue
+} from '../assests/colors';
 
 const styles = StyleSheet.create({
     container: {
         flexGrow: 1,
         padding: 16,
         alignItems: 'center',
+        backgroundColor: lavenderBlush
     },
     title: {
         fontSize: 24,
         fontWeight: 'bold',
         marginBottom: 16,
+        color: raisinBlack
     },
     description: {
         fontSize: 16,
         marginBottom: 16,
         textAlign: 'center',
+        color: raisinBlack
     },
     button: {
-        backgroundColor: 'orange',
+        backgroundColor: sandyBrown,
         paddingVertical: 12,
         paddingHorizontal: 24,
         borderRadius: 8,
         marginBottom: 16,
+        borderWidth: 1,
+        borderColor: raisinBlack
     },
     buttonText: {
-        color: 'white',
+        color: lavenderBlush,
         fontSize: 16,
         fontWeight: 'bold',
     },

@@ -1,10 +1,11 @@
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import {View, Text, Button} from 'react-native';
+import {View, Text, TouchableOpacity} from 'react-native';
 import ShowTemplateCards from '../../components/templates/ViewTemplateCards';
 import PersonalTrainerList from '../../components/templates/PersonalTrainerList';
 import auth from '@react-native-firebase/auth';
 import { fetchTemplates } from '../../services/FirebaseDB';
+import styles from '../../styles/ViewTemplateSyles';
 import Loading from '../../components/loading';
 
 
@@ -54,7 +55,7 @@ const TemplateScreen = ({navigation}) => {
 
   return (
     <View>
-      <View style={{marginVertical: 10}}>
+{/*       <View style={{marginVertical: 10}}>
         <Button
           title="Show Template Cards"
           onPress={() => setShowCards(true)}
@@ -65,12 +66,27 @@ const TemplateScreen = ({navigation}) => {
           title="Show Personal Trainer List"
           onPress={() => setShowCards(false)}
         />
-      </View>
+      </View> */}
+      <View style={styles.topbar}>
+      
+      <TouchableOpacity style={showCards===true ? styles.actbutton : styles.button} onPress={() => setShowCards(true)}>
+        <Text style={styles.buttonText}>Templates</Text>
+        
+      </TouchableOpacity>
+      <TouchableOpacity style={showCards===false ? styles.actbutton : styles.button} onPress={() => setShowCards(false)}>
+        <Text style={styles.buttonText}>Find Personal Trainers</Text>
+      </TouchableOpacity>
+      </View >
       {showCards ? (
-        <ShowTemplateCards navigation={navigation} templates={templates} fromPT={false} />
+        <View style={styles.container}>
+          <Text style={styles.title}>Your Templates</Text>
+          <ShowTemplateCards navigation={navigation} templates={templates} fromPT={false} />
+        </View>
       ) : (
         <PersonalTrainerList navigation={navigation} />
+        
       )}
+      
     </View>
   );
 };
