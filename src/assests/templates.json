@@ -1,0 +1,82 @@
+[
+    {
+        "name": "Chest and Shoulders",
+        "PT/shared": true,
+        "creator": "Craig",
+        "description": "This chest and shoulders workout builds strength and definition with a mix of bench presses, shoulder presses, and fly movements. It's balanced for effective upper body development and suitable for all fitness levels.",
+        "followers": 121,
+        "used": 23
+    },
+    {
+        "name": "Leg Day Blast",
+        "PT/shared": true,
+        "creator": "Harvey",
+        "description": "A high-intensity leg workout focused on building strength and endurance. Includes squats, lunges, and leg presses, suitable for all fitness levels.",
+        "followers": 91,
+        "used": 31
+    },
+    {
+        "name": "Full Body Burn",
+        "PT/shared": true,
+        "creator": "Ashley",
+        "description": "An intense full-body workout designed to torch calories and build muscle. Incorporates HIIT, weight training, and core exercises for a comprehensive session.",
+        "followers": 150,
+        "used": 40
+    },
+    {
+        "name": "Back and Biceps Builder",
+        "PT/shared": false,
+        "creator": "Jordan",
+        "description": "Target your back and biceps with this focused routine. Includes deadlifts, rows, and curls for maximum muscle engagement.",
+        "followers": 110,
+        "used": 29
+    },
+    {
+        "name": "Core Strength Circuit",
+        "PT/shared": true,
+        "creator": "Megan",
+        "description": "Enhance your core strength with a series of challenging exercises. Features planks, crunches, and leg raises for a solid midsection workout.",
+        "followers": 134,
+        "used": 50
+    },
+    {
+        "name": "HIIT Cardio Blast",
+        "PT/shared": true,
+        "creator": "Tom",
+        "description": "High-intensity interval training designed to burn fat and improve cardiovascular fitness. Combines short bursts of intense activity with recovery periods.",
+        "followers": 200,
+        "used": 70
+    },
+    {
+        "name": "Glute and Hamstring Focus",
+        "PT/shared": false,
+        "creator": "Laura",
+        "description": "Build and tone your glutes and hamstrings with this targeted workout. Includes hip thrusts, Romanian deadlifts, and leg curls.",
+        "followers": 95,
+        "used": 33
+    },
+    {
+        "name": "Upper Body Power",
+        "PT/shared": true,
+        "creator": "Mike",
+        "description": "Increase upper body strength with a combination of compound and isolation exercises. Features bench presses, rows, and tricep extensions.",
+        "followers": 145,
+        "used": 60
+    },
+    {
+        "name": "Functional Fitness",
+        "PT/shared": true,
+        "creator": "Samantha",
+        "description": "Improve overall fitness with functional movements that mimic everyday activities. Incorporates kettlebell swings, box jumps, and medicine ball throws.",
+        "followers": 180,
+        "used": 47
+    },
+    {
+        "name": "Yoga Flexibility Flow",
+        "PT/shared": false,
+        "creator": "Emily",
+        "description": "Enhance your flexibility and relaxation with this yoga flow session. Includes a series of stretches and poses aimed at improving range of motion and reducing stress.",
+        "followers": 170,
+        "used": 55
+    }
+]

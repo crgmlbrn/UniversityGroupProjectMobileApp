@@ -1,0 +1,67 @@
+[
+    {
+        "title": "Chest and Shoulders",
+        "date": "05/04/2024",
+        "description": "This chest and shoulders workout builds strength and definition with a mix of bench presses, shoulder presses, and fly movements. It's balanced for effective upper body development and suitable for all fitness levels.",
+        "location": "Newcastle University Sports Centre",
+        "exerciseList": [
+            { "title": "Bench Press", "type": "rt", "sets": [{ "weight": "24", "reps": "8" }, { "weight": "24", "reps": "8" }, { "weight": "22", "reps": "10" }] },
+            { "title": "Shoulder Press", "type": "rt", "sets": [{ "weight": "16", "reps": "10" }, { "weight": "16", "reps": "10" }, { "weight": "14", "reps": "12" }] },
+            { "title": "Fly Movements", "type": "rt", "sets": [{ "weight": "12", "reps": "12" }, { "weight": "12", "reps": "12" }, { "weight": "10", "reps": "15" }] }
+        ]
+    },
+    {
+        "title": "10km Run",
+        "date": "25/04/2024",
+        "description": "A challenging 10km run to build endurance and stamina.",
+        "location": "Newcastle University Sports Centre",
+        "exerciseList": [
+            { "title": "10km Run", "type": "cardio", "distance": "10", "time": "50", "heartrate": "150", "calories": "600" }
+        ]
+    },
+    {
+        "title": "5km Swim",
+        "date": "27/04/2024",
+        "description": "A 5km swim to improve cardiovascular fitness and muscle endurance.",
+        "location": "Newcastle University Pool",
+        "exerciseList": [
+            { "title": "5km Swim", "type": "cardio", "distance": "5", "time": "90", "heartrate": "140", "calories": "800" }
+        ]
+    },
+    {
+        "title": "30km Cycling",
+        "date": "29/04/2024",
+        "description": "A 30km cycling session to build leg strength and cardiovascular endurance.",
+        "location": "Newcastle University Sports Centre",
+        "exerciseList": [
+            { "title": "30km Cycling", "type": "cardio", "distance": "30", "time": "90", "heartrate": "130", "calories": "1000" }
+        ]
+    },
+    {
+        "title": "15km Hike",
+        "date": "01/05/2024",
+        "description": "A 15km hike to improve endurance and enjoy the outdoors.",
+        "location": "Newcastle National Park",
+        "exerciseList": [
+            { "title": "15km Hike", "type": "cardio", "distance": "15", "time": "180", "heartrate": "120", "calories": "900" }
+        ]
+    },
+    {
+        "title": "10km Rowing",
+        "date": "03/05/2024",
+        "description": "A 10km rowing session to enhance full-body endurance and strength.",
+        "location": "Newcastle University Lake",
+        "exerciseList": [
+            { "title": "10km Rowing", "type": "cardio", "distance": "10", "time": "60", "heartrate": "145", "calories": "700" }
+        ]
+    },
+    {
+        "title": "20km Cross-Country Skiing",
+        "date": "05/05/2024",
+        "description": "A 20km cross-country skiing workout to improve endurance and overall strength.",
+        "location": "Newcastle Ski Resort",
+        "exerciseList": [
+            { "title": "20km Cross-Country Skiing", "type": "cardio", "distance": "20", "time": "120", "heartrate": "135", "calories": "1100" }
+        ]
+    }
+]
