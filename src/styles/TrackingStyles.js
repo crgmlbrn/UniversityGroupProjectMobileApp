@@ -32,6 +32,7 @@ export const styles = StyleSheet.create({
     itemName: {
         width: 150,
         color: raisinBlack,
+        placeholderTextColor: raisinBlack,
         fontSize: 14,
         fontWeight: 'bold'
     },
