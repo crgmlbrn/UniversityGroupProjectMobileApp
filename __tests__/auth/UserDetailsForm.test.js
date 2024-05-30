@@ -42,4 +42,20 @@ describe('UserDetailsForm tests', ()=>{
         expect(queryByTestId('weightError')).toBeNull();
         expect(queryByTestId('alert')).toBeNull(); 
     });
+
+    it('validates name field without input', async () => {
+        const { getByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const nameInput = getByTestId('nameInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(nameInput, '');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            const nameError = getByTestId('nameError');
+            expect(nameError).toBeTruthy();
+            expect(nameError.props.children).toBe('Name is required');
+          });
+      });
 });
