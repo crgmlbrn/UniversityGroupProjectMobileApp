@@ -104,7 +104,7 @@ export const styles = StyleSheet.create({
     left: 20,
     right: 20,
     
-    paddingHorizontal: 20, // Add padding to the sides
+    paddingHorizontal: 20, 
   },
   buttonText: {
     color: lavenderBlush,
