@@ -1,7 +1,7 @@
 //Created by Hal
 //Test file to test functionality of LoginScreen.js
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import LoginScreen from '../../src/screens/auth/LoginScreen';
 import { signInWithEmailAndPassword } from '../../src/services/FirebaseAuth';
 
@@ -34,7 +34,7 @@ describe('LoginScreen tests', ()=>{
         expect(getByPlaceholderText('Email')).toBeTruthy();
         expect(getByPlaceholderText('Password')).toBeTruthy();
       });
-      
+
     it('validates email field without input', async () => {
         const { getByPlaceholderText, getByTestId, getByText } = render(<LoginScreen navigation={{ navigate: jest.fn() }} />);
         
@@ -319,7 +319,6 @@ describe('LoginScreen tests', ()=>{
         const passwordInput = getByTestId('passwordInput');
         const emailInput = getByTestId('emailInput'); 
         const loginButton = getByTestId('loginButton');
-
         fireEvent.changeText(passwordInput, 'Valid!Password1');
         fireEvent.changeText(emailInput, 'validEmail@validAddress.com');
         fireEvent.press(loginButton);
