@@ -320,4 +320,63 @@ describe('UserDetailsForm tests', ()=>{
             expect(queryByTestId('weightError')).toBeNull();
           });
       });
+
+      it('saves user details (newsletter false)', async () => {
+        const { getByTestId, getByPlaceholderText } = render(
+            <UserDetailsForm navigation={{ navigate: jest.fn() }} />
+        );
+
+        const nameInput = getByTestId('nameInput');
+        const heightInput = getByTestId('heightInput');
+        const weightInput = getByTestId('weightInput');
+        const newsletterSwitch = getByTestId('newsletterSwitch');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(nameInput, 'Valid Name');
+        fireEvent.changeText(heightInput, '180');
+        fireEvent.changeText(weightInput, '75');
+
+        fireEvent(newsletterSwitch, 'valueChange', false);
+
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            expect(saveDetailsToDB).toHaveBeenCalledWith('12345', {
+                name: 'Valid Name',
+                height: '180',
+                weight: '75',
+                newsletter: false,
+                appliedForPT: false,
+            });
+        });
+    });
+        it('saves user details (newsletter true)', async () => {
+            const { getByTestId, getByPlaceholderText } = render(
+                <UserDetailsForm navigation={{ navigate: jest.fn() }} />
+            );
+
+            const nameInput = getByTestId('nameInput');
+            const heightInput = getByTestId('heightInput');
+            const weightInput = getByTestId('weightInput');
+            const newsletterSwitch = getByTestId('newsletterSwitch');
+            const submitButton = getByTestId('submitButton');
+
+            fireEvent.changeText(nameInput, 'Valid Name');
+            fireEvent.changeText(heightInput, '180');
+            fireEvent.changeText(weightInput, '75');
+
+            fireEvent(newsletterSwitch, 'valueChange', true);
+
+            fireEvent.press(submitButton);
+
+            await waitFor(() => {
+                expect(saveDetailsToDB).toHaveBeenCalledWith('12345', {
+                    name: 'Valid Name',
+                    height: '180',
+                    weight: '75',
+                    newsletter: true,
+                    appliedForPT: false,
+                });
+            });
+        });
 });
