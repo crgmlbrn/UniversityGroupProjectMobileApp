@@ -16,7 +16,6 @@ import auth from '@react-native-firebase/auth';
 import {addTemplateToUser, addWorkoutToUser} from '../../services/FirebaseDB';
 import CustomAlert from '../../components/CustomAlert';
 import { raisinBlack } from '../../assests/colors';
-import { GoalStyles } from '../../styles/GoalStyles'
 
 const RecordWorkout = ({route, navigation}) => {
   const template = route.params?.template || {};
@@ -292,16 +291,16 @@ const RecordWorkout = ({route, navigation}) => {
           }}
         />
         {errors.exerciseTitle && (
-          <Text style={GoalStyles.error}>{errors.exerciseTitle}</Text>
+          <Text style={styles.error}>{errors.exerciseTitle}</Text>
         )}
-        {errors.weight && <Text style={GoalStyles.error}>{errors.weight}</Text>}
-        {errors.reps && <Text style={GoalStyles.error}>{errors.reps}</Text>}
-        {errors.distance && <Text style={GoalStyles.error}>{errors.distance}</Text>}
-        {errors.time && <Text style={GoalStyles.error}>{errors.time}</Text>}
+        {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
+        {errors.reps && <Text style={styles.error}>{errors.reps}</Text>}
+        {errors.distance && <Text style={styles.error}>{errors.distance}</Text>}
+        {errors.time && <Text style={styles.error}>{errors.time}</Text>}
         {errors.heartrate && (
-          <Text style={GoalStyles.error}>{errors.heartrate}</Text>
+          <Text style={styles.error}>{errors.heartrate}</Text>
         )}
-        {errors.cardio && <Text style={GoalStyles.error}>{errors.cardio}</Text>}
+        {errors.cardio && <Text style={styles.error}>{errors.cardio}</Text>}
         <ExerciseList
           exerciseList={exerciseList}
           setExerciseList={setExerciseList}
@@ -310,7 +309,7 @@ const RecordWorkout = ({route, navigation}) => {
           handleBlur={handleBlur}
         />
         {Object.keys(exerciseList).length === 0 && (
-          <Text style={GoalStyles.error}>
+          <Text style={styles.error}>
             {'You must have at least one exercise'}
           </Text>
         )}
