@@ -3,7 +3,7 @@
 import React from 'react';
 import { render, fireEvent, waitFor } from '@testing-library/react-native';
 import EmailForm from '../../src/screens/admin/EmailForm';
-import sendEmail from '../../services/SendEmail';
+import sendEmail from '../../src/services/SendEmail';
 import {fetchUsers} from '../../src/services/FirebaseAdmin';
 import { NavigationContainer } from '@react-navigation/native';
 
@@ -16,5 +16,38 @@ jest.mock('../../src/services/SendEmail', () => ({
 }));
 
 describe('EmailForm tests', ()=>{
-
+    it('renders correctly for sending emails', () => {
+        const { getByTestId, getByPlaceholderText, queryByTestId } = render(
+          <EmailForm navigation={{ navigate: jest.fn() }} />
+        );
+      
+        const emailTitle = getByTestId('emailTitle');
+        const subjectTitle = getByTestId('subjectTitle');
+        const subjectInput = getByTestId('subjectInput');
+        const messageTitle = getByTestId('messageTitle');
+        const messageInput = getByTestId('messageInput');
+        const submitButton = getByTestId('submitButton');
+        const submitButtonLabel = getByTestId('submitButtonLabel');
+      
+        expect(emailTitle).toBeTruthy();
+        expect(emailTitle.props.children).toBe('SEND EMAIL');
+        expect(subjectTitle).toBeTruthy();
+        expect(subjectTitle.props.children).toBe('Subject:');
+        expect(subjectInput).toBeTruthy();
+        expect(subjectInput.props.placeholder).toBe('Enter subject');
+        expect(messageTitle).toBeTruthy();
+        expect(messageTitle.props.children).toBe('Message:');
+        expect(messageInput).toBeTruthy();
+        expect(messageInput.props.placeholder).toBe('Enter message');
+        expect(submitButton).toBeTruthy();
+        expect(submitButtonLabel).toBeTruthy();
+        expect(submitButtonLabel.props.children).toBe('Send Email to All Users');
+      
+        expect(queryByTestId('alert')).toBeNull();
+        expect(queryByTestId('subjectError')).toBeNull();
+        expect(queryByTestId('messageError')).toBeNull();
+      
+        expect(getByPlaceholderText('Enter subject')).toBeTruthy();
+        expect(getByPlaceholderText('Enter message')).toBeTruthy();
+      });
 });
