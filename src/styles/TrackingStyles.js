@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
         justifyContent: 'space-evenly'
     },
     input: {
-        width: 90,
+        //width: 90,
         color: raisinBlack,
         fontSize: 14,
         fontWeight: 'slightly-light',
