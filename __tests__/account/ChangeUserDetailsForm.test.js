@@ -25,6 +25,9 @@ jest.mock('@react-native-firebase/auth', () => ({
 }));
 
 describe('ChangeUserDetailsForm tests', ()=>{
+    beforeEach(() => {
+        jest.clearAllMocks(); 
+    });
     it('renders correctly', async () => {
         const { getByTestId, getByText, queryByTestId } = render(
             <ChangeUserDetails 
@@ -133,4 +136,60 @@ describe('ChangeUserDetailsForm tests', ()=>{
             }
         }
         );
+
+        it('renders CustomAlert and message for valid input correctly', async () => {
+            const reauthenticateUserMock = jest.fn().mockResolvedValue(true);
+            reauthenticateUser.mockImplementation(reauthenticateUserMock);
+            const updateUserDetailsMock = jest.fn().mockResolvedValue(true); // Mock resolves successfully
+            const navigateMock = jest.fn();
+            updateUserDetails.mockImplementation(updateUserDetailsMock); // Mock resolves once
+        
+            const { getByTestId, findByTestId } = render(
+                <ChangeUserDetails 
+                    route={{ params: { 
+                        userDetails: { height: '170', weight: '70' }, 
+                        userEmail: 'test@example.com' 
+                    }}}
+                    navigation={{ navigate: navigateMock }} 
+                />
+            );
+        
+            const emailInput = getByTestId('emailInput');
+            const weightInput = getByTestId('weightInput');
+            const heightInput = getByTestId('heightInput');
+            const passwordInput = getByTestId('passwordInput');
+            const submitButton = getByTestId('submitButton');
+        
+            fireEvent.changeText(emailInput, 'Valid@Email.com');
+            fireEvent.changeText(weightInput, '200');
+            fireEvent.changeText(heightInput, '180');
+            fireEvent.changeText(passwordInput, 'UserPassword');
+        
+            fireEvent.press(submitButton);
+        
+            await waitFor(async () => {
+                const alert =  await findByTestId('alert');
+                const alertLabel = getByTestId('alertLabel');
+                const alertButton = getByTestId('alertButton');
+                const alertButtonLabel = getByTestId('alertButtonLabel');
+        
+                expect(alert).toBeTruthy();
+                expect(alertLabel).toBeTruthy();
+                expect(alertLabel.props.children).toBe('User details updated successfully');
+                expect(alertButton).toBeTruthy();
+                expect(alertButtonLabel).toBeTruthy();
+                expect(alertButtonLabel.props.children).toBe('OK');
+        
+                fireEvent.press(alertButton);
+        
+                expect(navigateMock).toHaveBeenCalledWith('ViewAccount');
+            });
+        
+            expect(reauthenticateUserMock).toHaveBeenCalledWith('UserPassword');
+            expect(updateUserDetailsMock).toHaveBeenCalledWith(auth().currentUser.uid, {
+                email: 'Valid@Email.com',
+                height: '180',
+                weight: '200'
+            });
+        });
 });

@@ -192,8 +192,8 @@ const ChangeUserDetails = ({route, navigation}) => {
           if(alertMessage === 'User details updated successfully'){
             navigation.navigate("ViewAccount");
           }
-          testID='alert'
         }}
+        testId={'alert'}
       />
     </SafeAreaView>
   );
