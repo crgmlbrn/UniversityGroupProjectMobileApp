@@ -35,6 +35,9 @@ export const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: 'bold'
     },
+    error: {
+        color: 'red'
+    },
     minus: {
         width: 20,
         height: 20,
