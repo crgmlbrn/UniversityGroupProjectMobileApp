@@ -2,16 +2,6 @@
  * File: RTGoalForm.js
  * Description: This file contains the RTGoalForm component, which handles user input specifically for a 'resistance training' related goal.
  * Author: Hal 180722370
- * 
- * Component: RTGoalForm
- * @param {string} targetExercise - The exercise targeted for the resistance training goal
- * @param {function} setTargetExercise - Function to set the target exercise state
- * @param {function} setTargetMetric - Function to set the target metric state
- * @param {string} targetValue - The target value for the goal
- * @param {function} setTargetValue - Function to set the target value state
- * @param {object} errors - Object containing validation error messages
- * @param {function} setErrors - Function to set the errors state
- * @returns {JSX.Element} The rendered RTGoalForm component
  */
 
 

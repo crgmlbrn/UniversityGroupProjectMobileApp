@@ -1,3 +1,9 @@
+/**
+ * File: UserDetailsStyles.js
+ * Description: This is the UserDetailsStyles.js File, Purpose is to create the styling for the User Details Screen. 
+ * Author: Craig
+ */
+
 import { StyleSheet } from "react-native";
 import {
   raisinBlack,

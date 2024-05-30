@@ -1,5 +1,10 @@
-// Made by Didrik
-// Purpose: To create a Component to be used in the Change User Details Function of the app.
+/**
+ * File: ChangeUserDetailsForm.js
+ * Description: This is the ChangeUserDetailsForm.js File, purpose is to 
+ * create a Component to be used in the Change User Details Function of the app.
+ * Author: Didrik
+ */
+
 import React, { useState, useEffect } from 'react';
 import { SafeAreaView, TextInput, View, Text, Button, StyleSheet, TouchableOpacity } from 'react-native';
 import styles from "../../styles/ChangeUserDetailsStyle";

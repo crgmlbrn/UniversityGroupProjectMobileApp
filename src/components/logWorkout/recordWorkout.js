@@ -1,3 +1,9 @@
+/**
+ * File: recordWorkout.js
+ * Description: This is the recordWorkout.js File, purpose is to allow the user to record a workout. 
+ * Author: Maulish
+ */
+
 import React, {useState, useEffect, useCallback} from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import {
@@ -309,7 +315,7 @@ const RecordWorkout = ({route, navigation}) => {
           handleBlur={handleBlur}
         />
         {Object.keys(exerciseList).length === 0 && (
-          <Text style={styles.error}>
+          <Text style={styles.message}>
             {'You must have at least one exercise'}
           </Text>
         )}

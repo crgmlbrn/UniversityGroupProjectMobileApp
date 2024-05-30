@@ -1,3 +1,9 @@
+/**
+ * File: SignUpFormStyles.js
+ * Description: This is the SignUpFormStyles.js File, Purpose is to create the styling for the sign up form. 
+ * Author: Maulish
+ */
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,

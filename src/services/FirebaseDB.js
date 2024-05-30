@@ -1,5 +1,10 @@
-// Code made by Maulish
-// Purpose: To save, Fetch and Log user details
+
+/**
+ * File: FirebaseDB.js
+ * Description: This is the FirebaseDB.js File, Purpose is to save, fetch, and log user details using the database. 
+ * Author: Maulish
+ */
+
 import firestore from '@react-native-firebase/firestore';
 import auth from '@react-native-firebase/auth';
 

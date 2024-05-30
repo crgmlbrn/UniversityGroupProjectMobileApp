@@ -1,3 +1,9 @@
+/**
+ * File: TrackingStyles.js
+ * Description: This is the TrackingStyles.js File, Purpose is to create the styling for the User Tracking. 
+ * Author: Craig
+ */
+
 import { StyleSheet } from "react-native";
 import {
     raisinBlack,
@@ -35,7 +41,7 @@ export const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: 'bold'
     },
-    errorMessage: {
+    error: {
         color: 'red',
         marginBottom: 10,
         alignSelf: 'flex-start',
@@ -196,5 +202,9 @@ export const styles = StyleSheet.create({
         position: 'absolute',
         bottom: 0,
         width: '100%',
+    },
+    message: {
+        textAlign: 'center',
+        color: raisinBlack,
     }
 });

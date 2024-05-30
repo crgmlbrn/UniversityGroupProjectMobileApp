@@ -3,9 +3,6 @@
  * Description: This file contains the GoalForm component, which serves as a form for users to input goals. Different inputs are required based on the type of goal, and all inputs are validated.
  * Author: Hal 180722370
  * 
- * Component: GoalForm
- * @param {object} navigation - Navigation object to handle navigation between screens
- * @returns {JSX.Element} The rendered GoalForm component
  */
 
 
@@ -169,16 +166,18 @@ const GoalForm = ({navigation}) => {
         )}
 
         <Text style={GoalStyles.label}>Target Exercise Type:</Text>
+        
         <Picker
           selectedValue={targetExerciseType}
-          style={GoalStyles.input}
+          style={{ ...GoalStyles.input, width: "70%"}}
           onValueChange={itemValue => setTargetExerciseType(itemValue)}
           onBlur={() => handleBlur('targetExerciseType', targetExerciseType)}>
           <Picker.Item label="Select exercise type" value="" />
           <Picker.Item label="Cardio" value="cardio" />
-          <Picker.Item label="Resistance Training (RT)" value="rt" />
+          <Picker.Item label="Resistance Training" value="rt" />
           <Picker.Item label="Total number of workouts" value="*" />
         </Picker>
+        
         {errors.targetExerciseType && (
           <Text style={GoalStyles.error}>{errors.targetExerciseType}</Text>
         )}

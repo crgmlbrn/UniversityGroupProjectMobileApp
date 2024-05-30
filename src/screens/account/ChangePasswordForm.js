@@ -1,5 +1,11 @@
-// Made by Maulish
-// Purpose: To create a component to be used in the Change Password function in the app.
+/**
+ * File: ChangePasswordForm.js
+ * Description: This is the ChangePasswordForm.js File, purpose is to 
+ * create a component to be used in the Change Password function in the app.
+ * Author: Didrik & Maulish
+ */
+
+
 import React, {useState} from 'react';
 import {
   View,

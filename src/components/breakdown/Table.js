@@ -1,3 +1,9 @@
+/**
+ * File: Table.js
+ * Description: This is the Table.js File, renders a table with weekly statistics for the user
+ * Author: Maulish & Harvey
+ */
+
 import React from "react";
 import {Text, View} from "react-native";
 import styles from "../../styles/TableStyles"

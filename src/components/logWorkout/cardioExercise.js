@@ -1,3 +1,9 @@
+/**
+ * File: cardioExcercise.js
+ * Description: This is the cardioExcercise.js File, purpose is to allow the user to create new cardio excercise.
+ * Author: Craig, Hal & Maulish 
+ */
+
 import React, { useState } from "react";
 import { View, Text, Alert, TextInput, TouchableOpacity } from "react-native";
 import { styles } from '../../styles/TrackingStyles.js';

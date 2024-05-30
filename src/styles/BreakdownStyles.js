@@ -1,3 +1,9 @@
+/**
+ * File: BreakdownStyles.js
+ * Description: This is the BreakdownStyles.js File, Purpose is to create the styling for the breakdown screen. 
+ * Author: Craig, Ollie & Harvey
+ */
+
 import { StyleSheet } from "react-native";
 import {raisinBlack} from "../assests/colors";
 

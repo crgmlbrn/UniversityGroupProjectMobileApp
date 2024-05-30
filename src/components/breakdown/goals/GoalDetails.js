@@ -5,11 +5,6 @@
  * File: GoalDetails.js
  * Description: This file contains the GoalDetails component, which displays all attributes of a goal object and provides buttons for deleting the goal or updating progress.
  * Author: Hal 180722370
- * 
- * Component: GoalDetails
- * @param {object} goal - Goal object containing goal information
- * @param {object} navigation - Navigation object to handle navigation between screens
- * @returns {JSX.Element} The rendered GoalDetails component
  */
 
 

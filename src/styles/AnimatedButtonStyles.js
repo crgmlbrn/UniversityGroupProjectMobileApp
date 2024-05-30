@@ -1,4 +1,10 @@
-// AnimatedButtonStyles.js
+
+/**
+ * File: AnimatedButtonStyles.js
+ * Description: This is the AnimatedButtonStyles.js File, Purpose is to create the styling for the button animation.
+ * Author: Ollie
+ */
+
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({

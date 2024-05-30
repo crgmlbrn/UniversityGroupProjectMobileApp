@@ -1,3 +1,9 @@
+/**
+ * File: SignUpValidate.js
+ * Description: This is the SignUpValidate.js File, Purpose is to validate sign up details before passing them to the database. 
+ * Author: Maulish
+ */
+
 const validateSignUp = (errors, setErrors, field, value) => {
     const newErrors = {...errors};
 
