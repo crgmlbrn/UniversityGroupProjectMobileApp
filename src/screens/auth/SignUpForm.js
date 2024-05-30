@@ -1,13 +1,12 @@
-// Made by Maulish and Ollie
-// Purpose: To create a Sign Up Form for the user to be able to enter the details to make their account
-import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TextInput, ScrollView } from 'react-native';
 import { signUpWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/SignUpFormStyles';
 import validate from '../../services/SignUpValidate';
 import auth from '@react-native-firebase/auth';
-import Loading from '../../components/loading';
+import AnimatedButton from '../../animations/AnimatedButton';
+import { raisinBlack } from '../../assests/colors';
 
 const SignUpForm = ({ navigation, route }) => {
   const { isAdminSignup } = route.params || { isAdminSignup: false };
@@ -30,11 +29,7 @@ const SignUpForm = ({ navigation, route }) => {
 
     if (Object.keys(newErrors).length === 0) {
       try {
-        const userCredential = await signUpWithEmailAndPassword(
-          email,
-          password,
-          role
-        );
+        const userCredential = await signUpWithEmailAndPassword(email, password, role);
         if (userCredential) {
           console.log('User registered successfully:', userCredential);
           setAlertMessage('User registered successfully');
@@ -52,12 +47,6 @@ const SignUpForm = ({ navigation, route }) => {
     }
   };
 
-  if (loading) {
-    return (
-      <Loading />
-    );
-  }
-
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
@@ -67,6 +56,7 @@ const SignUpForm = ({ navigation, route }) => {
         <View style={styles.separator} />
         <TextInput
           placeholder="Email"
+          placeholderTextColor={raisinBlack}
           value={email}
           onChangeText={setEmail}
           onBlur={() => handleBlur('email', email)}
@@ -75,6 +65,7 @@ const SignUpForm = ({ navigation, route }) => {
         {errors.email && <Text style={styles.error}>{errors.email}</Text>}
         <TextInput
           placeholder="Password"
+          placeholderTextColor={raisinBlack}
           value={password}
           onChangeText={setPassword}
           onBlur={() => handleBlur('password', password)}
@@ -82,11 +73,15 @@ const SignUpForm = ({ navigation, route }) => {
           secureTextEntry
         />
         {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+        <AnimatedButton
+          onPress={handleSubmit}
+          style={styles.button}
+          containerStyle={styles.buttonContainer}
+        >
           <Text style={styles.buttonText}>
             {isAdminSignup ? 'Add Admin Details' : 'Continue'}
           </Text>
-        </TouchableOpacity>
+        </AnimatedButton>
 
         <CustomAlert
           visible={alertVisible}

@@ -1,18 +1,32 @@
 // Created by Hal 180722370
-//Component that displays all of the attributes of a goal object, and gives the user buttons to delete the goal or update their progress
-import React, {useState} from 'react';
-import {View, Text, ScrollView, Button, TouchableOpacity} from 'react-native';
+// Component that displays all of the attributes of a goal object, and gives the user buttons to delete the goal or update their progress
+
+/**
+ * File: GoalDetails.js
+ * Description: This file contains the GoalDetails component, which displays all attributes of a goal object and provides buttons for deleting the goal or updating progress.
+ * Author: Hal 180722370
+ * 
+ * Component: GoalDetails
+ * @param {object} goal - Goal object containing goal information
+ * @param {object} navigation - Navigation object to handle navigation between screens
+ * @returns {JSX.Element} The rendered GoalDetails component
+ */
+
+
+import React, { useState } from 'react';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import ProgressBar from 'react-native-progress-bar-horizontal';
 import UpdateProgressForm from './UpdateProgressForm';
 import styles from '../../../styles/GoalStyles';
 import auth from '@react-native-firebase/auth';
-import {deleteGoal} from '../../../services/FirebaseDB';
+import { deleteGoal } from '../../../services/FirebaseDB';
 import CustomAlert from '../../CustomAlert';
 
-const GoalDetails = ({goal, navigation}) => {
+const GoalDetails = ({ goal, navigation }) => {
   const [renderForm, setRenderForm] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
   const [alertVisible, setAlertVisible] = useState(false);
+  console.log(goal.targetExercise)
 
   const handleDeleteGoal = async () => {
     try {
@@ -33,7 +47,7 @@ const GoalDetails = ({goal, navigation}) => {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.innerContainer}>
+      <View>
         <Text style={styles.title}>Goal Details</Text>
 
         <View style={styles.innerContainer}>
@@ -51,10 +65,12 @@ const GoalDetails = ({goal, navigation}) => {
           <Text style={styles.detail}>{goal.endDate}</Text>
         </View>
 
-        <View style={styles.innerContainer}>
-          <Text style={styles.title}>Target exercise</Text>
-          <Text style={styles.detail}>{goal.targetExercise}</Text>
-        </View>
+        {goal.targetExercise !== '*' && (
+          <View style={styles.innerContainer}>
+            <Text style={styles.title}>Target exercise</Text>
+            <Text style={styles.detail}>{goal.targetExercise}</Text>
+          </View>
+        )}
 
         <View style={styles.innerContainer}>
           <Text style={styles.title}>Target</Text>
@@ -63,7 +79,7 @@ const GoalDetails = ({goal, navigation}) => {
           </Text>
         </View>
 
-        <View style={styles.innerContainer}>
+        <View>
           <Text style={styles.title}>Progress</Text>
           <ProgressBar
             style={styles.pbar}
@@ -92,11 +108,11 @@ const GoalDetails = ({goal, navigation}) => {
             if(alertMessage === 'Goal deleted successfully'){
               navigation.navigate("ViewGoals");
             }
-          }
-        }
+          }}
         />
       </View>
     </ScrollView>
   );
 };
+
 export default GoalDetails;

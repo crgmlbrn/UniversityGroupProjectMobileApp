@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { View, Text, Switch, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, Switch, ScrollView } from 'react-native';
 import styles from '../../styles/ViewAccountStyles';
 import {
   fetchUserDetails,
@@ -10,13 +10,12 @@ import auth from '@react-native-firebase/auth';
 import { logoutUser } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import Loading from '../../components/loading';
+import AnimatedButton from '../../animations/AnimatedButton';
 
 const ViewAccount = ({ navigation }) => {
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
-
-  
 
   useFocusEffect(
     useCallback(() => {
@@ -40,7 +39,6 @@ const ViewAccount = ({ navigation }) => {
       getUserDetails();
     }, [])
   );
-
 
   const handleNewsLetterChange = async (value) => {
     try {
@@ -72,16 +70,14 @@ const ViewAccount = ({ navigation }) => {
       return null;
     }
 
-
-
     if (userData.appliedForPT === true) {
       return <Text>Your application to become a personal trainer is under review.</Text>;
     } 
 
     return (
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("PTDetailsForm")}>
+      <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={() => navigation.navigate("PTDetailsForm")}>
         <Text style={styles.buttonText}>Apply to become Personal Trainer</Text>
-      </TouchableOpacity>
+      </AnimatedButton>
     );
   };
 
@@ -115,16 +111,16 @@ const ViewAccount = ({ navigation }) => {
         />
       </View>
       <View style={styles.separator} />
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangeUserDetails", { userDetails: userData, userEmail: auth().currentUser.email })}>
+      <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={() => navigation.navigate("ChangeUserDetails", { userDetails: userData, userEmail: auth().currentUser.email })}>
         <Text style={styles.buttonText}>Change your details</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangePassword")}>
+      </AnimatedButton>
+      <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={() => navigation.navigate("ChangePassword")}>
         <Text style={styles.buttonText}>Change Password</Text>
-      </TouchableOpacity>
+      </AnimatedButton>
       {renderPTApplicationStatus()}
-      <TouchableOpacity style={styles.button} onPress={handleLogout}>
+      <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={handleLogout}>
         <Text style={styles.buttonText}>Logout</Text>
-      </TouchableOpacity>
+      </AnimatedButton>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}

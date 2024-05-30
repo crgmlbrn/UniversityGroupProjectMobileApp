@@ -3,6 +3,7 @@ import {ScrollView, View} from "react-native";
 import PieChartComp from "./PieChart";
 import Table from "./Table";
 import styles from "../../styles/BreakdownStyles";
+import BMIScale from "../../components/breakdown/BMI";
 
 
 const ActivityBreakdown = () => {
@@ -11,10 +12,10 @@ const ActivityBreakdown = () => {
     return (
         <ScrollView contentContainerStyle={styles.scrollContainer}>
         <PieChartComp data={data} />
-       
-        <View style={styles.spacing} /> 
+        <View style={styles.spacing} />
+        <BMIScale />
+        <View style={styles.spacing} />
         <Table data={data} />
-        
         </ScrollView>
     );
 };

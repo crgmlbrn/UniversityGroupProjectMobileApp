@@ -1,13 +1,23 @@
 // Created by Hal 180722370
 // Stylesheet that contains all of the styles for the relevant goal screens and components
 import { StyleSheet } from 'react-native';
+import {
+  raisinBlack,
+  sandyBrown,
+  lavenderBlush,
+  mintGreen,
+  peach,
+  celestialBlue
+} from '../assests/colors';
 
 const GoalStyles = StyleSheet.create({
     container: {
-        flex: 1,
-        justifyContent: 'center',
-        padding: 20,
-        height: '100%',
+      flexGrow: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: '#F5E6E8',
+      paddingVertical: 20,
+      height: '100%'
     },
     card: {
         backgroundColor: '#4D9DE0',
@@ -73,16 +83,11 @@ const GoalStyles = StyleSheet.create({
     row: {
         flexDirection: 'row'
     },
-    container: {
-        flexGrow: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: '#F5E6E8',
-        paddingVertical: 20,
-      },
       innerContainer: {
         width: '80%',  // Width of input boxes
         alignItems: 'center',
+        justifyContent: 'space-between',
+        flexDirection: 'row'
       },
       separator: {
         width: '100%',
@@ -127,16 +132,18 @@ const GoalStyles = StyleSheet.create({
         alignSelf: 'flex-start',
       },
       button: { // Submit button for input form
-        backgroundColor: '#FFA500', // Orange submit button
+        backgroundColor: sandyBrown, // Orange submit button
         borderRadius: 10,
         paddingVertical: 10,
         paddingHorizontal: 20,
         marginTop: 50,
         alignSelf: 'center',
+        borderWidth: 1,
+        borderColor: raisinBlack
 
       },
       buttonText: { // Font size for input button
-        color: 'white',
+        color: lavenderBlush,
         fontSize: 18,
         fontWeight: 'bold',
       },

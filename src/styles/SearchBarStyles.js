@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
         width: '100%',
         padding: 10,
         backgroundColor: lavenderBlush,
-        borderRadius: 5,
+        borderRadius: 25,
         marginBottom: 20,
     },
     input: {
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
         paddingLeft: 10,
         color: 'black',
         backgroundColor: '#fff',
-        borderRadius: 5,
+        borderRadius: 25,
         marginBottom: 10,
     },
     buttonContainer: {

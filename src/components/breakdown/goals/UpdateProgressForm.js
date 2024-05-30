@@ -1,11 +1,23 @@
-// Created by Hal 180722370
-//Subcomponent to handle user input for new progress to be added to the relevant goal.
+/**
+ * File: UpdateProgressForm.js
+ * Description: This file contains the UpdateProgressForm component, which handles user input for adding new progress to a relevant goal.
+ * Author: Hal 180722370
+ * 
+ * Component: UpdateProgressForm
+ * @param {function} setRenderForm - Function to toggle the rendering of the form
+ * @param {object} goal - The goal object to which progress is being added
+ * @param {object} navigation - Navigation object to handle navigation between screens
+ * @returns {JSX.Element} The rendered UpdateProgressForm component
+ */
+
+
 import React, {useState} from 'react';
 import {Text, TextInput, TouchableOpacity, ScrollView} from 'react-native';
 import GoalStyles from '../../../styles/GoalStyles';
 import auth from '@react-native-firebase/auth';
 import {updateGoalProgress} from '../../../services/FirebaseDB';
 import CustomAlert from '../../CustomAlert';
+import { raisinBlack } from '../../../assests/colors';
 
 const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
   const [newProgress, setNewProgress] = useState('');
@@ -74,6 +86,7 @@ const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
         onChangeText={setNewProgress}
         onBlur={() => handleBlur('newProgress', newProgress)}
         placeholder="Enter new progress"
+        placeholderTextColor={raisinBlack}
         keyboardType="numeric"
       />
       {errors.newProgress && (

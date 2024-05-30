@@ -1,16 +1,10 @@
-// Made by Ollie
-// Purpose: Create a LoginScreen with the idea of it being used as the main Landing Page
 import React, { useState } from 'react';
-import {
-    View,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    ScrollView,
-} from 'react-native';
+import { View, Text, TextInput, ScrollView } from 'react-native';
 import styles from '../../styles/LoginScreenStyles';
 import { signInWithEmailAndPassword } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
+import AnimatedButton from '../../animations/AnimatedButton';
+import { raisinBlack } from '../../assests/colors';
 
 const LoginScreen = ({ navigation }) => {
     const [email, setEmail] = useState('');
@@ -74,7 +68,12 @@ const LoginScreen = ({ navigation }) => {
                     console.log('User signed in successfully:', userCredential);
                     setAlertMessage('User signed in successfully');
                     setAlertVisible(true);
+                } else {
+                    console.log('User Not Found');
+                    setAlertMessage('Email and password not recognised');
+                    setAlertVisible(true);
                 }
+                
             } catch (error) {
                 console.log('Error during sign in:', error);
                 setAlertMessage(error.message);
@@ -93,6 +92,7 @@ const LoginScreen = ({ navigation }) => {
                 <View style={styles.separator} />
                 <TextInput
                     placeholder="Email"
+                    placeholderTextColor={raisinBlack}
                     value={email}
                     onChangeText={setEmail}
                     onBlur={() => handleBlur('email', email)}
@@ -101,6 +101,7 @@ const LoginScreen = ({ navigation }) => {
                 {errors.email && <Text style={styles.error}>{errors.email}</Text>}
                 <TextInput
                     placeholder="Password"
+                    placeholderTextColor={raisinBlack}
                     value={password}
                     onChangeText={setPassword}
                     onBlur={() => handleBlur('password', password)}
@@ -108,13 +109,21 @@ const LoginScreen = ({ navigation }) => {
                     secureTextEntry
                 />
                 {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-                <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+                <AnimatedButton
+                    onPress={handleSubmit}
+                    style={styles.button}
+                    containerStyle={styles.buttonContainer}
+                >
                     <Text style={styles.buttonText}>Login</Text>
-                </TouchableOpacity>
+                </AnimatedButton>
                 <Text style={styles.signupText}>Don't have an account?</Text>
-                <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('SignUp')}>
+                <AnimatedButton
+                    onPress={() => navigation.navigate('SignUp')}
+                    style={styles.button}
+                    containerStyle={styles.buttonContainer}
+                >
                     <Text style={styles.buttonText}>Sign Up</Text>
-                </TouchableOpacity>
+                </AnimatedButton>
 
                 <CustomAlert
                     visible={alertVisible}
