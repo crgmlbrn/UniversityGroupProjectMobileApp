@@ -30,19 +30,19 @@ const GoalStyles = StyleSheet.create({
         borderColor: 'black',
         padding: 15,
         marginBottom: 15,
-        elevation: 5, // for Android
-        shadowColor: '#000', // for iOS
+        elevation: 5,
+        shadowColor: '#000', 
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.3,
         shadowRadius: 4,
         
     },
-    cardTitle: { // Title for the goal card
+    cardTitle: { 
         fontSize: 18, 
         fontWeight: 'bold',
         color: '#302829',
     },
-    cardSubtitle: { // Subtitle for the goal card
+    cardSubtitle: {
         fontSize: 16,
         fontWeight: 'bold',
         color: '#302829',
@@ -66,7 +66,7 @@ const GoalStyles = StyleSheet.create({
         marginBottom: 0,
 
     },
-    title: { // 'Your Goals' title
+    title: {
       fontSize: 24,
       fontWeight: 'bold',
       marginVertical: 20,
@@ -74,7 +74,7 @@ const GoalStyles = StyleSheet.create({
       borderRadius: 5,
       color: '#302829',
     },
-    listContainer: { // Goal card showing goal and deadline
+    listContainer: { 
       paddingHorizontal: 10,
       paddingBottom: 20,
     },
@@ -88,7 +88,7 @@ const GoalStyles = StyleSheet.create({
         flexDirection: 'row'
     },
       innerContainer: {
-        width: '80%',  // Width of input boxes
+        width: '80%',  
         alignItems: 'center',
         justifyContent: 'space-between',
         flexDirection: 'row'
@@ -137,7 +137,7 @@ const GoalStyles = StyleSheet.create({
       },
       button: { // Submit button for input form
         backgroundColor: sandyBrown, // Orange submit button
-        borderRadius: 10,
+        borderRadius: 25,
         paddingVertical: 10,
         paddingHorizontal: 20,
         marginTop: 50,

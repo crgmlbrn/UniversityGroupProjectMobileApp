@@ -89,12 +89,12 @@ const CardioExercise = ({exercise, num, updateExercise, errors, setErrors, handl
             </View>
             <View style={styles.body}>
                 <View style={styles.bodyRow}>
-                    <TextInput style={styles.input} onChangeText={(text) => handleChange('distance', text)} placeholderTextColor={raisinBlack} placeholder={'Distance'} keyboardType="numeric" value={exercise.distance} onBlur={() => handleBlur('distance', exercise.distance)}/>
-                    <TextInput style={styles.input} onChangeText={(text) => handleChange('time', text)} placeholderTextColor={raisinBlack} placeholder={'Time'} keyboardType="numeric" value={exercise.time} onBlur={() => handleBlur('time', exercise.time)}/>
+                    <TextInput style={styles.input} onChangeText={(text) => handleChange('distance', text)} placeholderTextColor={raisinBlack} placeholder={'Distance (Km)'} keyboardType="numeric" value={exercise.distance} onBlur={() => handleBlur('distance', exercise.distance)}/>
+                    <TextInput style={styles.input} onChangeText={(text) => handleChange('time', text)} placeholderTextColor={raisinBlack} placeholder={'Time (min)'} keyboardType="numeric" value={exercise.time} onBlur={() => handleBlur('time', exercise.time)}/>
                 </View>
                 <View style={styles.bodyRow}>
-                    <TextInput style={styles.input} onChangeText={(text) => handleChange('heartrate', text)} placeholderTextColor={raisinBlack} placeholder={'Heart Rate'} keyboardType="numeric" value={exercise.heartrate} onBlur={() => handleBlur('heartrate', exercise.heartrate)}/>
-                    <TextInput style={styles.input} onChangeText={(text) => handleChange('calories', text)} placeholderTextColor={raisinBlack} placeholder={'Calories Burnt'} keyboardType="numeric" value={exercise.calories} onBlur={() => handleBlur('calories', exercise.calories)}/>
+                    <TextInput style={styles.input} onChangeText={(text) => handleChange('heartrate', text)} placeholderTextColor={raisinBlack} placeholder={'Heart Rate (bpm)'} keyboardType="numeric" value={exercise.heartrate} onBlur={() => handleBlur('heartrate', exercise.heartrate)}/>
+                    <TextInput style={styles.input} onChangeText={(text) => handleChange('calories', text)} placeholderTextColor={raisinBlack} placeholder={'Calories Burnt (Kcal)'} keyboardType="numeric" value={exercise.calories} onBlur={() => handleBlur('calories', exercise.calories)}/>
                 </View>
             </View>
             {localErrors.exerciseTitle && <Text style={styles.error}>{localErrors.exerciseTitle}</Text>}

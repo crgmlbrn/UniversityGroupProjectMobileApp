@@ -4,13 +4,14 @@
  * Author: Harvey
  */
 import { StyleSheet } from "react-native";
+import { raisinBlack, lavenderBlush } from "../assests/colors";
 
 const styles = StyleSheet.create({
     container: {
       flexGrow: 1,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: '#86beff',
+      backgroundColor: lavenderBlush,
       paddingVertical: 20,
       
     },
@@ -21,7 +22,7 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#534F4E',
+        color: raisinBlack,
         textAlign: 'center',
         marginBottom: 20,
         textTransform: 'uppercase',

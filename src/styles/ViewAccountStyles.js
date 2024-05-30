@@ -106,6 +106,12 @@ const styles = StyleSheet.create({
   formField: {
     marginBottom: 15,
   },
+  apltext: {
+    color: raisinBlack,
+    textAlign: 'center',
+    fontWeight: 'bold',
+
+  }
 });
 
 export default styles;

@@ -63,7 +63,7 @@ const ViewGoals = ({navigation}) => {
       {goals.length > 0 ? (
         <GoalList goals={goals} navigation={navigation} />
       ) : (
-        <Text>No goals found</Text>
+        <Text style={{color: 'grey'}}>No goals found</Text>
       )}
     </View>
     </View>

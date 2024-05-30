@@ -77,7 +77,11 @@ const ViewAccount = ({ navigation }) => {
     }
 
     if (userData.appliedForPT === true) {
-      return <Text>Your application to become a personal trainer is under review.</Text>;
+      return <View>
+        <View style={styles.separator} />
+        <Text style={styles.apltext}>Your application to become a personal trainer is under review.</Text>
+        <View style={styles.separator} />
+        </View>
     } 
 
     return (
@@ -94,6 +98,7 @@ const ViewAccount = ({ navigation }) => {
   }
 
   return (
+    <View style={styles.container}>
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>My Account</Text>
       <View style={styles.separator} />
@@ -124,15 +129,19 @@ const ViewAccount = ({ navigation }) => {
         <Text style={styles.buttonText}>Change Password</Text>
       </AnimatedButton>
       {renderPTApplicationStatus()}
-      <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={handleLogout}>
-        <Text style={styles.buttonText}>Logout</Text>
-      </AnimatedButton>
+      
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
         onClose={() => setAlertVisible(false)}
       />
     </ScrollView>
+    <View style={styles.logoutButtonContainer}>
+        <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={handleLogout}>
+          <Text style={styles.buttonText}>Logout</Text>
+        </AnimatedButton>
+      </View>
+  </View>
   );
 };
 
