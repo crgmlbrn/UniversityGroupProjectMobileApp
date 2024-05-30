@@ -192,4 +192,64 @@ describe('ChangeUserDetailsForm tests', ()=>{
                 weight: '200'
             });
         });
+
+        it('renders CustomAlert and message for invalid input correctly', async () => {
+            const reauthenticateUserMock = jest.fn().mockResolvedValue(false); // Mock resolves unsuccessfully
+            const updateUserDetailsMock = jest.fn().mockResolvedValue();
+            updateUserDetails.mockImplementation(updateUserDetailsMock);
+            reauthenticateUser.mockImplementation(reauthenticateUserMock);
+            const navigateMock = jest.fn();
+        
+            const { getByTestId, findByTestId } = render(
+                <ChangeUserDetails 
+                    route={{ params: { 
+                        userDetails: { height: '170', weight: '70' }, 
+                        userEmail: 'test@example.com' 
+                    }}}
+                    navigation={{ navigate: navigateMock }} 
+                />
+            );
+        
+            // Obtain input fields and submit button
+            const emailInput = getByTestId('emailInput');
+            const weightInput = getByTestId('weightInput');
+            const heightInput = getByTestId('heightInput');
+            const passwordInput = getByTestId('passwordInput');
+            const submitButton = getByTestId('submitButton');
+        
+            // Fill input fields
+            fireEvent.changeText(emailInput, 'Valid@Email.com');
+            fireEvent.changeText(weightInput, '200');
+            fireEvent.changeText(heightInput, '180');
+            fireEvent.changeText(passwordInput, 'UserPassword');
+        
+            // Submit form
+            fireEvent.press(submitButton);
+        
+            // Wait for CustomAlert to appear
+            await waitFor(async () => {
+                const alert =  await findByTestId('alert');
+                const alertLabel = getByTestId('alertLabel');
+                const alertButton = getByTestId('alertButton');
+                const alertButtonLabel = getByTestId('alertButtonLabel');
+        
+                // Assertions for CustomAlert component
+                expect(alert).toBeTruthy();
+                expect(alertLabel).toBeTruthy();
+                expect(alertLabel.props.children).toBe('Incorrect password or error updating details. Please try again.');
+                expect(alertButton).toBeTruthy();
+                expect(alertButtonLabel).toBeTruthy();
+                expect(alertButtonLabel.props.children).toBe('OK');
+        
+                // Simulate pressing the OK button on the alert
+                fireEvent.press(alertButton);
+        
+                // Check if navigation to 'ViewAccount' is triggered
+                expect(navigateMock).not.toHaveBeenCalled();
+            });
+        
+            // Additional assertions
+            expect(reauthenticateUserMock).toHaveBeenCalledWith('UserPassword');
+            expect(updateUserDetailsMock).not.toHaveBeenCalled();
+        });
 });
