@@ -95,7 +95,7 @@ function MainTab({ isKeyboardVisible}) {
 }
 
 function App() {
-  const admin = false;
+  const admin = false  ;
   console.log('Rendering App, admin:', admin);
 
   const [isKeyboardVisible, setKeyBoardVisible] = useState(false);

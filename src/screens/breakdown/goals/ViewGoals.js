@@ -60,6 +60,7 @@ const ViewGoals = ({navigation}) => {
       ) : (
         <Text style={{color: 'grey'}}>No goals found</Text>
       )}
+      
     </View>
     </View>
   );

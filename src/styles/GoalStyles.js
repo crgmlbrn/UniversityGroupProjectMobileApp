@@ -72,7 +72,7 @@ const GoalStyles = StyleSheet.create({
     },
     listContainer: { // Goal card showing goal and deadline
       paddingHorizontal: 10,
-      paddingBottom: 20,
+      paddingBottom: 110,
     },
     footerMessage: {
       textAlign: 'center',
