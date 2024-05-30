@@ -309,7 +309,7 @@ const RecordWorkout = ({route, navigation}) => {
           handleBlur={handleBlur}
         />
         {Object.keys(exerciseList).length === 0 && (
-          <Text style={styles.error}>
+          <Text style={styles.message}>
             {'You must have at least one exercise'}
           </Text>
         )}

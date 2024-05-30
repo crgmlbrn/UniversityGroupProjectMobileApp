@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: 'bold'
     },
-    errorMessage: {
+    error: {
         color: 'red',
         marginBottom: 10,
         alignSelf: 'flex-start',
@@ -196,5 +196,9 @@ export const styles = StyleSheet.create({
         position: 'absolute',
         bottom: 0,
         width: '100%',
+    },
+    message: {
+        textAlign: 'center',
+        color: raisinBlack,
     }
 });

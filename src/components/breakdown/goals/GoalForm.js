@@ -169,16 +169,18 @@ const GoalForm = ({navigation}) => {
         )}
 
         <Text style={GoalStyles.label}>Target Exercise Type:</Text>
+        
         <Picker
           selectedValue={targetExerciseType}
-          style={GoalStyles.input}
+          style={{ ...GoalStyles.input, width: "70%"}}
           onValueChange={itemValue => setTargetExerciseType(itemValue)}
           onBlur={() => handleBlur('targetExerciseType', targetExerciseType)}>
           <Picker.Item label="Select exercise type" value="" />
           <Picker.Item label="Cardio" value="cardio" />
-          <Picker.Item label="Resistance Training (RT)" value="rt" />
+          <Picker.Item label="Resistance Training" value="rt" />
           <Picker.Item label="Total number of workouts" value="*" />
         </Picker>
+        
         {errors.targetExerciseType && (
           <Text style={GoalStyles.error}>{errors.targetExerciseType}</Text>
         )}
