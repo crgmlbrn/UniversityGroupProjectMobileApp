@@ -1,4 +1,11 @@
-import { StyleSheet } from "react-native";
+/**
+ * File: ViewAccountStyles.js
+ * Description: This is the ViewAccountStyles.js File, Purpose is to create the styling for the View Account Styles.
+ * Author: Ollie
+ */
+
+
+import { StyleSheet } from 'react-native';
 import {
   raisinBlack,
   sandyBrown,
@@ -77,6 +84,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  buttonContainer: {
+    marginTop: 10, // Maintain the original top margin
+  },
   buttonText: {
     color: lavenderBlush,
     fontSize: 18,
@@ -96,6 +106,12 @@ const styles = StyleSheet.create({
   formField: {
     marginBottom: 15,
   },
+  apltext: {
+    color: raisinBlack,
+    textAlign: 'center',
+    fontWeight: 'bold',
+
+  }
 });
 
 export default styles;

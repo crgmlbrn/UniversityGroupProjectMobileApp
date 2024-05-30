@@ -1,3 +1,11 @@
+
+/**
+ * File: CreateAdminAccountStyles.js
+ * Description: This is the CreateAdminAccountStyles.js File, Purpose is to create the styling for the create admin 
+ * account screen. 
+ * Author: Ollie
+ */
+
 import { StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
@@ -20,5 +28,5 @@ export default StyleSheet.create({
         marginBottom: 20,
         textAlign: 'center',
         color: '#534F4E',
-      },
+    },
 });

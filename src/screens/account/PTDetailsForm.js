@@ -1,3 +1,9 @@
+/**
+ * File: PTDetailsForm.js
+ * Description: This is the PTDetailsForm.js File, Purpose is to create a personal trainer to be displayed in the app. 
+ * Author: Maulish & Craig
+ */
+
 import React, {useState} from 'react';
 import {
   View,
@@ -11,6 +17,7 @@ import styles from '../../styles/PTDetailsFormStyles';
 import CustomAlert from '../../components/CustomAlert';
 import auth from '@react-native-firebase/auth';
 import { savePersonalTrainerDetails } from '../../services/FirebaseDB';
+import { raisinBlack } from '../../assests/colors';
 
 const TrainerDetailsForm = ({navigation}) => {
   const [location, setLocation] = useState('');
@@ -72,44 +79,48 @@ const TrainerDetailsForm = ({navigation}) => {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
-        <Text style={styles.title}>Enter Details</Text>
+        <Text style={styles.title} testID='ptTitle'>Enter Details</Text>
         <View style={styles.separator} />
         <TextInput
           placeholder="Location (City)"
+          placeholderTextColor={raisinBlack}
           value={location}
           onChangeText={setLocation}
-          placeholderTextColor="#808080"
           style={[styles.input, errors.location && styles.inputError]}
+          testID='locationInput'
         />
-        {errors.location && <Text style={styles.error}>{errors.location}</Text>}
+        {errors.location && <Text style={styles.error} testID='locationError'>{errors.location}</Text>}
         <TextInput
           placeholder="Speciality"
           value={speciality}
           onChangeText={setSpeciality}
-          placeholderTextColor="#808080"
+          placeholderTextColor={raisinBlack}
           style={[styles.input, errors.speciality && styles.inputError]}
+          testID='specialityInput'
         />
         {errors.speciality && (
-          <Text style={styles.error}>{errors.speciality}</Text>
+          <Text style={styles.error} testID='specialityError'>{errors.speciality}</Text>
         )}
         <TextInput
           placeholder="Description"
           value={description}
           onChangeText={setDescription}
-          placeholderTextColor="#808080"
+          placeholderTextColor={raisinBlack}
           style={[styles.textArea, errors.description && styles.inputError]}
           multiline
           numberOfLines={4}
+          testID='descriptionInput'
         />
         {errors.description && (
-          <Text style={styles.error}>{errors.description}</Text>
+          <Text style={styles.error} testID='descriptionError'>{errors.description}</Text>
         )}
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-          <Text style={styles.buttonText}>Submit</Text>
+        <TouchableOpacity style={styles.button} onPress={handleSubmit} testID='submitButton'>
+          <Text style={styles.buttonText} testID='submitButtonLabel'>Submit</Text>
         </TouchableOpacity>
         <CustomAlert
           visible={alertVisible}
           message={alertMessage}
+          testId={'alert'}
           onClose={() => {
             setAlertVisible(false);
             if (

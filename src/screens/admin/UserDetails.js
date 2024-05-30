@@ -1,5 +1,10 @@
-// Made by Maulish
-// Purpose: To create 
+/**
+ * File: UserDetails.js
+ * Description: This is the UserDetails.js File, purpose is to display the user details to the admin AND if the user is a PT
+ * or has applied to be a PT.  
+ * Author: Maulish
+ */
+
 import React, { useState, useEffect } from 'react';
 import { View, Text, Button, ScrollView } from 'react-native';
 import styles from '../../styles/UserDetailsStyles';

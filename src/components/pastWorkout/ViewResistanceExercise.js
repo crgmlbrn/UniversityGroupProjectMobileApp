@@ -1,3 +1,8 @@
+/**
+ * File: ViewResistanceExercise.js
+ * Description: This is the ViewResistanceExercise.js File, purpose is to view Resistance Exercises done by the user
+ * Author: Hal
+ */
 import React, { useState } from "react";
 import { View, Text } from "react-native";
 import { Card } from 'react-native-elements';

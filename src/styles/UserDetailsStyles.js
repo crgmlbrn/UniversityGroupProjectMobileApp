@@ -1,11 +1,25 @@
+/**
+ * File: UserDetailsStyles.js
+ * Description: This is the UserDetailsStyles.js File, Purpose is to create the styling for the User Details Screen. 
+ * Author: Craig
+ */
+
 import { StyleSheet } from "react-native";
+import {
+  raisinBlack,
+  sandyBrown,
+  lavenderBlush,
+  mintGreen,
+  peach,
+  celestialBlue
+} from '../assests/colors.js';
 
 const styles = StyleSheet.create({
   container: {
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#E3F2FD',
+    backgroundColor: lavenderBlush,
     paddingVertical: 20,
   },
   innerContainer: {
@@ -16,7 +30,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#534F4E',
+    color: raisinBlack,
     textAlign: 'center',
     marginBottom: 20,
     textTransform: 'uppercase',
@@ -24,7 +38,7 @@ const styles = StyleSheet.create({
   separator: {
     width: '100%',
     height: 1,
-    backgroundColor: '#534F4E',
+    backgroundColor: raisinBlack,
     marginBottom: 20,
   },
   card: {
@@ -58,16 +72,53 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   button: {
-    backgroundColor: '#FFA500',
+    backgroundColor: sandyBrown,
     borderRadius: 10,
     paddingVertical: 10,
     paddingHorizontal: 20,
     alignSelf: 'center',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: raisinBlack,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
   },
   buttonText: {
-    color: 'white',
+    color: lavenderBlush,
     fontSize: 18,
     fontWeight: 'bold',
+  },
+  input: {
+    height: 40,
+    borderColor: peach,
+    borderWidth: 1,
+    paddingLeft: 10,
+    color: 'black',
+    backgroundColor: mintGreen,
+    borderRadius: 5,
+    marginBottom: 10,
+    width: '100%',
+  },
+  inputError: {
+    borderColor: 'red',
+  },
+  error: {
+    color: 'red',
+    marginBottom: 10,
+  },
+  switchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginVertical: 10,
+    width: '100%',
+  },
+  label: {
+    fontSize: 18,
+    color: raisinBlack,
+    marginBottom: 10,
   },
 });
 

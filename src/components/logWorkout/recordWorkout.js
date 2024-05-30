@@ -1,3 +1,9 @@
+/**
+ * File: recordWorkout.js
+ * Description: This is the recordWorkout.js File, purpose is to allow the user to record a workout. 
+ * Author: Maulish
+ */
+
 import React, {useState, useEffect, useCallback} from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import {
@@ -15,6 +21,8 @@ import {styles} from '../../styles/TrackingStyles';
 import auth from '@react-native-firebase/auth';
 import {addTemplateToUser, addWorkoutToUser} from '../../services/FirebaseDB';
 import CustomAlert from '../../components/CustomAlert';
+import { raisinBlack } from '../../assests/colors';
+import  GoalStyles  from '../../styles/GoalStyles'
 
 const RecordWorkout = ({route, navigation}) => {
   const template = route.params?.template || {};
@@ -32,9 +40,9 @@ const RecordWorkout = ({route, navigation}) => {
   // TODO: change so that it updates when template is received.
   useFocusEffect(
     useCallback(()=> {
-      setTitle(template.title || '');
+      setTitle(template['title'] || '');
       setLocation('');
-      setDescription(template.description || '');
+      setDescription(template['description'] || '');
       setExerciseList(template.exerciseList || []);
       setTextHeight(40);
       setErrors({});
@@ -42,6 +50,28 @@ const RecordWorkout = ({route, navigation}) => {
       setAlertMessage('');
     }, [template.title])
   )
+
+  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        setKeyboardVisible(true);
+      }
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      'keyboardDidHide',
+      () => {
+        setKeyboardVisible(false);
+      }
+    );
+
+    return () => {
+      keyboardDidShowListener.remove();
+      keyboardDidHideListener.remove();
+    };
+  }, []);
 
 
   const handleAddCardio = () => {
@@ -159,7 +189,10 @@ const RecordWorkout = ({route, navigation}) => {
 
     setErrors(newErrors);
 
-    if (Object.keys(newErrors).length === 0) {
+    if (
+      Object.keys(newErrors).length === 0 &&
+      Object.keys(exerciseList).length > 0
+    ) {
       const newWorkout = {
         title,
         location,
@@ -227,27 +260,7 @@ const RecordWorkout = ({route, navigation}) => {
     }
   };
 
-  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
 
-  useEffect(() => {
-    const keyboardDidShowListener = Keyboard.addListener(
-      'keyboardDidShow',
-      () => {
-        setKeyboardVisible(true);
-      }
-    );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      () => {
-        setKeyboardVisible(false);
-      }
-    );
-
-    return () => {
-      keyboardDidShowListener.remove();
-      keyboardDidHideListener.remove();
-    };
-  }, []);
 
   return (
     <View style={styles.container}>
@@ -256,13 +269,17 @@ const RecordWorkout = ({route, navigation}) => {
           <TextInput
             style={styles.workoutTitle}
             onChangeText={setTitle}
+            value={title}
             placeholder={'Enter Workout Title'}
+            placeholderTextColor={raisinBlack}
             onBlur={() => handleBlur('title', title)}
           />
           <TextInput
             style={styles.workoutLocation}
             onChangeText={setLocation}
             placeholder={'Enter Location'}
+            placeholderTextColor={raisinBlack}
+            value={location}
           />
         </View>
         {errors.title && <Text style={styles.error}>{errors.title}</Text>}
@@ -272,7 +289,9 @@ const RecordWorkout = ({route, navigation}) => {
             {height: Math.min(Math.max(40, textHeight), 160)},
           ]}
           placeholder={'Enter Workout Description'}
+          placeholderTextColor={raisinBlack}
           onChangeText={setDescription}
+          value={description}
           multiline
           onContentSizeChange={event => {
             setTextHeight(event.nativeEvent.contentSize.height);
@@ -297,7 +316,7 @@ const RecordWorkout = ({route, navigation}) => {
           handleBlur={handleBlur}
         />
         {Object.keys(exerciseList).length === 0 && (
-          <Text style={styles.error}>
+          <Text style={styles.message}>
             {'You must have at least one exercise'}
           </Text>
         )}

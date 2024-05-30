@@ -1,12 +1,20 @@
-// Made by Craig and Harvey
-// Purpose: To create a title that says Past Workouts to be viewed by the User
+
+/**
+ * File: PastWorkoutScreen.js
+ * Description: This is the PastWorkoutScreen.js File, Purpose is to create a 
+ * title that says Past Workouts to be viewed by the User
+ * Author: Craig and Harvey
+ */
+
+
 import React, {useState, useCallback} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
 import {Text, View, ScrollView} from 'react-native';
 import styles from '../../styles/PastWorkoutsStyles';
 // import workouts from '../../assests/workouts.json';
 import BreakdownBar from '../../components/breakdown/BreakdownBar';
-import PastWorkoutCardList from '../../components/pastWorkout/PastWorkoutCardList';
+// import PastWorkoutCardList from '../../components/pastWorkout/PastWorkoutCardList';
+import PastWorkoutCard from '../../components/pastWorkout/PastWorkoutCard';
 import {fetchWorkouts} from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
 import Loading from '../../components/loading';
@@ -58,11 +66,18 @@ const PastWorkoutScreen = ({navigation}) => {
   }
 
   return (
-    <View styles={styles.container}>
+    <View style={styles.container}>
         <BreakdownBar navigation={navigation}/>
-        <ScrollView>
+        <ScrollView style={styles.scrollContainer}>
             <Text style={styles.title}>Past Workouts</Text>
-            <PastWorkoutCardList navigation={navigation} workouts={workouts}/>
+            {workouts.map((workout, index) => (
+            <PastWorkoutCard
+                key={index}
+                workout={workout}
+                navigation={navigation}
+                />
+
+        ))}
         </ScrollView>
     </View>
   );

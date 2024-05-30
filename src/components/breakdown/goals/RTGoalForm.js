@@ -1,8 +1,14 @@
-// Created by Hal 180722370
-//Subcomponent to handle user input specifically for a 'resistance training' related goal.
+/**
+ * File: RTGoalForm.js
+ * Description: This file contains the RTGoalForm component, which handles user input specifically for a 'resistance training' related goal.
+ * Author: Hal 180722370
+ */
+
+
 import React, {useEffect} from 'react';
 import { View, Text, TextInput} from 'react-native';
 import GoalStyles from '../../../styles/GoalStyles'; 
+import { raisinBlack } from '../../../assests/colors';
 const RTGoalForm = (
   {targetExercise,
   setTargetExercise,
@@ -54,6 +60,7 @@ const handleBlur = (field, value) => {
           onChangeText={setTargetExercise}
           onBlur={() => handleBlur('targetExercise', targetExercise)}
           placeholder="Enter target exercise"
+          placeholderTextColor={raisinBlack}
         />
         {errors.targetExercise && <Text style={GoalStyles.error}>{errors.targetExercise}</Text>}
         <Text style={GoalStyles.label}>Weight:</Text>
@@ -64,6 +71,7 @@ const handleBlur = (field, value) => {
           onBlur={() => handleBlur('targetValue', targetValue)}
           placeholder="Enter target weight"
           keyboardType="numeric"
+          placeholderTextColor={raisinBlack}
         />
         {errors.targetValue && <Text style={GoalStyles.error}>{errors.targetValue}</Text>}
       </View>

@@ -1,14 +1,20 @@
+/**
+ * File: viewPastWorkouts.js
+ * Description: This is the viewPastWorkout.js File, purpose is to view the past Workouts done by a user. 
+ * Author: Harvey & Craig
+ */
 import React from "react";
-import { View, Text } from "react-native";
+import { View, Text, Button } from "react-native";
 import { styles } from "../../styles/PastWorkoutStyles";
 import ViewExerciseList from "./ViewExerciseList";
 
-const ViewPastWorkout = ({ workout }) => {
+const ViewPastWorkout = ({ workout, onDelete }) => {
     console.log('Workout prop:', workout);
 
     if (!workout) {
         return <Text style={styles.sectionTitle}>No workout data available.</Text>;
     }
+    
     return (
         <View style={styles.container}>
             <View style={styles.Wrapper}>
@@ -20,7 +26,10 @@ const ViewPastWorkout = ({ workout }) => {
                     <Text style={styles.workoutDescription}>{workout.description}</Text>
                     <Text style={styles.workoutDetails}>{workout.location}</Text>
                 </View>
-                    <ViewExerciseList exercises={workout.exerciseList} />
+                <ViewExerciseList exercises={workout.exerciseList} />
+                <View style={styles.buttonContainer}>
+                    <Button title="Delete Workout" onPress={() => onDelete(workout.id)} />
+                </View>
             </View>
         </View>
     );

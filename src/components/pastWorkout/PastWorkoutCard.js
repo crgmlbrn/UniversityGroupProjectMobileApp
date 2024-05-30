@@ -1,21 +1,27 @@
+/**
+ * File: PastWorkoutCard.js
+ * Description: This is the PastWorkoutCard.js File, purpose is to display a card of a user's past workout. 
+ * Author: Ollie, Hal, Maulish
+ */
+
 import React from 'react';
-import {View, Text, TouchableOpacity} from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import styles from '../../styles/PastWorkoutsStyles';
 
-const PastWorkoutCard = ({workout, navigation}) => {
+const PastWorkoutCard = ({ workout, navigation }) => {
   return (
     <View>
       <TouchableOpacity
         style={styles.card}
         onPress={() =>
-          navigation.navigate('PastWorkoutDetails', {workout: workout})
+          navigation.navigate('PastWorkoutDetails', { workout: workout })
         }>
-        <View>
+        <View style={styles.row}>
           <Text style={styles.name}>{workout['title']}</Text>
-          <Text style={styles.description}>{workout['location']}</Text>
-          <Text style={styles.description}>
-            {workout['date']}
-          </Text>
+          <Text style={styles.date}>{workout['date']}</Text>
+        </View>
+        <View style={styles.descriptionContainer}>
+          <Text style={styles.description}>{workout['description']}</Text>
         </View>
       </TouchableOpacity>
     </View>

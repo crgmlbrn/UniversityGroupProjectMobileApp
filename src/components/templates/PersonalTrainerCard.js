@@ -1,3 +1,10 @@
+/**
+ * File: PersonalTrainerCard.js
+ * Description: This is the PersonalTrainerCard.js File, Purpose is to create a card of a 
+ * personal trainer to be displayed on the app. 
+ * Author: Maulish
+ */
+
 import { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { View, Text, TouchableOpacity } from 'react-native';
@@ -54,7 +61,6 @@ const PersonalTrainer = ({ navigation,  trainer }) => {
   
   return (
     <View>
-      <Text>Test</Text>
       {trainer ? (
         <TouchableOpacity onPress={()=> {navigation.navigate('PTDetails', {trainer, templates})}}>
     <Card  containerStyle={styles.card}>

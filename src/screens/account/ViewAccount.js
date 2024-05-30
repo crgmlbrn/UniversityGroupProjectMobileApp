@@ -1,6 +1,12 @@
+/**
+ * File: ViewAccount.js
+ * Description: This is the ViewAccount.js File, Purpose is to view the account in the app. 
+ * Author: Maulish & Ollie
+ */
+
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { View, Text, Switch, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, Switch, ScrollView } from 'react-native';
 import styles from '../../styles/ViewAccountStyles';
 import {
   fetchUserDetails,
@@ -10,13 +16,12 @@ import auth from '@react-native-firebase/auth';
 import { logoutUser } from '../../services/FirebaseAuth';
 import CustomAlert from '../../components/CustomAlert';
 import Loading from '../../components/loading';
+import AnimatedButton from '../../animations/AnimatedButton';
 
 const ViewAccount = ({ navigation }) => {
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
-
-  
 
   useFocusEffect(
     useCallback(() => {
@@ -28,6 +33,7 @@ const ViewAccount = ({ navigation }) => {
             const userDetails = await fetchUserDetails(currentUser.uid);
             setUserData(userDetails);
           } else {
+            console.log('asdasd');
             setAlertMessage('No user is logged in currently!');
             setAlertVisible(true);
             throw new Error('No user is logged in currently!');
@@ -40,7 +46,6 @@ const ViewAccount = ({ navigation }) => {
       getUserDetails();
     }, [])
   );
-
 
   const handleNewsLetterChange = async (value) => {
     try {
@@ -72,16 +77,17 @@ const ViewAccount = ({ navigation }) => {
       return null;
     }
 
-
-
     if (userData.appliedForPT === true) {
-      return <Text>Your application to become a personal trainer is under review.</Text>;
+      return <View>
+        <View style={styles.separator} />
+        <Text style={styles.apltext} testID='ptStatus'>Your application to become a personal trainer is under review.</Text>
+        <View style={styles.separator} />
+        </View>
     } 
-
     return (
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("PTDetailsForm")}>
-        <Text style={styles.buttonText}>Apply to become Personal Trainer</Text>
-      </TouchableOpacity>
+      <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={() => navigation.navigate("PTDetailsForm")} testID='ptButton'>
+        <Text style={styles.buttonText} testID='ptButtonLabel'>Apply to become Personal Trainer</Text>
+      </AnimatedButton>
     );
   };
 
@@ -92,45 +98,52 @@ const ViewAccount = ({ navigation }) => {
   }
 
   return (
+    <View style={styles.container}>
     <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>My Account</Text>
       <View style={styles.separator} />
-      <Text style={styles.label}>
-        Email: <Text style={styles.detail}>{auth().currentUser.email}</Text>
+      <Text style={styles.label} testID='emailLabel'>
+        Email: <Text style={styles.detail} testID='userEmail'>{auth().currentUser.email}</Text>
       </Text>
-      <Text style={styles.label}>
-        Name: <Text style={styles.detail}>{userData.name}</Text>
+      <Text style={styles.label} testID='nameLabel'>
+        Name: <Text style={styles.detail} testID='userName'>{userData.name}</Text>
       </Text>
-      <Text style={styles.label}>
-        Height: <Text style={styles.detail}>{userData.height}cm</Text>
+      <Text style={styles.label} testID='heightLabel'>
+        Height: <Text style={styles.detail} testID='userHeight'>{userData.height}cm</Text>
       </Text>
-      <Text style={styles.label}>
-        Weight: <Text style={styles.detail}>{userData.weight}kg</Text>
+      <Text style={styles.label} testID='weightLabel'>
+        Weight: <Text style={styles.detail} testID='userWeight'>{userData.weight}kg</Text>
       </Text>
       <View style={styles.switchContainer}>
-        <Text style={styles.label}>Tick to receive Newsletter via email</Text>
+        <Text style={styles.label} testID='newsletterLabel'>Tick to receive Newsletter via email</Text>
         <Switch
           value={userData.newsletter}
           onValueChange={handleNewsLetterChange}
+          testID='newsletterSwitch'
         />
       </View>
       <View style={styles.separator} />
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangeUserDetails", { userDetails: userData, userEmail: auth().currentUser.email })}>
-        <Text style={styles.buttonText}>Change your details</Text>
-      </TouchableOpacity>
-      <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("ChangePassword")}>
-        <Text style={styles.buttonText}>Change Password</Text>
-      </TouchableOpacity>
+      <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={() => navigation.navigate("ChangeUserDetails", { userDetails: userData, userEmail: auth().currentUser.email })} testID='userDetailsButton'>
+        <Text style={styles.buttonText} testID='userDetailsButtonLabel'>Change your details</Text>
+      </AnimatedButton>
+      <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={() => navigation.navigate("ChangePassword")} testID='passwordButton'>
+        <Text style={styles.buttonText} testID='passwordButtonLabel'>Change Password</Text>
+      </AnimatedButton>
       {renderPTApplicationStatus()}
-      <TouchableOpacity style={styles.button} onPress={handleLogout}>
-        <Text style={styles.buttonText}>Logout</Text>
-      </TouchableOpacity>
+      
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
+        testId={'alert'}
         onClose={() => setAlertVisible(false)}
       />
     </ScrollView>
+    <View style={styles.logoutButtonContainer}>
+        <AnimatedButton style={styles.button} containerStyle={styles.buttonContainer} onPress={handleLogout}>
+          <Text style={styles.buttonText}>Logout</Text>
+        </AnimatedButton>
+      </View>
+  </View>
   );
 };
 

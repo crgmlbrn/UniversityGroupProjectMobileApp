@@ -1,13 +1,19 @@
-// Made by Didrik
-// Purpose: To create a Component to be used in the Change User Details Function of the app.
+/**
+ * File: ChangeUserDetailsForm.js
+ * Description: This is the ChangeUserDetailsForm.js File, purpose is to 
+ * create a Component to be used in the Change User Details Function of the app.
+ * Author: Didrik
+ */
+
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, TextInput, View, Text, Button, StyleSheet } from 'react-native';
+import { SafeAreaView, TextInput, View, Text, Button, StyleSheet, TouchableOpacity } from 'react-native';
 import styles from "../../styles/ChangeUserDetailsStyle";
 import { updateUserDetails } from '../../services/FirebaseDB';
 import { reauthenticateUser } from '../../services/FirebaseAuth';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../../components/CustomAlert';
 import Loading from '../../components/loading';
+import { raisinBlack } from '../../assests/colors';
 
 const ChangeUserDetails = ({route, navigation}) => {
   const {userDetails, userEmail} = route.params;
@@ -82,10 +88,10 @@ const ChangeUserDetails = ({route, navigation}) => {
   
     const handleSubmit = async () => {
       const newErrors = {
-         ...validate('email', email),
-         ...validate('weight', weight),
-         ...validate('height', height),
-         ...validate('password', password),
+        ...validate('email', email),
+        ...validate('weight', weight),
+        ...validate('height', height),
+        ...validate('password', password),
       };
 
       if (Object.keys(newErrors).length === 0){
@@ -125,58 +131,69 @@ const ChangeUserDetails = ({route, navigation}) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>Change Personal info</Text>
+      <Text style={styles.title} testID='userDetialsTitle'>Change Personal info</Text>
       <View style={styles.innerContainer}>
         <View style={styles.row}>
-          <Text style={styles.label}>Email Address </Text>
+          <Text style={styles.label} testID='emailLabel'>Email Address </Text>
           <TextInput
             style={styles.input}
             placeholder="Email"
+            placeholderTextColor={raisinBlack}
             value={email}
             onChangeText={setEmail}
             onBlur={() => handleBlur('email', email)}
             keyboardType="email-address"
+            testID='emailInput'
           />
         </View>
-        {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+        {errors.email && <Text style={styles.error} testID='emailError'>{errors.email}</Text>}
         <View style={styles.row}>
-          <Text style={styles.label}>Weight(kg) </Text>
+          <Text style={styles.label} testID='weightLabel'>Weight(kg) </Text>
           <TextInput
             style={styles.input}
             placeholder="Weight"
+            placeholderTextColor={raisinBlack}
             value={weight}
             onChangeText={setWeight}
             onBlur={() => handleBlur('weight', weight)}
             keyboardType="numeric"
+            testID='weightInput'
           />
         </View>
-        {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
+        {errors.weight && <Text style={styles.error} testID='weightError'>{errors.weight}</Text>}
         <View style={styles.row}>
-          <Text style={styles.label}>Height(cm) </Text>
+          <Text style={styles.label} testID='heightLabel'>Height(cm) </Text>
           <TextInput
             style={styles.input}
             placeholder="Height"
+            placeholderTextColor={raisinBlack}
             value={height}
             onChangeText={setHeight}
             onBlur={() => handleBlur('height', height)}
             keyboardType="numeric"
+            testID='heightInput'
           />
         </View>
-        {errors.height && <Text style={styles.error}>{errors.height}</Text>}
+        {errors.height && <Text style={styles.error} testID='heightError'>{errors.height}</Text>}
         <View style={styles.row}>
-          <Text style={styles.label}>Password </Text>
+          <Text style={styles.label} testID='passwordLabel'>Password </Text>
           <TextInput
             style={styles.input}
             placeholder="Password"
+            placeholderTextColor={raisinBlack}
             value={password}
             onChangeText={setPassword}
             onBlur={() => handleBlur('password', password)}
             secureTextEntry
+            testID='passwordInput'
           />
         </View>
-        {errors.password && <Text style={styles.error}>{errors.password}</Text>}
-        <Button title="Submit" onPress={handleSubmit} />
+        {errors.password && <Text style={styles.error} testID='passwordError'>{errors.password}</Text>}
+        
       </View>
+      <TouchableOpacity style={styles.button} onPress={handleSubmit} testID='submitButton'>
+          <Text style={styles.buttonText}testID='submitButtonLabel'>Change User Details</Text>
+      </TouchableOpacity>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
@@ -186,6 +203,7 @@ const ChangeUserDetails = ({route, navigation}) => {
             navigation.navigate("ViewAccount");
           }
         }}
+        testId={'alert'}
       />
     </SafeAreaView>
   );

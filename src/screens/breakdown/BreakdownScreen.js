@@ -1,13 +1,16 @@
-// Made by Oliver
-// Purpose:  is part of a larger application and provides an interface 
-// for viewing an activity breakdown, with the ability to navigate to a screen showing past workouts
+/**
+ * File: BreakdownScreen.js
+ * Description: This is the BreakdownScreen.js File, purpose is to provide an interface for viewing an activity breakdown, 
+ * with the ability to navigate to a screen showing past workouts
+ * Author: Ollie
+ */
+
 import React, { useState } from "react";
 import { Text, View, ScrollView, TouchableOpacity, Button } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import styles from "../../styles/BreakdownStyles";
 import ActivityBreakdown from "../../components/breakdown/ActivityBreakdown";
 import BreakdownBar from "../../components/breakdown/BreakdownBar";
-import BMIScale from "../../components/breakdown/BMI";
 
 
 const Breakdown = () => {
@@ -27,8 +30,6 @@ const Breakdown = () => {
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <Text style={styles.title}>breakdown</Text>
         {ActivityBreakdown()}
-        <View style={styles.spacing} />
-        <BMIScale />
         <View style={styles.spacing} />
 
       </ScrollView>

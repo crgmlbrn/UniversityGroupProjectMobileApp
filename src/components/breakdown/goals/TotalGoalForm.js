@@ -1,8 +1,14 @@
-// Created by Hal 180722370
-//Subcomponent to handle user input specifically for a 'number of visits' related goal.
+/**
+ * File: TotalGoalForm.js
+ * Description: This file contains the TotalGoalForm component, which handles user input specifically for a 'number of visits' related goal.
+ * Author: Hal 180722370
+ */
+
+
 import React, {useEffect} from 'react';
 import { View, Text, TextInput} from 'react-native';
 import GoalStyles from '../../../styles/GoalStyles'; 
+import { raisinBlack } from '../../../assests/colors';
 const TotalGoalForm = ({
   setTargetExercise,
   setTargetMetric,
@@ -46,6 +52,7 @@ const handleBlur = (field, value) => {
           onChangeText={setTargetValue}
           onBlur={() => handleBlur('targetValue', targetValue)}
           placeholder="Enter target value"
+          placeholderTextColor={raisinBlack}
           keyboardType="numeric"
         />
         {errors.targetValue && <Text style={GoalStyles.error}>{errors.targetValue}</Text>}

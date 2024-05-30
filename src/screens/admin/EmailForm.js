@@ -1,9 +1,17 @@
+/**
+ * File: EmailForm.js
+ * Description: This is the EmailForm.js File, purpose is to create an email form in the admin account where the admin can
+ * send a message to all the users of the app. 
+ * Author: Maulish
+ */
+
 import React, {useState} from 'react';
 import {View, Text, TextInput, TouchableOpacity, ScrollView} from 'react-native';
 import sendEmail from '../../services/SendEmail';
 import {fetchUsers} from '../../services/FirebaseAdmin';
 import CustomAlert from '../../components/CustomAlert';
 import styles from '../../styles/EmailFormStyles';
+import { raisinBlack } from '../../assests/colors';
 
 const EmailForm = ({navigation}) => {
   const [subject, setSubject] = useState('');
@@ -70,34 +78,39 @@ const EmailForm = ({navigation}) => {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
-      <Text style={styles.title}>SEND EMAIL</Text>
+      <Text style={styles.title} testID='emailTitle'>SEND EMAIL</Text>
       <View style={styles.separator} />
-      <Text style={styles.label}>Subject:</Text>
+      <Text style={styles.label} testID='subjectTitle'>Subject:</Text>
       <TextInput
         style={[styles.input, errors.subject && styles.inputError]}
         value={subject}
         onChangeText={setSubject}
         placeholder="Enter subject"
+        placeholderTextColor={raisinBlack}
         onBlur={() => handleBlur('subject', subject)}
+        testID='subjectInput'
       />
-      {errors.subject && <Text style={styles.error}>{errors.subject}</Text>}
+      {errors.subject && <Text style={styles.error} testID='subjectError'>{errors.subject}</Text>}
       <View style={styles.separator} />
-      <Text style={styles.label}>Message:</Text>
+      <Text style={styles.label} testID='messageTitle'>Message:</Text>
       <TextInput
         style={[styles.textArea, errors.message && styles.inputError]}
         value={message}
         onChangeText={setMessage}
         placeholder="Enter message"
+        placeholderTextColor={raisinBlack}
         multiline
         onBlur={() => handleBlur('message', message)}
+        testID='messageInput'
       />
-      {errors.message && <Text style={styles.error}>{errors.message}</Text>}
-      <TouchableOpacity style={styles.button} onPress={handleSendEmail}>
-        <Text style={styles.buttonText}>Send Email to All Users</Text>
+      {errors.message && <Text style={styles.error} testID='messageError'>{errors.message}</Text>}
+      <TouchableOpacity style={styles.button} onPress={handleSendEmail} testID='submitButton'>
+        <Text style={styles.buttonText} testID='submitButtonLabel'>Send Email to All Users</Text>
       </TouchableOpacity>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
+        testId={'alert'}
         onClose={() => {
           setAlertVisible(false);
           navigation.navigate("AdminControls")

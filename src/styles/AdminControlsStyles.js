@@ -1,3 +1,9 @@
+/**
+ * File: AdminControlStyles.js
+ * Description: This is the AdminControlStyles.js File, Purpose is to create the styling for the admin controls.
+ * Author: Ollie
+ */
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,
@@ -42,6 +48,7 @@ const styles = StyleSheet.create({
         backgroundColor: sandyBrown,
         paddingVertical: 10,
         paddingHorizontal: 20,
+        width: 200, // Set a fixed width for all buttons
         borderRadius: 25,
         borderColor: raisinBlack,
         borderWidth: 1,

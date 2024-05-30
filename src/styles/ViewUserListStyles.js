@@ -1,3 +1,10 @@
+/**
+ * File: ViewUserListStyles.js
+ * Description: This is the ViewUserListStyles.js File, Purpose is to create the styling for the View 
+ * User List. 
+ * Author: Ollie
+ */
+
 import { StyleSheet } from 'react-native';
 import {
     raisinBlack,

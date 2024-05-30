@@ -1,3 +1,9 @@
+/**
+ * File: excerciseList.js
+ * Description: This is the excerciseList.js File, purpose is to display and change the exercise list for the user.
+ * Author: Craig & Hal
+ */
+
 import React from "react";
 import { View, Alert, TouchableOpacity, ScrollView} from "react-native";
 import ResistanceExercise from './restisanceExercise.js';
@@ -31,6 +37,7 @@ const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleB
                 if (exercise.type == 'cardio'){
                   return <View style = {{marginBottom: 10}}>
                     <CardioExercise 
+                      key={index}
                       num={index} 
                       exercise={exercise}
                       handleRemoveExercise = {() => handleRemoveExercise(index)}
@@ -43,7 +50,8 @@ const ExerciseList = ({exerciseList, setExerciseList, errors, setErrors, handleB
                 else {
                   return <View style = {{marginBottom: 10}}>
                     <ResistanceExercise 
-                      num={index} 
+                      key={index} 
+                      num={index}
                       exercise={exercise} 
                       updateExercise={(updatedExercise) => updateExercise(index, updatedExercise)} 
                       handleRemoveExercise = {() => handleRemoveExercise(index)}
