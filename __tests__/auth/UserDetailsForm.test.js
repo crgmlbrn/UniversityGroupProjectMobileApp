@@ -379,4 +379,92 @@ describe('UserDetailsForm tests', ()=>{
                 });
             });
         });
+
+        it('renders CustomAlert and message for valid input correctly', async () => {
+            const navigateMock = jest.fn();
+            const { getByTestId, getByPlaceholderText } = render(
+                <UserDetailsForm navigation={{ navigate: navigateMock }} />
+            );
+
+            const nameInput = getByTestId('nameInput');
+            const heightInput = getByTestId('heightInput');
+            const weightInput = getByTestId('weightInput');
+            const newsletterSwitch = getByTestId('newsletterSwitch');
+            const submitButton = getByTestId('submitButton');
+
+            fireEvent.changeText(nameInput, 'Valid Name');
+            fireEvent.changeText(heightInput, '180');
+            fireEvent.changeText(weightInput, '75');
+
+            fireEvent(newsletterSwitch, 'valueChange', true);
+
+            fireEvent.press(submitButton);
+
+            await waitFor(() => {
+                expect(saveDetailsToDB).toHaveBeenCalledWith('12345', {
+                    name: 'Valid Name',
+                    height: '180',
+                    weight: '75',
+                    newsletter: true,
+                    appliedForPT: false,
+                });
+                const alert = getByTestId('alert');
+                const alertLabel = getByTestId('alertLabel');
+                const alertButton = getByTestId('alertButton');
+                const alertButtonLabel = getByTestId('alertButtonLabel');
+
+                expect(alert).toBeTruthy();
+                expect(alertLabel).toBeTruthy();
+                expect(alertLabel.props.children).toBe('User details saved successfully');
+                expect(alertButton).toBeTruthy();
+                expect(alertButtonLabel).toBeTruthy();
+                expect(alertButtonLabel.props.children).toBe('OK');
+
+                fireEvent.press(alertButton);
+
+                expect(navigateMock).toHaveBeenCalledWith('MainTab');
+            });
+        });
+
+        it('renders CustomAlert and message for error correctly', async () => {
+            const errorMessage = 'Error saving user details';
+            saveDetailsToDB.mockRejectedValue(new Error(errorMessage));
+            
+            const navigateMock = jest.fn();
+            const { getByTestId, getByPlaceholderText } = render(
+                <UserDetailsForm navigation={{ navigate: navigateMock }} />
+            );
+
+            const nameInput = getByTestId('nameInput');
+            const heightInput = getByTestId('heightInput');
+            const weightInput = getByTestId('weightInput');
+            const newsletterSwitch = getByTestId('newsletterSwitch');
+            const submitButton = getByTestId('submitButton');
+
+            fireEvent.changeText(nameInput, 'Valid Name');
+            fireEvent.changeText(heightInput, '180');
+            fireEvent.changeText(weightInput, '75');
+
+            fireEvent(newsletterSwitch, 'valueChange', true);
+
+            fireEvent.press(submitButton);
+
+            await waitFor(() => {
+                const alert = getByTestId('alert');
+                const alertLabel = getByTestId('alertLabel');
+                const alertButton = getByTestId('alertButton');
+                const alertButtonLabel = getByTestId('alertButtonLabel');
+
+                expect(alert).toBeTruthy();
+                expect(alertLabel).toBeTruthy();
+                expect(alertLabel.props.children).toBe(errorMessage);
+                expect(alertButton).toBeTruthy();
+                expect(alertButtonLabel).toBeTruthy();
+                expect(alertButtonLabel.props.children).toBe('OK');
+
+                fireEvent.press(alertButton);
+
+                expect(navigateMock).not.toHaveBeenCalled();
+            });
+        });
 });
