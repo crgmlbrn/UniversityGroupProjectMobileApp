@@ -147,5 +147,111 @@ describe('AdminControls tests', ()=>{
         
       });
 
+      it('navigates to ViewUserList from pressing userListButtonLabel', async () => {
+        const userDetails = {
+        name: 'Test User',
+        email: 'test@example.com',
+        role: 'admin',
+        };
+        mockAuth();        
+        fetchUserDetails.mockResolvedValue(userDetails);
+        const navigateMock = jest.fn();
+    
+        const { getByTestId, getByText, queryByTestId, findByTestId } = render(
+            <AdminControls navigation={{ navigate: navigateMock }} />
+        );
 
+        await waitFor(() => {
+            expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+          });
+
+        
+        await waitFor( () => {
+            const userListButton = getByTestId('userListButton')
+            fireEvent.press(userListButton);
+            expect(navigateMock).toHaveBeenCalledWith('ViewUserList');
+        })
+        
+      });
+
+      it('navigates to SignUp from pressing newAdminButton', async () => {
+        const userDetails = {
+        name: 'Test User',
+        email: 'test@example.com',
+        role: 'admin',
+        };
+        mockAuth();        
+        fetchUserDetails.mockResolvedValue(userDetails);
+        const navigateMock = jest.fn();
+    
+        const { getByTestId, getByText, queryByTestId, findByTestId } = render(
+            <AdminControls navigation={{ navigate: navigateMock }} />
+        );
+
+        await waitFor(() => {
+            expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+          });
+
+        
+        await waitFor( () => {
+            const newAdminButton = getByTestId('newAdminButton')
+            fireEvent.press(newAdminButton);
+            expect(navigateMock).toHaveBeenCalledWith('SignUp', {isAdminSignup: true});
+        })
+        
+      });
+
+      it('navigates to ChangePassword from pressing changePasswordButton', async () => {
+        const userDetails = {
+        name: 'Test User',
+        email: 'test@example.com',
+        role: 'admin',
+        };
+        mockAuth();        
+        fetchUserDetails.mockResolvedValue(userDetails);
+        const navigateMock = jest.fn();
+    
+        const { getByTestId, getByText, queryByTestId, findByTestId } = render(
+            <AdminControls navigation={{ navigate: navigateMock }} />
+        );
+
+        await waitFor(() => {
+            expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+          });
+
+        
+        await waitFor( () => {
+            const changePasswordButton = getByTestId('changePasswordButton')
+            fireEvent.press(changePasswordButton);
+            expect(navigateMock).toHaveBeenCalledWith('ChangePassword');
+        })
+        
+      });
+
+      it('navigates to EmailForm from pressing emailButton', async () => {
+        const userDetails = {
+        name: 'Test User',
+        email: 'test@example.com',
+        role: 'admin',
+        };
+        mockAuth();        
+        fetchUserDetails.mockResolvedValue(userDetails);
+        const navigateMock = jest.fn();
+    
+        const { getByTestId, getByText, queryByTestId, findByTestId } = render(
+            <AdminControls navigation={{ navigate: navigateMock }} />
+        );
+
+        await waitFor(() => {
+            expect(fetchUserDetails).toHaveBeenCalledWith('12345');
+          });
+
+        
+        await waitFor( () => {
+            const emailButton = getByTestId('emailButton')
+            fireEvent.press(emailButton);
+            expect(navigateMock).toHaveBeenCalledWith('EmailForm');
+        })
+        
+      });
 });
