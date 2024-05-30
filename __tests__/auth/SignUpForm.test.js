@@ -77,4 +77,217 @@ describe('SignUpForm tests', ()=>{
           expect(emailError.props.children).toBe('Email is required');
         });
     });
-})
+  it('validates email field with invalid input (no @ or . phrase)', async () => {
+    const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+    
+    const emailInput = getByTestId('emailInput');
+    const signUpButton = getByTestId('signUpButton');
+
+    fireEvent.changeText(emailInput, 'invalid-email');
+    fireEvent.press(signUpButton);
+
+    await waitFor(() => {
+        const emailError = getByTestId('emailError');
+        expect(emailError).toBeTruthy();
+        expect(emailError.props.children).toBe('Invalid email address');
+        });
+    });
+    it('validates email field with invalid input (with no . phrase)', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(emailInput, 'valid-email@invalid-address');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Invalid email address');
+            });
+        });
+    it('validates email field with invalid input (with short . phrase)', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(emailInput, 'valid-email@invalidAddress.f');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Invalid email address');
+            });
+        });
+    it('validates email field with invalid input (with . phrase with invalid chars)', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(emailInput, 'valid-email@invalid*address.com');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Invalid email address');
+            });
+        });
+    it('validates email field with invalid input (with invalid first phrase)', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(emailInput, 'invalid*&email@validAddress.com');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const emailError = getByTestId('emailError');
+            expect(emailError).toBeTruthy();
+            expect(emailError.props.children).toBe('Invalid email address');
+            });
+        });
+    it('validates email field with valid input', async () => {
+        const { getByPlaceholderText, getByTestId, getByText, queryByTestId } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const emailInput = getByTestId('emailInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(emailInput, 'validEmail@validAddress.com');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            expect(queryByTestId('emailError')).toBeNull();
+            });
+        });
+
+    it('validates password field without input', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(passwordInput, '');
+        fireEvent.press(signUpButton);
+
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password is required');
+            });
+        });
+
+    it('validates password field with invalid input 5 characters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(passwordInput, 'inval');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must be at least 6 characters');
+            });
+        });
+
+    it('validates password field with invalid input equal to 6 characters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(passwordInput, 'invali');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one uppercase letter');
+            });
+        });
+
+    it('validates password field with invalid input no lowercase letters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(passwordInput, 'INVALID-PASSWORD1');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one lowercase letter');
+            });
+        });
+
+    it('validates password field with invalid input no numbers', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(passwordInput, 'Invalid-password');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one number');
+            });
+        });
+        
+    it('validates password field with invalid input no special characters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(passwordInput, 'invalidPassword1');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one special character');
+            });
+        });
+
+    it('validates password field with invalid input no uppercase letters', async () => {
+        const { getByPlaceholderText, getByTestId, getByText } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(passwordInput, 'invalid-password1');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            const passwordError = getByTestId('passwordError');
+            expect(passwordError).toBeTruthy();
+            expect(passwordError.props.children).toBe('Password must contain at least one uppercase letter');
+            });
+        });
+    it('validates password field with valid input', async () => {
+        const { getByPlaceholderText, getByTestId, getByText, queryByTestId } = render(<SignUpForm navigation={{ navigate: jest.fn() }} route={{ params: { isAdminSignup: false } }} />);
+        
+        const passwordInput = getByTestId('passwordInput');
+        const signUpButton = getByTestId('signUpButton');
+    
+        fireEvent.changeText(passwordInput, 'Valid!Password1');
+        fireEvent.press(signUpButton);
+    
+        await waitFor(() => {
+            expect(queryByTestId('passwordError')).toBeNull();
+            });
+});
+});
