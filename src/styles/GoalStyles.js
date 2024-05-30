@@ -99,7 +99,7 @@ const GoalStyles = StyleSheet.create({
   },
   input: {
     height: 40,
-    width: '100%',
+    width: '71%',
     borderColor: '#FFA500',
     borderWidth: 1,
     borderRadius: 10,
