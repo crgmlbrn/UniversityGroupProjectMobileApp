@@ -6,7 +6,7 @@
 import React, {useRef} from "react";
 import { captureRef } from 'react-native-view-shot';
 import Share from 'react-native-share';
-import { View, Text, Button, Button } from "react-native";
+import { View, Text, Button } from "react-native";
 import { styles } from "../../styles/PastWorkoutStyles";
 import ViewExerciseList from "./ViewExerciseList";
 
