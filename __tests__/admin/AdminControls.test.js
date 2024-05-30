@@ -31,5 +31,51 @@ jest.mock('@react-native-firebase/auth', () => ({
   };
 
 describe('AdminControls tests', ()=>{
-
+    it('renders correctly with user details', async () => {
+        const userDetails = {
+          name: 'Test User',
+          email: 'test@example.com',
+          role: 'admin',
+        };
+        mockAuth();
+        fetchUserDetails.mockResolvedValue(userDetails);
+    
+        const { getByTestId, getByText, queryByTestId } = render(<AdminControls navigation={{ navigate: jest.fn() }} />);
+    
+        await waitFor(() => {
+          expect(getByTestId('adminTitle')).toBeTruthy();
+          expect(getByTestId('userName').props.children).toBe('Test User');
+          expect(getByTestId('userEmail').props.children).toBe('test@example.com');
+          expect(getByTestId('userRole').props.children).toBe('admin');
+    
+          expect(getByTestId('userListButton')).toBeTruthy();
+          expect(getByTestId('userListButtonLabel').props.children).toBe('View User List');
+    
+          expect(getByTestId('newAdminButton')).toBeTruthy();
+          expect(getByTestId('newAdminButtonLabel').props.children).toBe('Add New Admin');
+    
+          expect(getByTestId('changePasswordButton')).toBeTruthy();
+          expect(getByTestId('changePasswordButtonLabel').props.children).toBe('Change Password');
+    
+          expect(getByTestId('emailButton')).toBeTruthy();
+          expect(getByTestId('emailButtonLabel').props.children).toBe('Send Emails');
+    
+          expect(getByTestId('logoutButton')).toBeTruthy();
+          expect(getByTestId('logoutButtonLabel').props.children).toBe('Logout');
+    
+          expect(queryByTestId('alert')).toBeNull();
+        });
+      });
+    
+      it('renders correctly when user data is not available', async () => {
+        mockAuth();
+        fetchUserDetails.mockResolvedValue(null);
+    
+        const { getByTestId, getByText } = render(<AdminControls navigation={{ navigate: jest.fn() }} />);
+    
+        await waitFor(() => {
+          expect(getByTestId('adminTitle')).toBeTruthy();
+          expect(getByText('No user data available.')).toBeTruthy();
+        });
+      });
 });
