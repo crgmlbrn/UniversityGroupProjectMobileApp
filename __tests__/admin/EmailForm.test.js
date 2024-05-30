@@ -50,4 +50,36 @@ describe('EmailForm tests', ()=>{
         expect(getByPlaceholderText('Enter subject')).toBeTruthy();
         expect(getByPlaceholderText('Enter message')).toBeTruthy();
       });
+
+      const validationCases = [
+        { field: 'subject', value: '', expectedError: 'Subject cannot be empty' },
+        { field: 'subject', value: 'testSubject', expectedError: null },
+
+        { field: 'message', value: '', expectedError: 'Message cannot be empty' },
+        { field: 'message', value: 'testMessage', expectedError: null },
+    ];
+
+    test.each(validationCases)(
+        'validates $field field with value "$value"',
+        async ({ field, value, expectedError }) => {
+            const { getByPlaceholderText, getByTestId, queryByTestId } = render(<EmailForm navigation={{ navigate: jest.fn() }} />);
+            const input = getByTestId(`${field}Input`);
+            const loginButton = getByTestId('submitButton');
+
+            fireEvent.changeText(input, value);
+            fireEvent.press(loginButton);
+
+            if (expectedError) {
+                await waitFor(() => {
+                    const errorText = getByTestId(`${field}Error`);
+                    expect(errorText).toBeTruthy();
+                    expect(errorText.props.children).toBe(expectedError);
+                });
+            } else {
+                await waitFor(() => {
+                    expect(queryByTestId(`${field}Error`)).toBeNull();
+                });
+            }
+        }
+    );
 });
