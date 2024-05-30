@@ -133,7 +133,7 @@ const GoalStyles = StyleSheet.create({
       },
       button: { // Submit button for input form
         backgroundColor: sandyBrown, // Orange submit button
-        borderRadius: 10,
+        borderRadius: 25,
         paddingVertical: 10,
         paddingHorizontal: 20,
         marginTop: 50,
