@@ -29,7 +29,7 @@ describe('PTDetailsForm tests', ()=>{
         expect(ptTitle.props.children).toBe('Enter Details');
         
         expect(getByTestId('locationInput')).toBeTruthy();
-        expect(getByTestId('specialtyInput')).toBeTruthy();
+        expect(getByTestId('specialityInput')).toBeTruthy();
         expect(getByTestId('descriptionInput')).toBeTruthy();
         expect(getByPlaceholderText('Location (City)')).toBeTruthy();
         expect(getByPlaceholderText('Speciality')).toBeTruthy();
@@ -41,8 +41,44 @@ describe('PTDetailsForm tests', ()=>{
         expect(submitButtonLabel.props.children).toBe('Submit');
         
         expect(queryByTestId('locationError')).toBeNull();
-        expect(queryByTestId('specialtyError')).toBeNull();
+        expect(queryByTestId('specialityError')).toBeNull();
         expect(queryByTestId('descriptionError')).toBeNull();
         expect(queryByTestId('alert')).toBeNull();
     });
+
+    const validationCases = [
+        { field: 'location', value: '', expectedError: 'Location is required' },
+        { field: 'location', value: 'validLocation', expectedError: null },
+
+        { field: 'speciality', value: '', expectedError: 'Speciality is required' },
+        { field: 'speciality', value: 'validSpecialty', expectedError: null },
+      
+        { field: 'description', value: '', expectedError: 'Description is required' },
+        { field: 'description', value: 'validDescription', expectedError: null },
+        ];
+        
+        test.each(validationCases)(
+        'validates $field field with value "$value"',
+        async ({ field, value, expectedError }) => {
+            const { getByTestId, queryByTestId } = render(
+                <TrainerDetailsForm navigation={{ navigate: jest.fn() }} />);
+            const input = getByTestId(`${field}Input`);
+            const submitButton = getByTestId('submitButton');
+        
+            fireEvent.changeText(input, value);
+            fireEvent.press(submitButton);
+        
+            if (expectedError) {
+            await waitFor(() => {
+                const errorText = getByTestId(`${field}Error`);
+                expect(errorText).toBeTruthy();
+                expect(errorText.props.children).toBe(expectedError);
+            });
+            } else {
+            await waitFor(() => {
+                expect(queryByTestId(`${field}Error`)).toBeNull();
+            });
+            }
+        }
+        );
 });

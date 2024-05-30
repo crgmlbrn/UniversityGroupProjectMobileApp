@@ -89,10 +89,10 @@ const TrainerDetailsForm = ({navigation}) => {
           onChangeText={setSpeciality}
           placeholderTextColor="#808080"
           style={[styles.input, errors.speciality && styles.inputError]}
-          testID='specialtyInput'
+          testID='specialityInput'
         />
         {errors.speciality && (
-          <Text style={styles.error} testID='specialtyError'>{errors.speciality}</Text>
+          <Text style={styles.error} testID='specialityError'>{errors.speciality}</Text>
         )}
         <TextInput
           placeholder="Description"
