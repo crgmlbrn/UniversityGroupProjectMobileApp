@@ -185,6 +185,34 @@ describe('UserDetailsForm tests', ()=>{
           });
       });
 
+      it('validates height field with valid input (small number)', async () => {
+        const { getByTestId, queryByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const heightInput = getByTestId('heightInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(heightInput, '0.1');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            expect(queryByTestId('heightError')).toBeNull();
+          });
+      });
+
+      it('validates height field with valid input (large number)', async () => {
+        const { getByTestId, queryByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const heightInput = getByTestId('heightInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(heightInput, '200');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            expect(queryByTestId('heightError')).toBeNull();
+          });
+      });
+
       it('validates weight field without input', async () => {
         const { getByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
         
@@ -262,6 +290,34 @@ describe('UserDetailsForm tests', ()=>{
             const weightError = getByTestId('weightError');
             expect(weightError).toBeTruthy();
             expect(weightError.props.children).toBe('Weight should be a positive number');
+          });
+      });
+
+      it('validates weight field with valid input (small number)', async () => {
+        const { getByTestId, queryByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const weightInput = getByTestId('weightInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(weightInput, '0.1');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            expect(queryByTestId('weightError')).toBeNull();
+          });
+      });
+
+      it('validates weight field with valid input (large number)', async () => {
+        const { getByTestId, queryByTestId} = render(<UserDetailsForm navigation={{ navigate: jest.fn() }} />);
+        
+        const weightInput = getByTestId('weightInput');
+        const submitButton = getByTestId('submitButton');
+
+        fireEvent.changeText(weightInput, '200');
+        fireEvent.press(submitButton);
+
+        await waitFor(() => {
+            expect(queryByTestId('weightError')).toBeNull();
           });
       });
 });
