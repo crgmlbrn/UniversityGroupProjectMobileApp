@@ -159,6 +159,85 @@ describe('ChangePasswordForm tests', ()=>{
                     expect(navigateMock).toHaveBeenCalledWith('ViewAccount');
                 });
             });
+
+            it('renders CustomAlert and message for valid input correctly without reauthentication', async () => {
+                const reauthenticateUserMock = jest.fn().mockResolvedValue(false);
+                reauthenticateUser.mockImplementation(reauthenticateUserMock);
+                const navigateMock = jest.fn();
+                const { getByTestId, getByPlaceholderText, queryByTestId, findByTestId } = render(
+                    <ChangePassword navigation={{ navigate: navigateMock}} />
+                );
+            
+                const currentPasswordInput = getByTestId('currentPasswordInput');
+                const newPasswordInput = getByTestId('newPasswordInput');
+                const confirmNewPasswordInput = getByTestId('confirmNewPasswordInput');
+                const submitButton = getByTestId('submitButton');
+            
+                fireEvent.changeText(currentPasswordInput, 'ValidPassword');
+                fireEvent.changeText(newPasswordInput, 'Valid!Password1');
+                fireEvent.changeText(confirmNewPasswordInput, 'Valid!Password1');
+            
+            
+                fireEvent.press(submitButton);
+            
+                await waitFor(async () => {
+                    const alert = await findByTestId('alert');
+                    const alertLabel = getByTestId('alertLabel');
+                    const alertButton = getByTestId('alertButton');
+                    const alertButtonLabel = getByTestId('alertButtonLabel');
+            
+                    expect(alert).toBeTruthy();
+                    expect(alertLabel).toBeTruthy();
+                    expect(alertLabel.props.children).toBe('Failed to check current password. Try again.');
+                    expect(alertButton).toBeTruthy();
+                    expect(alertButtonLabel).toBeTruthy();
+                    expect(alertButtonLabel.props.children).toBe('OK');
+            
+                    fireEvent.press(alertButton);
+            
+                    expect(navigateMock).not.toHaveBeenCalled();
+                });
+            });
+
+            it('renders CustomAlert and message for valid input correctly with errors', async () => {
+                const reauthenticateUserMock = jest.fn().mockResolvedValue(true);
+                reauthenticateUser.mockImplementation(reauthenticateUserMock);
+                updatePassword.mockRejectedValue(new Error());
+                const navigateMock = jest.fn();
+                const { getByTestId, findByTestId } = render(
+                    <ChangePassword navigation={{ navigate: navigateMock}} />
+                );
+            
+                const currentPasswordInput = getByTestId('currentPasswordInput');
+                const newPasswordInput = getByTestId('newPasswordInput');
+                const confirmNewPasswordInput = getByTestId('confirmNewPasswordInput');
+                const submitButton = getByTestId('submitButton');
+            
+                fireEvent.changeText(currentPasswordInput, 'ValidPassword');
+                fireEvent.changeText(newPasswordInput, 'Valid!Password1');
+                fireEvent.changeText(confirmNewPasswordInput, 'Valid!Password1');
+            
+            
+                fireEvent.press(submitButton);
+            
+                await waitFor(async () => {
+                    const alert = await findByTestId('alert');
+                    const alertLabel = getByTestId('alertLabel');
+                    const alertButton = getByTestId('alertButton');
+                    const alertButtonLabel = getByTestId('alertButtonLabel');
+            
+                    expect(alert).toBeTruthy();
+                    expect(alertLabel).toBeTruthy();
+                    expect(alertLabel.props.children).toBe('Failed to update password');
+                    expect(alertButton).toBeTruthy();
+                    expect(alertButtonLabel).toBeTruthy();
+                    expect(alertButtonLabel.props.children).toBe('OK');
+            
+                    fireEvent.press(alertButton);
+            
+                    expect(navigateMock).not.toHaveBeenCalled();
+                });
+            });
         
 
 });
