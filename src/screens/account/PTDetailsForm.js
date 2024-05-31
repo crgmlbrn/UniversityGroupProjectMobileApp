@@ -19,7 +19,9 @@ import auth from '@react-native-firebase/auth';
 import { savePersonalTrainerDetails } from '../../services/FirebaseDB';
 import { raisinBlack } from '../../assests/colors';
 
+// Component to handle personal trainer details form
 const TrainerDetailsForm = ({navigation}) => {
+  // State variables for form inputs, errors, and alert messages
   const [location, setLocation] = useState('');
   const [speciality, setSpeciality] = useState('');
   const [description, setDescription] = useState('');
@@ -27,6 +29,7 @@ const TrainerDetailsForm = ({navigation}) => {
   const [alertMessage, setAlertMessage] = useState('');
   const [alertVisible, setAlertVisible] = useState(false);
 
+  // Function to validate form inputs
   const validate = () => {
     const newErrors = {};
     if (!location.trim()) {
@@ -41,9 +44,11 @@ const TrainerDetailsForm = ({navigation}) => {
     return newErrors;
   };
 
+  // Function to handle form submission
   const handleSubmit = async () => {
     const newErrors = validate();
     if (Object.keys(newErrors).length === 0) {
+      // Create an object with trainer details
       try {
         const trainerDetails = {
           location,
@@ -52,9 +57,11 @@ const TrainerDetailsForm = ({navigation}) => {
           appliedForPT: true,
         };
 
+        // Get the current authenticated user
         const currentUser = auth().currentUser;
 
         if (currentUser) {
+          // Save trainer details to the database
           await savePersonalTrainerDetails(currentUser.uid, trainerDetails);
           setAlertMessage(
             'Your details have been submitted for review. If approved, all your templates will be immediately published.',

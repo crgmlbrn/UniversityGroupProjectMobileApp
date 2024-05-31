@@ -15,8 +15,12 @@ import CustomAlert from '../../components/CustomAlert';
 import Loading from '../../components/loading';
 import { raisinBlack } from '../../assests/colors';
 
-const ChangeUserDetails = ({route, navigation}) => {
+// Component to handle user details change
+const ChangeUserDetails = ({route, navigation}) => { 
+  // Destructure route parameters to get userDetails and userEmail
   const {userDetails, userEmail} = route.params;
+
+  // State variables for input fields, errors, alerts, and loading state
   const [email, setEmail] = useState('');
   const [weight, setWeight] = useState('');
   const [height, setHeight] = useState('');
@@ -26,6 +30,7 @@ const ChangeUserDetails = ({route, navigation}) => {
   const [alertMessage, setAlertMessage] = useState('');
   const [loading, setLoading] = useState(true);
 
+  // useEffect to set initial values from route params and stop loading
   useEffect(()=>{
     setEmail(userEmail);
     setHeight(userDetails.height);
@@ -33,9 +38,11 @@ const ChangeUserDetails = ({route, navigation}) => {
     setLoading(false);
   }, [])
 
-
+  // Function to validate input fields
   const validate = (field, value) => {
     const newErrors = { ...errors };
+
+    // Switch case to handle validation for each field
     switch (field) {
       
       case 'email':
@@ -80,20 +87,23 @@ const ChangeUserDetails = ({route, navigation}) => {
     return newErrors;
   };
 
+    // Handle blur event for input fields to validate them
     const handleBlur = (field, value) => {
       validate(field, value);
     };
 
 
-  
+    // Function to handle the form submission
     const handleSubmit = async () => {
+      // Validate all fields before proceeding
       const newErrors = {
         ...validate('email', email),
         ...validate('weight', weight),
         ...validate('height', height),
         ...validate('password', password),
       };
-
+      
+      // If no errors, proceed to reauthenticate and update user details
       if (Object.keys(newErrors).length === 0){
       try {
         const currentUser = auth().currentUser;
@@ -122,6 +132,7 @@ const ChangeUserDetails = ({route, navigation}) => {
     }
     };
   
+    // If loading, display loading component
     if (loading) {
       return (
         <Loading />

@@ -1,6 +1,7 @@
 /**
  * File: GoalForm.js
- * Description: This file contains the GoalForm component, which serves as a form for users to input goals. Different inputs are required based on the type of goal, and all inputs are validated.
+ * Description: This file contains the GoalForm component, which serves as a form for users to input goals. 
+ * Different inputs are required based on the type of goal, and all inputs are validated.
  * Author: Hal 180722370
  * 
  */
@@ -16,7 +17,9 @@ import auth from '@react-native-firebase/auth';
 import {addGoal} from '../../../services/FirebaseDB';
 import { raisinBlack } from '../../../assests/colors';
 
+// GoalForm component receives navigation prop
 const GoalForm = ({navigation}) => {
+  // State variables for form fields and error messages
   const [title, setTitle] = useState('');
   const [endDate, setEndDate] = useState('');
   const [targetExerciseType, setTargetExerciseType] = useState('');
@@ -25,6 +28,7 @@ const GoalForm = ({navigation}) => {
   const [targetValue, setTargetValue] = useState('');
   const [errors, setErrors] = useState({});
 
+  // Function to validate form fields
   const validate = (field, value) => {
     const newErrors = {...errors};
 
@@ -86,11 +90,14 @@ const GoalForm = ({navigation}) => {
     return newErrors;
   };
 
+  // Function to handle field blur event for validation
   const handleBlur = (field, value) => {
     validate(field, value);
   };
 
+  // Function to handle form submission
   const handleSubmit = async () => {
+    // Validate all fields before submission
     const newErrors = {
       ...validate('title', title),
       ...validate('endDate', endDate),
@@ -101,6 +108,7 @@ const GoalForm = ({navigation}) => {
     };
 
     if (Object.keys(newErrors).length === 0) {
+      // If no validation errors, proceed with form submission
       try {
         const newGoal = {
           title,
@@ -115,25 +123,25 @@ const GoalForm = ({navigation}) => {
 
         const currentUser = auth().currentUser;
         if (currentUser) {
-          await addGoal(currentUser.uid, newGoal);
-          Alert.alert('Success', 'Goal added successfully');
-          navigation.navigate('ViewGoals');
+          await addGoal(currentUser.uid, newGoal); // Add goal to Firebase
+          Alert.alert('Success', 'Goal added successfully'); // Show success alert
+          navigation.navigate('ViewGoals'); // Navigate to ViewGoals screen
           console.log(newGoal);
         } else {
           throw new Error('No user is currently logged in');
         }
       } catch (error) {
         console.error('Error adding goal:', error);
-        Alert.alert('Error', error.message);
+        Alert.alert('Error', error.message); // Show error alert
       }
     } else {
-      setErrors(newErrors);
+      setErrors(newErrors); // Set validation errors
       console.log('Validation errors:', newErrors);
     }
   };
 
   return (
-    
+    // Form container
     <View style={GoalStyles.container}>
         <Text style={GoalStyles.cardTitle}>Input Form</Text>
         <Text style={GoalStyles.label}>Title:</Text>

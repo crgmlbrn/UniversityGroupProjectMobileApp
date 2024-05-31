@@ -1,3 +1,10 @@
+/**
+ * File: AnimatedButton.js
+ * Description: This is the AniamatedButton.js File, Purpose is to create an animation for the buttons in
+ * the app. 
+ * Author: Ollie
+ */
+
 import React, { useRef, useEffect } from 'react';
 import { TouchableOpacity } from 'react-native';
 import * as Animatable from 'react-native-animatable';

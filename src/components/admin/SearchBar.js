@@ -11,11 +11,15 @@ import { raisinBlack } from '../../assests/colors';
  */
 
 const SearchBar = ({ onSearch, onFilter }) => {
+    // State to store the search query
     const [query, setQuery] = useState('');
+
+    // Function to handle search action
     const handleSearch = () => {
         onSearch(query);
     };
 
+    // Function to handle filter action
     const handleFilter = () => {
         onFilter();
     };
