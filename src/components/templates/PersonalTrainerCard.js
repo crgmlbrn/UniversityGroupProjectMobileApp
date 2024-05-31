@@ -19,14 +19,15 @@ const PersonalTrainer = ({ navigation,  trainer }) => {
   const [templates, setTemplates] = useState([]);
   const [error, setError] = useState(null);
 
+  // loads templates for each trainer
   useFocusEffect(
     useCallback(() => {
       const loadTemplates = async () => {
         try {
           
           if (trainer) {
-            const fetchedTemplates = await fetchTemplates(trainer.id);
-            setTemplates(fetchedTemplates);
+            const fetchedTemplates = await fetchTemplates(trainer.id); // fetches the templates of the trainer from the database
+            setTemplates(fetchedTemplates); // set list of templates
             console.log("TEMPLATES RECEIVED: ", templates);
           } else {
             throw new Error('No Trainer selected');
@@ -35,7 +36,7 @@ const PersonalTrainer = ({ navigation,  trainer }) => {
           setError(err.message);
           console.error('Error loading templates:', err);
         } finally {
-          setLoading(false);
+          setLoading(false); // renders once data fetched, shows loading screen until then
         }
       };
 

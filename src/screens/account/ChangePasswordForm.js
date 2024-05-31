@@ -97,27 +97,21 @@ const ChangePassword = ({navigation}) => {
     };
     // If no errors, proceed to reauthenticate and change password
     if (Object.keys(newErrors).length === 0) {
-      const isReauthenticated = await reauthenticateUser(currentPassword);
+      const isReauthenticated = await reauthenticateUser(currentPassword); // reauthenticate user for safety check
       if (!isReauthenticated){
         setAlertMessage("Failed to check current password. Try again.")
         setAlertVisible(true);
       } else{
         try {
-          await updatePassword(newPassword);
+          await updatePassword(newPassword); // if reauthenticated, update password
           setAlertMessage('Password updated successfully');
-          setAlertVisible(true);
+          setAlertVisible(true); // alert the user
         } catch (error) {
           console.error('Error updating password:', error);
           setAlertMessage('Failed to update password');
           setAlertVisible(true);
         }
       };
-      // console.log(
-      //   'RECEIVED DATA: ',
-      //   currentPassword,
-      //   newPassword,
-      //   confirmNewPassword,
-      // );
     } else {
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);

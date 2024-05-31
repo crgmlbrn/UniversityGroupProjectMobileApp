@@ -17,19 +17,19 @@ const PersonalTrainerList = ({navigation}) => {
   const [trainers, setTrainers] = useState([]);
   const [loading, setLoading] = useState(true);
 
-
+  // fetches the list of personal trainer when navigated to the screen everytyime.
   useFocusEffect(
     useCallback(()=> {
       const fetchData = async () => {
         try {
-          const trainerList = await fetchPersonalTrainers();
-          setTrainers(trainerList);
+          const trainerList = await fetchPersonalTrainers(); // fetched data of personal trainers
+          setTrainers(trainerList); // sets list of trainers
           console.log(trainerList);
         } catch (error) {
           console.error('Error fetching personal trainers:', error);
           Alert.alert('Error', 'Failed to fetch personal trainers');
         } finally {
-          setLoading(false);
+          setLoading(false); // render once data received, loading screen unitl then
         }
       };
   

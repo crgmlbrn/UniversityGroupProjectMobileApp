@@ -20,21 +20,23 @@ const ViewGoals = ({navigation}) => {
   const [goals, setGoals] = useState([]);
   const [loading, setLoading] = useState(true);
 
+
+  // fucntion to fetch goals from database everytime a user navigates to this screen
   useFocusEffect(
     useCallback(() => {
       const getGoals = async () => {
         try {
           const currentUser = auth().currentUser;
           if (currentUser) {
-            const userGoals = await fetchGoals(currentUser.uid);
-            setGoals(userGoals);
+            const userGoals = await fetchGoals(currentUser.uid); // fetches goals from user's doc in database
+            setGoals(userGoals); // set list of goals
           } else {
             throw new Error('No user is currently logged in');
           }
         } catch (error) {
           console.error('Error fetching goals:', error);
-        } finally {
-          setLoading(false);
+        } finally { 
+          setLoading(false); // render loading screen until data is fetched, set to false once data received
         }
       };
 

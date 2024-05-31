@@ -18,13 +18,15 @@ const TemplateDetails = ({route, navigation}) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
+
+  // funciton to save a template published by PT to a user's templates
   const handleFollow = async () => {
     try {
       const currentUser = auth().currentUser;
       if (currentUser) {
-        await addTemplateToUser(currentUser.uid, template);
+        await addTemplateToUser(currentUser.uid, template); // function to add template to user
         setAlertMessage('Template added successfully');
-        setAlertVisible(true);
+        setAlertVisible(true); // alert user
         
       } else {
         setAlertMessage('No user is currently logged in');
@@ -35,15 +37,17 @@ const TemplateDetails = ({route, navigation}) => {
       setAlertMessage('Failed to add template');
       setAlertVisible(true);
     }
-  };
+  };  
 
+
+  // function to delete template from user's templates
   const handleDelete = async () => {
     try {
       const currentUser = auth().currentUser;
       if (currentUser) {
-        await deleteTemplate(currentUser.uid, template.id);
+        await deleteTemplate(currentUser.uid, template.id); // deletes templates in database
         setAlertMessage('Template deleted successfully');
-        setAlertVisible(true);
+        setAlertVisible(true); // alert the user
         console.log('CURRENT ALERT MESSAGE: ', alertMessage, "VISIBLE: ", alertVisible)
       } else {
         throw new Error('No user is currently logged in');

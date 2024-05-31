@@ -15,11 +15,13 @@ const PTApplicationScreen = ({ route, navigation }) => {
   const [alertVisible, setAlertVisible] = React.useState(false);
   const [alertMessage, setAlertMessage] = React.useState('');
 
+
+  // function to approve PT request
   const handleApprove = async () => {
     try {
-      await approvePTApplication(user.id);
+      await approvePTApplication(user.id); // calls function to approve PT request
       setAlertMessage('PT application approved successfully');
-      setAlertVisible(true);
+      setAlertVisible(true); // alerts user
 
     } catch (error) {
       console.error('Error approving PT application:', error);
@@ -28,11 +30,13 @@ const PTApplicationScreen = ({ route, navigation }) => {
     }
   };
 
+
+  // function to reject application
   const handleReject = async () => {
     try {
-      await rejectPTApplication(user.id);
+      await rejectPTApplication(user.id); // calls function to reject application 
       setAlertMessage('PT application rejected');
-      setAlertVisible(true);
+      setAlertVisible(true); // alert user
       
     } catch (error) {
       console.error('Error rejecting PT application:', error);

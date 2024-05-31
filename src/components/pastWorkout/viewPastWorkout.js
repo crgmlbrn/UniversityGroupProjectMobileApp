@@ -15,22 +15,23 @@ import AnimatedButton from '../../animations/AnimatedButton';
 const ViewPastWorkout = ({ workout }) => {
   console.log('Workout prop:', workout);
 
+  // functionality to share a workout to social media apps on user's device
   const viewRef = useRef();
   const handleShare = async () => {
     try {
-      const uri = await captureRef(viewRef.current, {
+      const uri = await captureRef(viewRef.current, { // capture view of section which has the viewRef in the return statement
         format: 'png',
         quality: 0.8,
       });
 
       const shareOptions = {
         title: 'Share Workout',
-        message: 'Check out my workout!',
+        message: 'Check out my workout!', // set the message to share
         url: uri,
         type: 'image/png',
       };
 
-      await Share.open(shareOptions);
+      await Share.open(shareOptions); // open native share options
     } catch (error) {
       console.error('Error sharing screenshot:', error);
     }

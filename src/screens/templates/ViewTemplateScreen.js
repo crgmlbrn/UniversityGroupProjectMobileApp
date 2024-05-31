@@ -21,14 +21,16 @@ const TemplateScreen = ({navigation}) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+
+  // fetch templates from database
   useFocusEffect(
     useCallback(() => {
       const loadTemplates = async () => {
         try {
           const currentUser = auth().currentUser;
           if (currentUser) {
-            const fetchedTemplates = await fetchTemplates(currentUser.uid);
-            setTemplates(fetchedTemplates);
+            const fetchedTemplates = await fetchTemplates(currentUser.uid); // fetches templates from database
+            setTemplates(fetchedTemplates); // sets list of templates
           } else {
             throw new Error('No user is currently logged in');
           }

@@ -8,12 +8,14 @@
 import firestore from '@react-native-firebase/firestore';
 import auth from '@react-native-firebase/auth';
 
+
+// function to save user details to DB
 export const saveDetailsToDB = async (userId, userDetails) => {
   try {
     await firestore()
       .collection('users')
       .doc(userId)
-      .set(userDetails, {merge: true});
+      .set(userDetails, {merge: true}); // add details to database to user's collection
     console.log(`User details saved successfully ${userDetails}`);
   } catch (error) {
     console.error('Error saving user details:', error);
@@ -21,9 +23,11 @@ export const saveDetailsToDB = async (userId, userDetails) => {
   }
 };
 
+
+// fetches user details
 export const fetchUserDetails = async userId => {
   try {
-    const userDoc = await firestore().collection('users').doc(userId).get();
+    const userDoc = await firestore().collection('users').doc(userId).get(); // get user doc from firestore
     if (userDoc.exists) {
       return userDoc.data();
     } else {
@@ -35,12 +39,14 @@ export const fetchUserDetails = async userId => {
   }
 };
 
+
+// updates newsletter preference of user
 export const updateNewsletterPreference = async (userId, preference) => {
   try {
     await firestore()
       .collection('users')
       .doc(userId)
-      .update({newsletter: preference});
+      .update({newsletter: preference}); // update preference
     console.log('Newsletter preference updated successfully');
   } catch (error) {
     console.error('Error updating newsletter preference:', error);
@@ -48,14 +54,16 @@ export const updateNewsletterPreference = async (userId, preference) => {
   }
 };
 
+// update user detils
 export const updateUserDetails = async (userId, userDetails) => {
   try {
-    const currentUser = auth().currentUser;
+    const currentUser = auth().currentUser; // fetch current user 
 
     if (userDetails.email && currentUser.email !== userDetails.email) {
-      await currentUser.updateEmail(userDetails.email);
+      await currentUser.updateEmail(userDetails.email); // update email
     }
 
+    // update height and weight
     await firestore().collection('users').doc(userId).update({
       height: userDetails.height,
       weight: userDetails.weight,
@@ -68,8 +76,10 @@ export const updateUserDetails = async (userId, userDetails) => {
   }
 };
 
+// add goal to user
 export const addGoal = async (userId, goal) => {
   try {
+
     await firestore()
       .collection('users')
       .doc(userId)
@@ -82,6 +92,7 @@ export const addGoal = async (userId, goal) => {
   }
 };
 
+// fetch all the goals of a user
 export const fetchGoals = async userId => {
   try {
     const goalsSnapshot = await firestore()
@@ -89,7 +100,7 @@ export const fetchGoals = async userId => {
       .doc(userId)
       .collection('goals')
       .get();
-    const goals = goalsSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()}));
+    const goals = goalsSnapshot.docs.map(doc => ({id: doc.id, ...doc.data()})); // generate array of goal objects
     return goals;
   } catch (error) {
     console.error('Error fetching goals:', error);
@@ -97,6 +108,8 @@ export const fetchGoals = async userId => {
   }
 };
 
+
+// update progress field of goal
 export const updateGoalProgress = async (userId, goalId, newProgress) => {
   try {
     await firestore()
@@ -106,7 +119,7 @@ export const updateGoalProgress = async (userId, goalId, newProgress) => {
       .doc(goalId)
       .update({
         progress: newProgress,
-      });
+      }); // updates progress with new value
     console.log('Goal progress updated successfully');
   } catch (error) {
     console.error('Error updating goal progress:', error);
@@ -114,6 +127,7 @@ export const updateGoalProgress = async (userId, goalId, newProgress) => {
   }
 };
 
+// deletes a goal
 export const deleteGoal = async (userId, goalId) => {
   try {
     await firestore()
@@ -129,12 +143,13 @@ export const deleteGoal = async (userId, goalId) => {
   }
 };
 
+// saves personal trainer details from form to user's doc
 export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
   try {
     await firestore()
       .collection('users')
       .doc(userId)
-      .set(trainerDetails, {merge: true});
+      .set(trainerDetails, {merge: true}); 
     console.log('Personal trainer details saved successfully');
   } catch (error) {
     console.error('Error saving personal trainer details:', error);
@@ -142,11 +157,12 @@ export const savePersonalTrainerDetails = async (userId, trainerDetails) => {
   }
 };
 
+// fetch list of personal trainers
 export const fetchPersonalTrainers = async () => {
   try {
     const trainersSnapshot = await firestore()
       .collection('users')
-      .where('role', '==', 'PT')
+      .where('role', '==', 'PT') // query to check if user is a personal trainer
       .get();
     const trainers = trainersSnapshot.docs.map(doc => ({
       id: doc.id,
@@ -159,8 +175,10 @@ export const fetchPersonalTrainers = async () => {
   }
 };
 
+// handles approving a PT application
 export const approvePTApplication = async userId => {
   try {
+    // update user role and boolean field
     await firestore().collection('users').doc(userId).update({
       role: 'PT',
       appliedForPT: false,
@@ -172,8 +190,12 @@ export const approvePTApplication = async userId => {
   }
 };
 
+
+// rehject PT application
 export const rejectPTApplication = async userId => {
   try {
+
+    // delete PT specific fields from user's doc and the boolean application field
     await firestore().collection('users').doc(userId).update({
       appliedForPT: false,
       description: firestore.FieldValue.delete(),
@@ -187,8 +209,11 @@ export const rejectPTApplication = async userId => {
   }
 };
 
+
+// handle saving template to user's doc, in collecton of templates
 export const addTemplateToUser = async (userId, newTemplate) => {
   try {
+    // gets a template object and adds it to user's databse
     const templateRef = await firestore()
       .collection('users')
       .doc(userId)
@@ -197,17 +222,19 @@ export const addTemplateToUser = async (userId, newTemplate) => {
         title: newTemplate.title,
         description: newTemplate.description,
       });
+    
 
+    // add exercises to a colection of exercises inside the template
     const exercisePromises = newTemplate.exerciseList.map(async exercise => {
       await templateRef.collection('exercises').add({
         title: exercise.title,
         type: exercise.type,
-        sets: exercise.sets || [],
-        ...exercise,
+        sets: exercise.sets || [], // add sets if exercise type is 'rt' else an empty array
+        ...exercise, // add other fields of exercises
       });
     });
 
-    await Promise.all(exercisePromises);
+    await Promise.all(exercisePromises); // check if all exercises successfully added 
 
     console.log('Template added successfully');
   } catch (error) {
@@ -216,8 +243,11 @@ export const addTemplateToUser = async (userId, newTemplate) => {
   }
 };
 
+
+// saves a workout to user'd doc, in collection of workouts
 export const addWorkoutToUser = async (userId, newWorkout) => {
   try {
+    // add workout details
     const workoutRef = await firestore()
       .collection('users')
       .doc(userId)
@@ -228,7 +258,8 @@ export const addWorkoutToUser = async (userId, newWorkout) => {
         date: newWorkout.date,
         description: newWorkout.description,
       });
-
+    
+      // add exercises in the same way as in templates
     const exercisePromises = newWorkout.exerciseList.map(async exercise => {
       await workoutRef.collection('exercises').add({
         title: exercise.title,
@@ -247,6 +278,8 @@ export const addWorkoutToUser = async (userId, newWorkout) => {
   }
 };
 
+
+// fetches workouts 
 export const fetchWorkouts = async (userId) => {
   try {
     const workoutsSnapshot = await firestore()
@@ -255,11 +288,12 @@ export const fetchWorkouts = async (userId) => {
       .collection('workouts')
       .get();
 
+      // convert into array of workouts
     const workouts = [];
     for (const doc of workoutsSnapshot.docs) {
       const workout = { id: doc.id, ...doc.data() };
 
-      // Fetch exercises for this workout
+      // Fetch exercises for workouts
       const exercisesSnapshot = await firestore()
         .collection('users')
         .doc(userId)
@@ -273,8 +307,8 @@ export const fetchWorkouts = async (userId) => {
         ...exDoc.data()
       }));
 
-      workout.exerciseList = exercises;
-      workouts.push(workout);
+      workout.exerciseList = exercises; // set exercise list of workout
+      workouts.push(workout); // add workout to list of workouts
     }
 
     return workouts;
@@ -284,19 +318,22 @@ export const fetchWorkouts = async (userId) => {
   }
 };
 
+// function to fetch templates of a user
 export const fetchTemplates = async (userId) => {
   try {
+    // fetch template details
     const templatesSnapshot = await firestore()
       .collection('users')
       .doc(userId)
       .collection('templates')
       .get();
 
+      // below funcitonality to fetch exercises work in the same way as for fetching workouts
     const templates = [];
     for (const doc of templatesSnapshot.docs) {
       const template = { id: doc.id, ...doc.data() };
 
-      // Fetch exercises for this template
+      // Fetch exercises for templates
       const exercisesSnapshot = await firestore()
         .collection('users')
         .doc(userId)
@@ -321,6 +358,8 @@ export const fetchTemplates = async (userId) => {
   }
 };
 
+
+// deletes a template from a user's doc
 export const deleteTemplate = async (userId, templateId) => {
   try {
     const templateRef = firestore()

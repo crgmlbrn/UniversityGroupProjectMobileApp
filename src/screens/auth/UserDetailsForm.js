@@ -30,6 +30,8 @@ const UserDetailsForm = ({navigation}) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
+
+  // function to validate inpts using switch cases
   const validate = (field, value) => {
     const newErrors = {...errors};
 
@@ -73,6 +75,8 @@ const UserDetailsForm = ({navigation}) => {
     validate(field, value);
   };
 
+
+  // function to handle submit and save user details to database
   const handleSubmit = async () => {
     const newErrors = {
       ...validate('name', name),
@@ -92,9 +96,9 @@ const UserDetailsForm = ({navigation}) => {
 
         const currentUser = auth().currentUser;
         if (currentUser) {
-          await saveDetailsToDB(currentUser.uid, userDetails);
+          await saveDetailsToDB(currentUser.uid, userDetails); // call firebase function to store details
           setAlertMessage('User details saved successfully');
-          setAlertVisible(true);
+          setAlertVisible(true); // alert the user
 
         } else {
           throw new Error('No user is currently logged in');

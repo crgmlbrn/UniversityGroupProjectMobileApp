@@ -66,7 +66,7 @@ const TrainerDetailsForm = ({navigation}) => {
           setAlertMessage(
             'Your details have been submitted for review. If approved, all your templates will be immediately published.',
           );
-          setAlertVisible(true);
+          setAlertVisible(true); // alert user
         } else {
           setAlertMessage(
             'There was a problem saving detail, please try again.',

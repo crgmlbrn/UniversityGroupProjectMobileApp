@@ -37,7 +37,7 @@ const RecordWorkout = ({route, navigation}) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
-  // TODO: change so that it updates when template is received.
+  // Sets the states of the following parameter if a template is being imported to record a workout
   useFocusEffect(
     useCallback(()=> {
       setTitle(template['title'] || '');
@@ -90,6 +90,8 @@ const RecordWorkout = ({route, navigation}) => {
     setExerciseList([...exerciseList, newExercise]);
   };
 
+
+  // validated title
   const validate = (field, value) => {
     const newErrors = {...errors};
 
@@ -108,6 +110,7 @@ const RecordWorkout = ({route, navigation}) => {
     return newErrors;
   };
 
+  //validates exercises
   const validateExercise = exercise => {
     const newErrors = {...errors};
     if (!exercise.title.trim()) {
@@ -180,6 +183,7 @@ const RecordWorkout = ({route, navigation}) => {
     validate(field, value);
   };
 
+  // function to save a workout to database
   const handleSaveWorkout = async () => {
     let newErrors = validate('title', title);
 
@@ -193,6 +197,7 @@ const RecordWorkout = ({route, navigation}) => {
       Object.keys(newErrors).length === 0 &&
       Object.keys(exerciseList).length > 0
     ) {
+      // create workout object
       const newWorkout = {
         title,
         location,
@@ -202,11 +207,12 @@ const RecordWorkout = ({route, navigation}) => {
       };
 
       try {
-        const currentUser = auth().currentUser;
+        const currentUser = auth().currentUser; // fetch current user
         if (currentUser) {
+          // add workout to user's doc in database
           await addWorkoutToUser(currentUser.uid, newWorkout);
           setAlertMessage('Workout added successfully');
-          setAlertVisible(true);
+          setAlertVisible(true); // alert the user
         } else {
           setAlertMessage('No user is currently logged in');
           setAlertVisible(true);
@@ -221,6 +227,8 @@ const RecordWorkout = ({route, navigation}) => {
     }
   };
 
+
+  // fucntion to save templates to databse
   const handleSaveTemplate = async () => {
     let newErrors = validate('title', title);
 
@@ -234,6 +242,7 @@ const RecordWorkout = ({route, navigation}) => {
       Object.keys(newErrors).length === 0 &&
       Object.keys(exerciseList).length > 0
     ) {
+      // create new template object
       const newTemplate = {
         title,
         description,
@@ -243,9 +252,10 @@ const RecordWorkout = ({route, navigation}) => {
       try {
         const currentUser = auth().currentUser;
         if (currentUser) {
+          // function to add template to user's doc in database
           await addTemplateToUser(currentUser.uid, newTemplate);
           setAlertMessage("Template added successfully");
-          setAlertVisible(true);
+          setAlertVisible(true); // alert the user
         } else {
           setAlertMessage('No user is currently logged in');
           setAlertVisible(true);

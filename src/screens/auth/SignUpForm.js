@@ -23,10 +23,14 @@ const SignUpForm = ({ navigation, route }) => {
   const [alertMessage, setAlertMessage] = useState('');
   const [role, setRole] = useState(isAdminSignup ? 'admin' : 'user');
 
+
+  // display validation error to user
   const handleBlur = (field, value) => {
     validate(errors, setErrors, field, value);
   };
 
+
+  // function to handle submit details to register new user
   const handleSubmit = async () => {
     const newErrors = {
       ...validate(errors, setErrors, 'email', email),
@@ -35,11 +39,11 @@ const SignUpForm = ({ navigation, route }) => {
 
     if (Object.keys(newErrors).length === 0) {
       try {
-        const userCredential = await signUpWithEmailAndPassword(email, password, role);
+        const userCredential = await signUpWithEmailAndPassword(email, password, role); // calls firebase function to register a new user
         if (userCredential) {
           console.log('User registered successfully:', userCredential);
           setAlertMessage('User registered successfully');
-          setAlertVisible(true);
+          setAlertVisible(true); // alert user
         } else {
           setAlertMessage('Error signing up.');
           setAlertVisible(true);

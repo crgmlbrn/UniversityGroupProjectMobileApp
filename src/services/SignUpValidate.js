@@ -4,6 +4,7 @@
  * Author: Maulish
  */
 
+// funcitonlaity to validate fields of the sign up form using switch cases and return list of validation errors
 const validateSignUp = (errors, setErrors, field, value) => {
     const newErrors = {...errors};
 

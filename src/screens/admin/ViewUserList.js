@@ -23,19 +23,21 @@ const ViewUserList = ({ navigation }) => {
   const [alertMessage, setAlertMessage] = useState('');
   const [loading, setLoading] = useState(true);
 
+
+  // fetches list of users everytime navigated to the screen
   useFocusEffect(
     useCallback(() => {
       const handleFetchUsers = async () => {
         try {
-          const userList = await fetchUsers();
-          setUsers(userList);
+          const userList = await fetchUsers(); // call database function to fetch list
+          setUsers(userList); // set list
           setTempList(userList);
         } catch (error) {
           console.error('Error fetching users:', error);
-          setAlertMessage('Failed to fetch users');
+          setAlertMessage('Failed to fetch users'); // alert user
           setAlertVisible(true);
         } finally {
-          setLoading(false);
+          setLoading(false); // render user list once data fetched, renders loading screen until then
         }
       };
 
@@ -43,6 +45,8 @@ const ViewUserList = ({ navigation }) => {
     }, [])
   );
 
+
+  // funciton to query user list by name and email
   const handleSearch = (query) => {
     const searchQuery = query.toLowerCase();
     const filtered = users.filter((user) => {
@@ -50,12 +54,14 @@ const ViewUserList = ({ navigation }) => {
       const emailExists = user.email ? user.email.toLowerCase().includes(searchQuery) : false;
       return nameExists || emailExists;
     });
-    setTempList(filtered);
+    setTempList(filtered); // set list of users based on query
   };
 
+
+  // filters users if they have applied for PT
   const handleFilter = () => {
     const filtered = users.filter((user) => user.appliedForPT === true);
-    setTempList(filtered);
+    setTempList(filtered); // set list to display
   };
 
   if (loading) {

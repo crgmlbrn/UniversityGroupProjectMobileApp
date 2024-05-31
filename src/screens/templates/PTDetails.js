@@ -11,15 +11,6 @@ import styles from '../../styles/PTDetailsStyles';
 import ShowTemplateCards from '../../components/templates/ViewTemplateCards';
 import { te } from 'date-fns/locale';
 
-// Mock personal trainer object for testing
-// const mockTrainer = {
-//     name: 'John Doe',
-//     location: 'New York',
-//     speciality: 'Strength Training',
-//     templates: 7,
-//     description: 'John is a certified personal trainer specializing in strength training and bodybuilding. He has helped numerous clients achieve their fitness goals through personalized workout plans and nutrition advice.',
-// };
-
 const PTDetails = ({route, navigation}) => {
     const {trainer, templates} = route.params;
     console.log("TEMPLATES RECEIVED AND PASSED BY PT DETAILS", templates);

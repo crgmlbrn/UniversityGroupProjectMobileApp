@@ -33,7 +33,7 @@ const ViewAccount = ({ navigation }) => {
         try {
           const currentUser = auth().currentUser;
           if (currentUser) {
-            const userDetails = await fetchUserDetails(currentUser.uid);
+            const userDetails = await fetchUserDetails(currentUser.uid); // fetch user data from databse
             setUserData(userDetails);
           } else {
             console.log('asdasd');

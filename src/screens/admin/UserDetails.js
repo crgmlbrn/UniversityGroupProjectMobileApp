@@ -15,11 +15,15 @@ const UserDetails = ({ route, navigation }) => {
     const [viewPTDetails, setViewPTDetails] = useState(false);
     const [viewPTApplication, setViewPTApplication] = useState(false);
 
+
+    // set dynamic render for PT details or View application status
     useEffect(() => {
         setViewPTDetails(user.role === 'PT');
         setViewPTApplication(user.appliedForPT === true);
     }, []);
 
+
+    // if user role is PT
     const renderPTDetails = () => {
         if (viewPTDetails) {
             return (
@@ -33,6 +37,8 @@ const UserDetails = ({ route, navigation }) => {
         }
     };
 
+
+    // if user has applied to becom PT
     const renderPTApplication = () => {
         if (viewPTApplication) {
             return (

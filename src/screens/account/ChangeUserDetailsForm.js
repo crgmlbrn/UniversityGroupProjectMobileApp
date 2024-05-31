@@ -108,12 +108,12 @@ const ChangeUserDetails = ({route, navigation}) => {
       try {
         const currentUser = auth().currentUser;
         if (currentUser) {
-          const isReauthenticated = await reauthenticateUser(password);
+          const isReauthenticated = await reauthenticateUser(password); // reauthenticate for safety purposes
           if (isReauthenticated) {
             const userDetails = { email, height, weight };
-            await updateUserDetails(currentUser.uid, userDetails);
+            await updateUserDetails(currentUser.uid, userDetails); // proceed to update user details if user reautheticated 
             setAlertMessage('User details updated successfully');
-            setAlertVisible(true);
+            setAlertVisible(true); // alert user
           } else{
             setAlertMessage('Incorrect password or error updating details. Please try again.');
             setAlertVisible(true);

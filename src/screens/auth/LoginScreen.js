@@ -22,6 +22,8 @@ const LoginScreen = ({navigation}) => {
   const [alertMessage, setAlertMessage] = useState('');
   const [navigationRoute, setNavigationRoute] = useState('')
 
+
+  // validation using switch cases
   const validate = (field, value) => {
     const newErrors = {...errors};
 
@@ -67,6 +69,8 @@ const LoginScreen = ({navigation}) => {
     validate(field, value);
   };
 
+
+  // function to handle submit details
   const handleSubmit = async () => {
     const newErrors = {
       ...validate('email', email),
@@ -75,20 +79,20 @@ const LoginScreen = ({navigation}) => {
 
     if (Object.keys(newErrors).length === 0) {
       try {
-        const userCredential = await signInWithEmailAndPassword(
+        const userCredential = await signInWithEmailAndPassword( // call function to authenticate user with firebase
           email,
           password,
         );
         if (userCredential) {
           console.log('User signed in successfully:', userCredential);
           const currentUser = auth().currentUser;
-          const userDetails = await fetchUserDetails(currentUser.uid);
+          const userDetails = await fetchUserDetails(currentUser.uid); // dynamically set the next navigation route based on user role
           if (userDetails.role === 'admin') {
             setNavigationRoute('AdminStack');
           } else {
             setNavigationRoute('MainTab');
           }
-          setAlertMessage('User signed in successfully');
+          setAlertMessage('User signed in successfully'); // alert user
           setAlertVisible(true);
         } else {
           console.log('User Not Found');

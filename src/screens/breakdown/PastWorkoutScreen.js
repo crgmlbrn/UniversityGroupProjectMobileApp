@@ -27,14 +27,16 @@ const PastWorkoutScreen = ({navigation}) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+
+  // fetch user workouts everytime navigated to the screen
   useFocusEffect(
     useCallback(() => {
       const loadWorkouts = async () => {
         try {
           const currentUser = auth().currentUser;
           if (currentUser) {
-            const fetchedWorkouts = await fetchWorkouts(currentUser.uid);
-            setWorkouts(fetchedWorkouts);
+            const fetchedWorkouts = await fetchWorkouts(currentUser.uid); // fetch list of workouts from user's doc in database
+            setWorkouts(fetchedWorkouts); // set list of workouts
             console.log(workouts);
           } else {
             throw new Error('No user is currently logged in');
@@ -43,7 +45,7 @@ const PastWorkoutScreen = ({navigation}) => {
           setError(err.message);
           console.error('Error loading workouts:', err);
         } finally {
-          setLoading(false);
+          setLoading(false); // set loading to false, once data received
         }
       };
 

@@ -32,8 +32,8 @@ const GoalDetails = ({ goal, navigation }) => {
         throw new Error('No user is currently logged in'); // Throw an error if no user is logged in
       }
     } catch (error) {
-      setAlertMessage(error.message); // Set error message for alert
-      setAlertVisible(true); // Show the alert
+      setAlertMessage(error.message); 
+      setAlertVisible(true); 
       console.error('Error deleting goal:', error);  // Log the error
     }
   };

@@ -13,6 +13,7 @@ const PastWorkoutCard = ({ workout, navigation }) => {
     <View>
       <TouchableOpacity
         style={styles.card}
+        // navigate to view details of individual workout
         onPress={() =>
           navigation.navigate('PastWorkoutDetails', { workout: workout })
         }>

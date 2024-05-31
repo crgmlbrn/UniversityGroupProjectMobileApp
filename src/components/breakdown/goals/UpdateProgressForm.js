@@ -48,7 +48,7 @@ const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
   const handleBlur = (field, value) => {
     validate(field, value);
   };
-
+  // function to submit updating progress of a goal
   const handleSubmit = async () => {
     const newErrors = {
       ...validate('newProgress', newProgress),
@@ -58,9 +58,10 @@ const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
       try {
         const currentUser = auth().currentUser;
         if (currentUser) {
-          await updateGoalProgress(currentUser.uid, goal.id, newProgress);
+          // call the update goal progress function to update progress on DB
+          await updateGoalProgress(currentUser.uid, goal.id, newProgress); 
           setAlertMessage('Progress updated successfully');
-          setAlertVisible(true);
+          setAlertVisible(true); // alert the user regarding update
           //setRenderForm(false);
           console.log('HERE SUBMITTING', goal);
         } else {
@@ -71,7 +72,7 @@ const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
         setAlertMessage('Failed to update progress');
         setAlertVisible(true);
       }
-    } else {
+    } else { // if validation errors then catch and set error to display to user
       setErrors(newErrors);
       console.log('Validation errors:', newErrors);
     }

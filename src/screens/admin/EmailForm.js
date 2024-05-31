@@ -20,6 +20,8 @@ const EmailForm = ({navigation}) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
+
+  // validation using switch cases 
   const validate = (field, value) => {
     const newErrors = {...errors};
 
@@ -46,10 +48,13 @@ const EmailForm = ({navigation}) => {
     return newErrors;
   };
 
+  // display errors
   const handleBlur = (field, value) => {
     validate(field, value);
   };
 
+
+  // function to send email to users
   const handleSendEmail = async () => {
     const newErrors = {
       ...validate('subject', subject),
@@ -58,12 +63,14 @@ const EmailForm = ({navigation}) => {
 
     if (Object.keys(newErrors).length === 0) {
       try {
-        const users = await fetchUsers();
+        const users = await fetchUsers(); // fetch users
+
+        // generate email list, filter by news letter preference
         const recipients = users.filter(user => user.newsletter === true && user.email).map(user => ({email: user.email}));
         console.log(recipients);
-        await sendEmail(recipients, subject, message);
+        await sendEmail(recipients, subject, message); // call function to send email
         setAlertMessage('Email sent successfully to all users');
-        setAlertVisible(true);
+        setAlertVisible(true); // alert user
       } catch (error) {
         console.log(error);
         setAlertMessage('Failed to send email');

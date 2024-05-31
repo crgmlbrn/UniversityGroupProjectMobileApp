@@ -20,16 +20,18 @@ const AdminControls = ({navigation}) => {
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
+
+  // fetch user details everytime navigated to the screen
   useFocusEffect(
     useCallback(() => {
       const getUserDetails = async () => {
         try {
-          const currentUser = auth().currentUser;
+          const currentUser = auth().currentUser; // get current user
           if (currentUser) {
-            const userDetails = await fetchUserDetails(currentUser.uid);
+            const userDetails = await fetchUserDetails(currentUser.uid); // fetch details
             setUserData(userDetails);
           } else {
-            setAlertMessage('No user is logged in currently!');
+            setAlertMessage('No user is logged in currently!'); // alert user
             setAlertVisible(true);
             throw new Error('No user is logged in currently!');
           }
@@ -43,7 +45,7 @@ const AdminControls = ({navigation}) => {
     }, []),
   );
 
-
+  // logsout the user
   const handleLogout = async () => {
     try {
       await logoutUser();
