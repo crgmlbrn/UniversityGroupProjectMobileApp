@@ -1,46 +1,69 @@
-
 /**
  * File: AdminControls.js
- * Description: This is the AdminControls.js File, Purpose is to create a navigation panel for all the other screens 
+ * Description: This is the AdminControls.js File, Purpose is to create a navigation panel for all the other screens
  * in the admin account
- * Author: Oliver 
+ * Author: Oliver
  */
 
-import React, { useState, useEffect } from 'react';
-import { View, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
+import React, {useState, useEffect, useCallback} from 'react';
+import {useFocusEffect} from '@react-navigation/native';
+import {View, Text, ActivityIndicator, TouchableOpacity} from 'react-native';
 import styles from '../../styles/AdminControlsStyles';
-import { fetchUserDetails } from '../../services/FirebaseDB';
+import {fetchUserDetails} from '../../services/FirebaseDB';
 import auth from '@react-native-firebase/auth';
 import CustomAlert from '../../components/CustomAlert';
-import { logoutUser } from '../../services/FirebaseAuth'; // Import logoutUser function
+import {logoutUser} from '../../services/FirebaseAuth'; // Import logoutUser function
 
-const AdminControls = ({ navigation }) => {
+const AdminControls = ({navigation}) => {
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
-  useEffect(() => {
-    const getUserDetails = async () => {
-      try {
-        const currentUser = auth().currentUser;
-        if (currentUser) {
-          const userDetails = await fetchUserDetails(currentUser.uid);
-          setUserData(userDetails);
-        } else {
-          setAlertMessage('No user is logged in currently!');
-          setAlertVisible(true);
-          throw new Error('No user is logged in currently!');
+  useFocusEffect(
+    useCallback(() => {
+      const getUserDetails = async () => {
+        try {
+          const currentUser = auth().currentUser;
+          if (currentUser) {
+            const userDetails = await fetchUserDetails(currentUser.uid);
+            setUserData(userDetails);
+          } else {
+            setAlertMessage('No user is logged in currently!');
+            setAlertVisible(true);
+            throw new Error('No user is logged in currently!');
+          }
+        } catch (error) {
+          console.error('Error fetching user details:', error);
+        } finally {
+          setLoading(false);
         }
-      } catch (error) {
-        console.error('Error fetching user details:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
+      };
+      getUserDetails();
+    }, []),
+  );
 
-    getUserDetails();
-  }, []);
+  // useEffect(() => {
+  //   const getUserDetails = async () => {
+  //     try {
+  //       const currentUser = auth().currentUser;
+  //       if (currentUser) {
+  //         const userDetails = await fetchUserDetails(currentUser.uid);
+  //         setUserData(userDetails);
+  //       } else {
+  //         setAlertMessage('No user is logged in currently!');
+  //         setAlertVisible(true);
+  //         throw new Error('No user is logged in currently!');
+  //       }
+  //     } catch (error) {
+  //       console.error('Error fetching user details:', error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  // //   };
+
+  //   getUserDetails();
+  // }, []);
 
   const handleLogout = async () => {
     try {
@@ -65,42 +88,75 @@ const AdminControls = ({ navigation }) => {
   if (!userData) {
     return (
       <View style={styles.container}>
-        <Text style={styles.title} testID='adminTitle'>Admin Dashboard</Text>
-        <Text testID='dataStatusLabel'>No user data available.</Text>
+        <Text style={styles.title} testID="adminTitle">
+          Admin Dashboard
+        </Text>
+        <Text testID="dataStatusLabel">No user data available.</Text>
       </View>
     );
   }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title} testID='adminTitle'>Admin Dashboard</Text>
+      <Text style={styles.title} testID="adminTitle">
+        Admin Dashboard
+      </Text>
       <View style={styles.infoContainer}>
-        <Text style={styles.label} testID='nameLabel'>Name:</Text>
-        <Text style={styles.value} testID='userName'>{userData.name}</Text>
+        <Text style={styles.label} testID="nameLabel">
+          Email:
+        </Text>
+        <Text style={styles.value} testID="userEmail">
+          {userData.email}
+        </Text>
       </View>
       <View style={styles.infoContainer}>
-        <Text style={styles.label} testID='nameLabel'>Email:</Text>
-        <Text style={styles.value} testID='userEmail'>{userData.email}</Text>
-      </View>
-      <View style={styles.infoContainer}>
-        <Text style={styles.label} testID='roleLabel'>Role:</Text>
-        <Text style={styles.value} testID='userRole'>{userData.role}</Text>
+        <Text style={styles.label} testID="roleLabel">
+          Role:
+        </Text>
+        <Text style={styles.value} testID="userRole">
+          {userData.role}
+        </Text>
       </View>
       <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('ViewUserList')} testID='userListButton'>
-          <Text style={styles.buttonText} testID='userListButtonLabel'>View User List</Text>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.navigate('ViewUserList')}
+          testID="userListButton">
+          <Text style={styles.buttonText} testID="userListButtonLabel">
+            View User List
+          </Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('SignUp', { isAdminSignup: true })} testID='newAdminButton'>
-          <Text style={styles.buttonText} testID='newAdminButtonLabel'>Add New Admin</Text>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.navigate('SignUp', {isAdminSignup: true})}
+          testID="newAdminButton">
+          <Text style={styles.buttonText} testID="newAdminButtonLabel">
+            Add New Admin
+          </Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('ChangePassword')} testID='changePasswordButton'>
-          <Text style={styles.buttonText} testID='changePasswordButtonLabel'>Change Password</Text>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.navigate('ChangePassword')}
+          testID="changePasswordButton">
+          <Text style={styles.buttonText} testID="changePasswordButtonLabel">
+            Change Password
+          </Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('EmailForm')} testID='emailButton'>
-          <Text style={styles.buttonText} testID='emailButtonLabel'>Send Emails</Text>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.navigate('EmailForm')}
+          testID="emailButton">
+          <Text style={styles.buttonText} testID="emailButtonLabel">
+            Send Emails
+          </Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={handleLogout} testID='logoutButton'>
-          <Text style={styles.buttonText} testID='logoutButtonLabel'>Logout</Text>
+        <TouchableOpacity
+          style={styles.button}
+          onPress={handleLogout}
+          testID="logoutButton">
+          <Text style={styles.buttonText} testID="logoutButtonLabel">
+            Logout
+          </Text>
         </TouchableOpacity>
       </View>
       <CustomAlert
