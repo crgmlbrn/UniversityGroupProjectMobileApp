@@ -1,3 +1,9 @@
+/*
+ * File: GoalDetails.js
+ * Description: This is the GoalDetails.js File, Purpose is to display the goal details to the user in the app. 
+ * Author: Maulish
+ */
+
 import React, { useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import ProgressBar from 'react-native-progress-bar-horizontal';
@@ -7,29 +13,33 @@ import auth from '@react-native-firebase/auth';
 import { deleteGoal } from '../../../services/FirebaseDB';
 import CustomAlert from '../../CustomAlert';
 
+// GoalDetails component receives a 'goal' object and 'navigation' prop
 const GoalDetails = ({ goal, navigation }) => {
+  // State variables for managing rendering of the UpdateProgressForm component and alert messages
   const [renderForm, setRenderForm] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
   const [alertVisible, setAlertVisible] = useState(false);
 
+  // Function to handle the deletion of a goal
   const handleDeleteGoal = async () => {
     try {
-      const currentUser = auth().currentUser;
+      const currentUser = auth().currentUser; // Get the current authenticated user
       if (currentUser) {
-        await deleteGoal(currentUser.uid, goal.id);
-        setAlertMessage('Goal deleted successfully');
-        setAlertVisible(true);
+        await deleteGoal(currentUser.uid, goal.id); // Call deleteGoal function to delete the goal
+        setAlertMessage('Goal deleted successfully'); // Set success message for alert
+        setAlertVisible(true); // Show the alert
       } else {
-        throw new Error('No user is currently logged in');
+        throw new Error('No user is currently logged in'); // Throw an error if no user is logged in
       }
     } catch (error) {
-      setAlertMessage(error.message);
-      setAlertVisible(true);
-      console.error('Error deleting goal:', error);
+      setAlertMessage(error.message); // Set error message for alert
+      setAlertVisible(true); // Show the alert
+      console.error('Error deleting goal:', error);  // Log the error
     }
   };
 
   return (
+    // ScrollView to enable scrolling if content exceeds the screen height
     <ScrollView contentContainerStyle={styles.container}>
       <View>
         <Text style={styles.title}>Goal Details</Text>

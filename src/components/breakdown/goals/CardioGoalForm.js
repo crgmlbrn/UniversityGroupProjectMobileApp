@@ -1,5 +1,3 @@
-// Created by Hal 180722370
-// Subcomponent to handle user input specifically for a 'cardio' related goal.
 /**
  * File: CardioGoalForm.js
  * Description: This file contains the CardioGoalForm component, which handles user input for setting a cardio-related goal.
@@ -10,6 +8,8 @@ import { View, Text, TextInput } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import GoalStyles from '../../../styles/GoalStyles';
 import { raisinBlack } from '../../../assests/colors';
+
+// CardioGoalForm component receives various props for managing the form state and validation
 const CardioGoalForm = (
   { targetExercise,
     setTargetExercise,
@@ -22,6 +22,7 @@ const CardioGoalForm = (
   //useEffect here is used to set values back to null so values are not carried over from other subcomponents.
   useEffect(() => { setTargetMetric(''); setTargetExercise(''); setTargetValue('') }, []);
 
+  // Function to validate form fields
   const validate = (field, value) => {
     const newErrors = { ...errors };
 
@@ -56,6 +57,7 @@ const CardioGoalForm = (
     return newErrors;
   };
 
+  // Handle field blur event to trigger validation
   const handleBlur = (field, value) => {
     validate(field, value);
   };

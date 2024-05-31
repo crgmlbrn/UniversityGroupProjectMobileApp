@@ -11,8 +11,10 @@ import { Card, Divider } from 'react-native-elements';
 import ProgressBar from 'react-native-progress-bar-horizontal';
 import styles from '../../../styles/GoalCardStyles';
 
+// Goal component receives a 'goal' object and 'navigation' prop
 const Goal = ({ goal, navigation }) => {
   return (
+    // TouchableWithoutFeedback component for handling press event
     <TouchableWithoutFeedback onPress={() => 
     navigation.navigate(
       'ViewGoalDetails',
