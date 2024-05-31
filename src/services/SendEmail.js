@@ -8,7 +8,7 @@ import axios from 'axios';
 
 
 // set API keys and endpoints
-const SENDGRID_API_KEY = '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';
+const SENDGRID_API_KEY = 'YOUR_SENDGRID_API_KEY';
 const SENDGRID_API_URL = 'https://api.sendgrid.com/v3/mail/send';
 
 // handles sending emails
@@ -16,12 +16,12 @@ const sendEmail = async (recipients, subject, text) => {
   const data = {
     personalizations: [
       {
-        to:[{ email: 'getfitmate23@gmail.com' }], // your approved sender
+        to:[{ email: 'YOUR VERIFIED SENDER' }], // your approved sender
         bcc: recipients, // send in bcc to keep user details confidential from other users
         subject: subject, 
       },
     ],
-    from: { email: 'getfitmate23@gmail.com' },
+    from: { email: 'YOUR VERIFIED SENDER' },
     content: [ // main content of the email
       {
         type: 'text/plain',
