@@ -3,7 +3,7 @@
  * Description: This is the ViewGoals.js File, purpose is to display a screen of a list of goals related to 
  * the user.
  * Will also contain some back end code to retrieve this list of goals from the database. 
- * Author: Hal
+ * Author: Hal, Maulish
  */
 
 import {Button, View, Text, TouchableOpacity} from 'react-native';

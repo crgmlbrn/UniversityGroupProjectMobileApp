@@ -1,7 +1,7 @@
 /**
  * File: PersonalTrainerList.js
  * Description: This is the PersonalTrainerList.js File, purpose is to display a list of the personal trainers. 
- * Author: Maulish, Harvey, & Craig
+ * Author: Maulish
  */
 
 import React, {useState, useCallback} from 'react';

@@ -1,7 +1,7 @@
 /**
  * File: LoginScreenStyles.js
  * Description: This is the LoginScreenStyles.js File, Purpose is to create the styling for the login screen.
- * Author: Craig
+ * Author: Craig, Maulish
  */
 
 import { StyleSheet } from 'react-native';

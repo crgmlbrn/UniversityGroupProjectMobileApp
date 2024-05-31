@@ -1,3 +1,9 @@
+/*
+File: viewPastWorkout.js
+Description: View details of a past workout. Title, Location, Description, and all the exercise.
+Allows users to share past workouts through various social media installed on user's device like Instagram. 
+Author: Maulish, Hal
+*/ 
 import React, { useRef } from 'react';
 import { captureRef } from 'react-native-view-shot';
 import Share from 'react-native-share';

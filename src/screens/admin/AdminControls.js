@@ -2,7 +2,7 @@
  * File: AdminControls.js
  * Description: This is the AdminControls.js File, Purpose is to create a navigation panel for all the other screens
  * in the admin account
- * Author: Oliver
+ * Author: Oliver, Maulish
  */
 
 import React, {useState, useEffect, useCallback} from 'react';
@@ -43,27 +43,6 @@ const AdminControls = ({navigation}) => {
     }, []),
   );
 
-  // useEffect(() => {
-  //   const getUserDetails = async () => {
-  //     try {
-  //       const currentUser = auth().currentUser;
-  //       if (currentUser) {
-  //         const userDetails = await fetchUserDetails(currentUser.uid);
-  //         setUserData(userDetails);
-  //       } else {
-  //         setAlertMessage('No user is logged in currently!');
-  //         setAlertVisible(true);
-  //         throw new Error('No user is logged in currently!');
-  //       }
-  //     } catch (error) {
-  //       console.error('Error fetching user details:', error);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  // //   };
-
-  //   getUserDetails();
-  // }, []);
 
   const handleLogout = async () => {
     try {

@@ -1,7 +1,7 @@
 /**
  * File: PTDetailsForm.js
  * Description: This is the PTDetailsForm.js File, Purpose is to create a personal trainer to be displayed in the app. 
- * Author: Maulish & Craig
+ * Author: Maulish
  */
 
 import React, {useState} from 'react';

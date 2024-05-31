@@ -2,7 +2,7 @@
  * File: LoginScreen.js
  * Description: This is the LoginScreen.js File, purpose is to create and display the
  *  login screen for the user to log in to the app. 
- * Author: Maulish, Harvey, & Ollie
+ * Author: Maulish & Ollie
  */
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView } from 'react-native';

@@ -2,7 +2,7 @@
  * File: ChangeUserDetailsForm.js
  * Description: This is the ChangeUserDetailsForm.js File, purpose is to 
  * create a Component to be used in the Change User Details Function of the app.
- * Author: Didrik
+ * Author: Didrik, Maulish
  */
 
 import React, { useState, useEffect } from 'react';

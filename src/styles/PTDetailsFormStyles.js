@@ -1,7 +1,7 @@
 /**
  * File: PTDetailsFormStyles.js
  * Description: This is the PTDetailsFormStyles.js File, Purpose is to create the styling for the personal trainer details form. 
- * Author: Harvey
+ * Author: Harvey, Maulish
  */
 import { StyleSheet } from "react-native";
 import { raisinBlack, lavenderBlush } from "../assests/colors";

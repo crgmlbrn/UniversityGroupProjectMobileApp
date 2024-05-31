@@ -10,8 +10,6 @@ import { useNavigation } from '@react-navigation/native';
 import styles from "../../styles/TemplateCardStyles";
 
 const TemplateCard = ({ template, fromPT, navigation }) => {
-    // const navigation = useNavigation();
-
 
 
     return (

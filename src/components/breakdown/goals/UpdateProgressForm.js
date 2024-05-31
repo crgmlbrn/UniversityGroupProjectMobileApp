@@ -1,7 +1,7 @@
 /**
  * File: UpdateProgressForm.js
  * Description: This file contains the UpdateProgressForm component, which handles user input for adding new progress to a relevant goal.
- * Author: Hal 180722370
+ * Author: Hal 180722370, Maulish
  * 
  * Component: UpdateProgressForm
  * @param {function} setRenderForm - Function to toggle the rendering of the form

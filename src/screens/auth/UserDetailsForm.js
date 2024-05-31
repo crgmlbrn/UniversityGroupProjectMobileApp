@@ -2,7 +2,7 @@
  * File: UserDetailsForm.js
  * Description: This is the UserDetailsForm.js File, purpose is to create and display a screen for the user to
  * input their details for the app. 
- * Author: Ollie
+ * Author: Maulish, Oliver
  */
 
 import React, {useState} from 'react';

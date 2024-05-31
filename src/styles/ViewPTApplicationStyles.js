@@ -2,7 +2,7 @@
  * File: ViewPTApplicationStyles.js
  * Description: This is the ViewPTApplicationStyles.js File, Purpose is to create the styling for the View 
  * Personal Trainer Application screen. 
- * Author: Maulish
+ * Author: Maulish, Harvey
  */
 
 import { StyleSheet } from "react-native";

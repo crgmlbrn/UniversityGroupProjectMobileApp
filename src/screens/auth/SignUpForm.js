@@ -2,7 +2,7 @@
  * File: SignUpForm.js
  * Description: This is the SignUpForm.js File, purpose is to create and display the sign up screen for a user to 
  * create an account. 
- * Author: Maulish & Ollie
+ * Author: Maulish
  */
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView } from 'react-native';

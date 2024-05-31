@@ -2,7 +2,7 @@
 /**
  * File: CustomAlertStyles.js
  * Description: This is the CustomAlertStyles.js File, Purpose is to create the styling for the custom alerts. 
- * Author: Craig
+ * Author: Craig, Maulish
  */
 
 import { StyleSheet } from "react-native";

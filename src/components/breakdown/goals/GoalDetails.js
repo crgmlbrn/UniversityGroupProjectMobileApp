@@ -1,7 +1,7 @@
 /*
  * File: GoalDetails.js
  * Description: This is the GoalDetails.js File, Purpose is to display the goal details to the user in the app. 
- * Author: Maulish
+ * Author: Maulish, Hal
  */
 
 import React, { useState } from 'react';
