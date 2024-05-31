@@ -123,7 +123,7 @@ const ChangePassword = ({navigation}) => {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
-        <Text style={styles.title}>Change Password</Text>
+        <Text style={styles.title} testID='changePasswordTitle'>Change Password</Text>
         <View style={styles.separator} />
         <TextInput
           placeholder="Current Password"
@@ -133,9 +133,10 @@ const ChangePassword = ({navigation}) => {
           onBlur={() => handleBlur('currentPassword', currentPassword)}
           style={[styles.input, errors.currentPassword && styles.inputError]}
           secureTextEntry
+          testID='currentPasswordInput'
         />
         {errors.currentPassword && (
-          <Text style={styles.error}>{errors.currentPassword}</Text>
+          <Text style={styles.error} testID='currentPasswordError'>{errors.currentPassword}</Text>
         )}
         <TextInput
           placeholder="New Password"
@@ -145,9 +146,10 @@ const ChangePassword = ({navigation}) => {
           onBlur={() => handleBlur('newPassword', newPassword)}
           style={[styles.input, errors.newPassword && styles.inputError]}
           secureTextEntry
+          testID='newPasswordInput'
         />
         {errors.newPassword && (
-          <Text style={styles.error}>{errors.newPassword}</Text>
+          <Text style={styles.error} testID='newPasswordError'>{errors.newPassword}</Text>
         )}
         <TextInput
           placeholder="Confirm New Password"
@@ -157,12 +159,13 @@ const ChangePassword = ({navigation}) => {
           onBlur={() => handleBlur('confirmNewPassword', confirmNewPassword)}
           style={[styles.input, errors.confirmNewPassword && styles.inputError]}
           secureTextEntry
+          testID='confirmNewPasswordInput'
         />
         {errors.confirmNewPassword && (
-          <Text style={styles.error}>{errors.confirmNewPassword}</Text>
+          <Text style={styles.error} testID='confirmNewPasswordError'>{errors.confirmNewPassword}</Text>
         )}
-        <TouchableOpacity style={styles.button} onPress={handleChangePassword}>
-          <Text style={styles.buttonText}>Change Password</Text>
+        <TouchableOpacity style={styles.button} onPress={handleChangePassword} testID='submitButton'>
+          <Text style={styles.buttonText} testID='submitButtonLabel'>Change Password</Text>
         </TouchableOpacity>
         <CustomAlert
           visible={alertVisible}
@@ -170,6 +173,7 @@ const ChangePassword = ({navigation}) => {
           onClose={() => {setAlertVisible(false); 
             if (alertMessage === 'Password updated successfully'){navigation.navigate('ViewAccount')}}
           }
+          testId={'alert'}
         />
       </View>
     </ScrollView>

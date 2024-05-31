@@ -55,8 +55,8 @@ const SignUpForm = ({ navigation, route }) => {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <View style={styles.innerContainer}>
-        <Text style={styles.title}>
+      <View style={styles.innerContainer} >
+        <Text style={styles.title} testID='signUpTitle'>
           {isAdminSignup ? 'Register New Admin' : 'Sign Up'}
         </Text>
         <View style={styles.separator} />
@@ -67,8 +67,9 @@ const SignUpForm = ({ navigation, route }) => {
           onChangeText={setEmail}
           onBlur={() => handleBlur('email', email)}
           style={[styles.input, errors.email && styles.inputError]}
+          testID='emailInput'
         />
-        {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+        {errors.email && <Text style={styles.error} testID='emailError'>{errors.email}</Text>}
         <TextInput
           placeholder="Password"
           placeholderTextColor={raisinBlack}
@@ -77,14 +78,15 @@ const SignUpForm = ({ navigation, route }) => {
           onBlur={() => handleBlur('password', password)}
           style={[styles.input, errors.password && styles.inputError]}
           secureTextEntry
+          testID='passwordInput'
         />
-        {errors.password && <Text style={styles.error}>{errors.password}</Text>}
+        {errors.password && <Text style={styles.error} testID='passwordError'>{errors.password}</Text>}
         <AnimatedButton
           onPress={handleSubmit}
           style={styles.button}
           containerStyle={styles.buttonContainer}
-        >
-          <Text style={styles.buttonText}>
+         testID='signUpButton'>
+          <Text style={styles.buttonText} testID='signUpButtonLabel'>
             {isAdminSignup ? 'Add Admin Details' : 'Continue'}
           </Text>
         </AnimatedButton>
@@ -92,6 +94,7 @@ const SignUpForm = ({ navigation, route }) => {
         <CustomAlert
           visible={alertVisible}
           message={alertMessage}
+          testId={'alert'}
           onClose={() => {
             setAlertVisible(false);
             if (alertMessage === 'User registered successfully') {

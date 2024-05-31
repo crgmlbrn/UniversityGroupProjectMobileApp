@@ -113,7 +113,7 @@ const UserDetailsForm = ({navigation}) => {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.innerContainer}>
-        <Text style={styles.title}>ENTER YOUR DETAILS</Text>
+        <Text style={styles.title} testID='userDetailsTitle'>ENTER YOUR DETAILS</Text>
         <View style={styles.separator} />
         <TextInput
           placeholder="Name"
@@ -122,8 +122,9 @@ const UserDetailsForm = ({navigation}) => {
           onChangeText={setName}
           onBlur={() => handleBlur('name', name)}
           style={[styles.input, errors.name && styles.inputError]}
+          testID='nameInput'
         />
-        {errors.name && <Text style={styles.error}>{errors.name}</Text>}
+        {errors.name && <Text style={styles.error} testID='nameError'>{errors.name}</Text>}
         <TextInput
           placeholder="Height"
           placeholderTextColor={raisinBlack}
@@ -132,8 +133,9 @@ const UserDetailsForm = ({navigation}) => {
           onBlur={() => handleBlur('height', height)}
           style={[styles.input, errors.height && styles.inputError]}
           keyboardType="numeric"
+          testID='heightInput'
         />
-        {errors.height && <Text style={styles.error}>{errors.height}</Text>}
+        {errors.height && <Text style={styles.error} testID='heightError'>{errors.height}</Text>}
         <TextInput
           placeholder="Weight"
           placeholderTextColor={raisinBlack}
@@ -142,14 +144,15 @@ const UserDetailsForm = ({navigation}) => {
           onBlur={() => handleBlur('weight', weight)}
           style={[styles.input, errors.weight && styles.inputError]}
           keyboardType="numeric"
+          testID='weightInput'
         />
-        {errors.weight && <Text style={styles.error}>{errors.weight}</Text>}
+        {errors.weight && <Text style={styles.error} testID='weightError'>{errors.weight}</Text>}
         <View style={styles.switchContainer}>
-          <Text style={styles.label}>Receive Newsletters</Text>
-          <Switch value={newsletter} onValueChange={setNewsletter} />
+          <Text style={styles.label} testID='newsletterLabel'>Receive Newsletters</Text>
+          <Switch value={newsletter} onValueChange={setNewsletter} testID='newsletterSwitch'/>
         </View>
-        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-          <Text style={styles.buttonText}>Submit</Text>
+        <TouchableOpacity style={styles.button} onPress={handleSubmit} testID='submitButton'>
+          <Text style={styles.buttonText} testID='submitButtonLabel'>Submit</Text>
         </TouchableOpacity>
         <CustomAlert
           visible={alertVisible}
@@ -160,6 +163,7 @@ const UserDetailsForm = ({navigation}) => {
               navigation.navigate('MainTab');
             }
           }}
+          testId={'alert'}
           
         />
       </View>

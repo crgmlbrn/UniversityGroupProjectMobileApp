@@ -65,48 +65,49 @@ const AdminControls = ({ navigation }) => {
   if (!userData) {
     return (
       <View style={styles.container}>
-        <Text style={styles.title}>Admin Dashboard</Text>
-        <Text>No user data available.</Text>
+        <Text style={styles.title} testID='adminTitle'>Admin Dashboard</Text>
+        <Text testID='dataStatusLabel'>No user data available.</Text>
       </View>
     );
   }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Admin Dashboard</Text>
+      <Text style={styles.title} testID='adminTitle'>Admin Dashboard</Text>
       <View style={styles.infoContainer}>
-        <Text style={styles.label}>Name:</Text>
-        <Text style={styles.value}>{userData.name}</Text>
+        <Text style={styles.label} testID='nameLabel'>Name:</Text>
+        <Text style={styles.value} testID='userName'>{userData.name}</Text>
       </View>
       <View style={styles.infoContainer}>
-        <Text style={styles.label}>Email:</Text>
-        <Text style={styles.value}>{userData.email}</Text>
+        <Text style={styles.label} testID='nameLabel'>Email:</Text>
+        <Text style={styles.value} testID='userEmail'>{userData.email}</Text>
       </View>
       <View style={styles.infoContainer}>
-        <Text style={styles.label}>Role:</Text>
-        <Text style={styles.value}>{userData.role}</Text>
+        <Text style={styles.label} testID='roleLabel'>Role:</Text>
+        <Text style={styles.value} testID='userRole'>{userData.role}</Text>
       </View>
       <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('ViewUserList')}>
-          <Text style={styles.buttonText}>View User List</Text>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('ViewUserList')} testID='userListButton'>
+          <Text style={styles.buttonText} testID='userListButtonLabel'>View User List</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('SignUp', { isAdminSignup: true })}>
-          <Text style={styles.buttonText}>Add New Admin</Text>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('SignUp', { isAdminSignup: true })} testID='newAdminButton'>
+          <Text style={styles.buttonText} testID='newAdminButtonLabel'>Add New Admin</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('ChangePassword')}>
-          <Text style={styles.buttonText}>Change Password</Text>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('ChangePassword')} testID='changePasswordButton'>
+          <Text style={styles.buttonText} testID='changePasswordButtonLabel'>Change Password</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('EmailForm')}>
-          <Text style={styles.buttonText}>Send Emails</Text>
+        <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('EmailForm')} testID='emailButton'>
+          <Text style={styles.buttonText} testID='emailButtonLabel'>Send Emails</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.button} onPress={handleLogout}>
-          <Text style={styles.buttonText}>Logout</Text>
+        <TouchableOpacity style={styles.button} onPress={handleLogout} testID='logoutButton'>
+          <Text style={styles.buttonText} testID='logoutButtonLabel'>Logout</Text>
         </TouchableOpacity>
       </View>
       <CustomAlert
         visible={alertVisible}
         message={alertMessage}
         onClose={() => setAlertVisible(false)}
+        testId={'alert'}
       />
     </View>
   );
