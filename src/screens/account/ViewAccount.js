@@ -18,11 +18,14 @@ import CustomAlert from '../../components/CustomAlert';
 import Loading from '../../components/loading';
 import AnimatedButton from '../../animations/AnimatedButton';
 
+// Component to display user account details
 const ViewAccount = ({ navigation }) => {
+  // State variables for user data, alert visibility, and alert message
   const [userData, setUserData] = useState(null);
   const [alertVisible, setAlertVisible] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
 
+  // Fetch user details when the screen is focused
   useFocusEffect(
     useCallback(() => {
       const getUserDetails = async () => {
@@ -47,6 +50,7 @@ const ViewAccount = ({ navigation }) => {
     }, [])
   );
 
+  // Handle newsletter subscription preference change
   const handleNewsLetterChange = async (value) => {
     try {
       const currentUser = auth().currentUser;
@@ -61,6 +65,7 @@ const ViewAccount = ({ navigation }) => {
     }
   };
 
+  // Handle user logout
   const handleLogout = async () => {
     try {
       await logoutUser();
@@ -72,6 +77,7 @@ const ViewAccount = ({ navigation }) => {
     }
   };
 
+  // Render application status for becoming a personal trainer
   const renderPTApplicationStatus = () => {
     if (userData.role === 'PT') {
       return null;
@@ -91,12 +97,14 @@ const ViewAccount = ({ navigation }) => {
     );
   };
 
+  // Render loading component if user data is not available
   if (!userData) {
     return (
       <Loading />
     );
   }
 
+  // Render user account details
   return (
     <View style={styles.container}>
     <ScrollView contentContainerStyle={styles.container}>

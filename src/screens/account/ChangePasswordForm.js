@@ -20,7 +20,7 @@ import styles from '../../styles/ChangePasswordStyles';
 import {reauthenticateUser, updatePassword} from '../../services/FirebaseAuth';
 import { raisinBlack } from '../../assests/colors';
 
-
+// Component to handle password change
 const ChangePassword = ({navigation}) => {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -29,9 +29,11 @@ const ChangePassword = ({navigation}) => {
   const [alertMessage, setAlertMessage] = useState('');
   const [errors, setErrors] = useState({});
 
+  // Function to validate input fields
   const validate = (field, value) => {
     const newErrors = {...errors};
 
+    // Switch case to handle validation for each field
     switch (field) {
       case 'currentPassword':
         if (!value.trim()) {
@@ -43,7 +45,7 @@ const ChangePassword = ({navigation}) => {
       case 'newPassword':
         if (!value.trim()) {
           newErrors.newPassword = 'New password cannot be empty';
-        } else {
+        } else { // Password strength checks
           if (value.length < 6) {
             newErrors.newPassword =
               'New password must be at least 6 characters long';
@@ -81,17 +83,19 @@ const ChangePassword = ({navigation}) => {
     return newErrors;
   };
 
+  // Handle the blur event for input fields to validate them
   const handleBlur = (field, value) => {
     validate(field, value);
   };
-
+  // Function to handle the change password process
   const handleChangePassword = async () => {
+    // Validate all fields before proceeding
     const newErrors = {
       ...validate('currentPassword', currentPassword),
       ...validate('newPassword', newPassword),
       ...validate('confirmNewPassword', confirmNewPassword),
     };
-
+    // If no errors, proceed to reauthenticate and change password
     if (Object.keys(newErrors).length === 0) {
       const isReauthenticated = await reauthenticateUser(currentPassword);
       if (!isReauthenticated){
