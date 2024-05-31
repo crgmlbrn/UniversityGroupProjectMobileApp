@@ -14,6 +14,7 @@ const UserCard = ({user, navigation}) => {
 
   return (
     <TouchableOpacity
+      // TouchableOpacity allows the entire card to be pressable
       style={userCardStyles.card}
       onPress={() =>
         navigation.navigate('UserDetails', {
