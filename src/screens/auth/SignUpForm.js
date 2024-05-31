@@ -87,7 +87,7 @@ const SignUpForm = ({ navigation, route }) => {
           containerStyle={styles.buttonContainer}
          testID='signUpButton'>
           <Text style={styles.buttonText} testID='signUpButtonLabel'>
-            {isAdminSignup ? 'Add Admin Details' : 'Continue'}
+            {isAdminSignup ? 'Register Admin' : 'Continue'}
           </Text>
         </AnimatedButton>
 
