@@ -93,7 +93,7 @@ const UpdateProgressForm = ({setRenderForm, goal, navigation}) => {
         <Text style={GoalStyles.error}>{errors.newProgress}</Text>
       )}
       <TouchableOpacity style={GoalStyles.button} onPress={handleSubmit}>
-        <Text style={GoalStyles.buttonText}>Update Progress</Text>
+        <Text style={GoalStyles.buttonText}>Submit</Text>
       </TouchableOpacity>
       <CustomAlert
         visible={alertVisible}
