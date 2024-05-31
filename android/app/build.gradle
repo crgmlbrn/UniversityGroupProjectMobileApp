@@ -30,7 +30,7 @@ android {
             keyPassword 'android'
         }
         release {
-            keyAlias 'NewFitnessAppKey'         // Use your new alias
+            keyAlias 'getfitmate'         // Use your new alias
             keyPassword 'H3ll0!!!'   // Use your key password
             storeFile file('my-release-key.jks')
             storePassword 'H3ll0!!!' // Use your store password
